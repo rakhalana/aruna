@@ -8,71 +8,77 @@ $laptop-bkp: 1500px;
 
 // ============================================
 // Design Tokens (CSS Custom Properties)
-// Direction: Calm Institutional Bento (PNS 30-50)
+// Direction: Floating Warm Bento (Fenco + Nadia + ARUNA)
+// Calibrated for PNS 30-50 (WCAG 2.2 AA)
 // ============================================
 :root {
-    // Typography
+    // Typography (Poppins 400-700)
     --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-size-xs: 0.8125rem;   // 13px (minimum caption/label floor)
     --font-size-sm: 0.875rem;    // 14px (table cells, helper text, badges)
-    --font-size-md: 0.9375rem;   // 15px (dense operational controls)
+    --font-size-md: 0.9375rem;   // 15px (nav labels, operational controls)
     --font-size-base: 1rem;      // 16px (primary body copy)
-    --font-size-lg: 1.125rem;    // 18px (card titles, subheadings)
+    --font-size-lg: 1.125rem;    // 18px (bento card titles)
     --font-size-xl: 1.375rem;    // 22px (page titles)
-    --font-size-2xl: 1.75rem;    // 28px (hero headlines)
+    --font-size-2xl: 1.875rem;   // 30px (editorial canvas greeting)
     --font-size-kpi: 2.25rem;    // 36px (KPI figures)
     --line-height-tight: 1.25;
     --line-height-base: 1.55;
     --line-height-relaxed: 1.65;
 
-    // Surfaces & Neutrals
-    --color-canvas: #f4f5f2;
+    // Warm Stone Canvas & Tonal Surfaces (Ref 2 Fenco + Ref 1 Nadia)
+    --color-canvas: #f1f0ec;
     --color-surface: #ffffff;
-    --color-surface-subtle: #f8f9f7;
-    --color-surface-emphasis: #1e242b;
-    --color-border: #dde2e5;
-    --color-border-strong: #c5cdd3;
+    --color-surface-subtle: #f7f6f3;
+    --color-surface-emphasis: #222427;
+    --color-border: rgba(28, 32, 38, 0.08);
+    --color-border-strong: #d3d1ca;
 
     // Ink / Text (>= 4.5:1 WCAG AA contrast)
-    --color-ink-primary: #182026;
-    --color-ink-secondary: #4a5560;
-    --color-ink-muted: #5c6873;
+    --color-ink-primary: #1b1e23;
+    --color-ink-secondary: #4e535c;
+    --color-ink-muted: #5d626b;
     --color-ink-inverse: #f8fafc;
-    --color-ink-inverse-muted: #cbd5e1;
+    --color-ink-inverse-muted: #c2c8d1;
 
-    // Brand & Accent
-    --color-primary: #1d5fd6;
-    --color-primary-hover: #174db0;
-    --color-primary-soft: #ebf2fe;
-    --color-primary-border: #b8d0fa;
-    --color-accent-slate: #4f73b8;
+    // Brand & Focal Accents (Harmonized Cobalt + Fenco Slate + ARUNA Dawn)
+    --color-primary: #2e60c2;
+    --color-primary-hover: #234ca0;
+    --color-primary-soft: #edf2fc;
+    --color-primary-border: #c5d6f6;
+    --color-focal-start: #5881cf;
+    --color-focal-end: #3d64b5;
+    --color-accent-slate: #6e8ec9;
+    --color-accent-sand: #e2be68;
+    --color-accent-coral: #d97c78;
 
-    // Semantic Status
-    --color-success: #157347;
-    --color-success-bg: #e8f6ee;
-    --color-success-border: #b7e4ca;
+    // Semantic Status (High-Contrast WCAG AA)
+    --color-success: #166534;
+    --color-success-bg: #eaf7ee;
+    --color-success-border: #bde5c8;
 
-    --color-warning: #925400;
-    --color-warning-bg: #fef6e4;
-    --color-warning-border: #f5d99b;
+    --color-warning: #8a4b08;
+    --color-warning-bg: #fef5e3;
+    --color-warning-border: #f2d498;
 
     --color-danger: #b42318;
-    --color-danger-bg: #feecec;
-    --color-danger-border: #f7c2bf;
+    --color-danger-bg: #fdecec;
+    --color-danger-border: #f6c1be;
 
-    --color-info: #1849a9;
-    --color-info-bg: #edf3ff;
-    --color-info-border: #c4d8fe;
+    --color-info: #1e4b9e;
+    --color-info-bg: #edf3fd;
+    --color-info-border: #c5d8fa;
 
-    // Sidebar (Default: Dark Charcoal Institutional)
-    --sidebar-width: 256px;
-    --sidebar-width-collapsed: 76px;
-    --sidebar-bg: #1e242b;
-    --sidebar-text: #d7dfe7;
-    --sidebar-text-muted: #93a1af;
+    // Floating Dual-Capsule Sidebar Dock (Fenco Obsidian + White Active Pill)
+    --sidebar-width: 248px;
+    --sidebar-width-collapsed: 84px;
+    --sidebar-gutter: 16px;
+    --sidebar-bg: #222427;
+    --sidebar-text: #d7dce3;
+    --sidebar-text-muted: #98a0ac;
     --sidebar-hover-bg: rgba(255, 255, 255, 0.08);
-    --sidebar-active-bg: #1d5fd6;
-    --sidebar-active-text: #ffffff;
+    --sidebar-active-bg: #ffffff;
+    --sidebar-active-text: #1b1e23;
 
     // Spacing (4px base grid)
     --space-1: 4px;
@@ -85,27 +91,29 @@ $laptop-bkp: 1500px;
     --space-10: 40px;
     --space-12: 48px;
 
-    // Border Radius
-    --radius-xs: 6px;
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
+    // Border Radius (Reference Bento Geometry)
+    --radius-xs: 8px;
+    --radius-sm: 12px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-dock: 26px;
     --radius-pill: 9999px;
 
-    // Elevation & Backdrop
-    --shadow-xs: 0 1px 2px rgba(24, 32, 38, 0.05);
-    --shadow-sm: 0 2px 6px rgba(24, 32, 38, 0.06);
-    --shadow-md: 0 8px 20px rgba(24, 32, 38, 0.08);
-    --shadow-modal: 0 16px 36px rgba(24, 32, 38, 0.16);
-    --backdrop-blur: blur(4px);
+    // Soft Tonal Elevation & Backdrop
+    --shadow-xs: 0 2px 12px rgba(24, 28, 34, 0.035);
+    --shadow-sm: 0 6px 20px rgba(24, 28, 34, 0.06);
+    --shadow-md: 0 10px 28px rgba(24, 28, 34, 0.09);
+    --shadow-dock: 0 12px 32px rgba(24, 28, 34, 0.14);
+    --shadow-modal: 0 20px 44px rgba(24, 28, 34, 0.18);
+    --backdrop-blur: blur(5px);
 
     // Motion
     --duration-fast: 150ms;
-    --duration-base: 200ms;
+    --duration-base: 220ms;
     --duration-slow: 280ms;
     --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
 
     // Accessibility & Ergonomics
     --touch-target-min: 44px;
-    --focus-ring: 0 0 0 3px rgba(29, 95, 214, 0.35);
+    --focus-ring: 0 0 0 3px rgba(46, 96, 194, 0.32);
 }

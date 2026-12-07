@@ -1,4 +1,4 @@
-<header class="app-topbar sticky-top">
+<header class="app-topbar">
     <div class="app-topbar-left">
         <button
             class="topbar-menu-btn d-lg-none"
@@ -15,7 +15,7 @@
             <ol class="breadcrumb mb-0 p-0 bg-transparent">
                 @if(trim(View::yieldContent('title', 'Dashboard')) === 'Dashboard')
                     <li class="breadcrumb-item active" aria-current="page">
-                        Dashboard
+                        Ringkasan Utama
                     </li>
                 @else
                     <li class="breadcrumb-item d-none d-sm-flex">
@@ -53,13 +53,11 @@
                     data-toggle="dropdown"
                     aria-haspopup="true"
                     aria-expanded="false"
-                    aria-label="Menu akun pengguna">
+                    aria-label="Informasi akun pengguna">
                     <span class="topbar-avatar" aria-hidden="true">{{ $initials ?: 'U' }}</span>
                     <span class="topbar-user-meta d-none d-sm-flex">
                         <span class="topbar-user-name">{{ $currentUser->name }}</span>
-                        <span class="topbar-role-badge topbar-role-badge--{{ $currentUser->role }}">
-                            {{ $roleLabel }}
-                        </span>
+                        <span class="topbar-user-role">{{ $roleLabel }}</span>
                     </span>
                     <i data-lucide="chevron-down" class="topbar-chevron" aria-hidden="true"></i>
                 </button>
@@ -68,7 +66,7 @@
                     <div class="topbar-dropdown-header">
                         <div class="topbar-dropdown-name">{{ $currentUser->name }}</div>
                         <div class="topbar-dropdown-email">{{ $currentUser->email }}</div>
-                        <span class="topbar-role-badge topbar-role-badge--{{ $currentUser->role }} mt-2">
+                        <span class="status-badge {{ $currentUser->role === 'admin' ? 'status-badge--info' : 'status-badge--success' }} mt-2">
                             {{ $roleLabel }}
                         </span>
                     </div>

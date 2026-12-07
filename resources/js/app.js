@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const label = sidebarToggle.querySelector('.toggle-label');
         if (label) {
-            label.textContent = isMinimized ? 'Perluas' : 'Kecilkan Menu';
+            label.textContent = isMinimized ? 'Perluas' : 'Kecilkan';
         }
 
         refreshLucideIcons();
