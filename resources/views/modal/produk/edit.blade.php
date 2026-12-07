@@ -3,7 +3,7 @@
         <div class="modal-content border-0 shadow-lg overflow-hidden">
             <div class="modal-header modal-header--gradient pt-4 px-4">
                 <h5 class="modal-title font-weight-bold">
-                    <i data-lucide="edit-3" class="mr-2"></i>Ubah Info Produk
+                    <i data-lucide="pencil" class="mr-2"></i>Ubah Info Produk
                 </h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>

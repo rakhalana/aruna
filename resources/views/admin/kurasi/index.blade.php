@@ -130,7 +130,7 @@
                                                     </a>
                                                     @if($p->status_kurasi == 'belum')
                                                     <button class="btn btn-sm btn-white border-right" data-toggle="modal" data-target="#editPeriodeModal{{ $p->id_periode_kurasi }}" title="Edit">
-                                                        <i data-lucide="edit-2" class="text-primary"></i>
+                                                        <i data-lucide="pencil" class="text-primary"></i>
                                                     </button>
                                                     <button class="btn btn-sm btn-white" data-toggle="modal" data-target="#deletePeriodeModal{{ $p->id_periode_kurasi }}" title="Hapus">
                                                         <i data-lucide="trash-2" class="text-danger"></i>

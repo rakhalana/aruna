@@ -11,106 +11,125 @@
                 @include('layouts.navbar')
 
                 <div class="dashboard-content">
-                    {{-- Header Sapaan --}}
+                    {{-- Sapaan Editorial Langsung di Atas Kanvas --}}
                     <div class="dashboard-header">
                         <div>
-                            <h1 class="dashboard-title">Selamat datang, {{ auth()->user()->name }}</h1>
+                            <h1 class="dashboard-title">Halo, {{ auth()->user()->name }}</h1>
                             <p class="dashboard-subtitle">
-                                Pantau data produk UMKM, bobot prioritas AHP aktif, dan hasil kelayakan retail per periode kurasi.
+                                Ringkasan kelayakan produk UMKM, tren periode kurasi, dan bobot prioritas AHP aktif.
                             </p>
                         </div>
                         <div class="dashboard-header-actions">
                             <a href="{{ route('admin.kurasi.index') }}" class="btn-institutional btn-institutional--primary">
                                 <i data-lucide="calendar-plus" aria-hidden="true"></i>
-                                <span>Kelola Periode Kurasi</span>
+                                <span>Kelola Periode</span>
                             </a>
-                            <a href="{{ route('hasil.index') }}" class="btn-institutional btn-institutional--secondary">
-                                <i data-lucide="bar-chart-3" aria-hidden="true"></i>
-                                <span>Hasil Kurasi</span>
+                            <a href="{{ route('admin.produk') }}" class="btn-institutional btn-institutional--secondary">
+                                <i data-lucide="package" aria-hidden="true"></i>
+                                <span>Data Produk</span>
                             </a>
                         </div>
                     </div>
 
-                    {{-- Baris 1: 4 Kartu KPI --}}
-                    <section aria-label="Ringkasan statistik utama" class="kpi-grid-4">
-                        <a href="{{ route('admin.produk') }}" class="kpi-card kpi-card--interactive">
-                            <div class="kpi-card-top">
-                                <span class="kpi-card-label">Total Produk UMKM</span>
-                                <span class="kpi-card-icon kpi-card-icon--primary" aria-hidden="true">
-                                    <i data-lucide="package"></i>
+                    {{-- Baris 1: Asymmetric Bento Hero (Focal Dusty-Cobalt + Stacked Master KPIs + Pill Bar Trend) --}}
+                    <section aria-label="Statistik utama dan tren kurasi" class="bento-hero-grid">
+                        {{-- Tile 1: Focal Dusty-Cobalt Hero Card --}}
+                        <div class="focal-cobalt-card">
+                            <div class="focal-cobalt-top">
+                                <span class="focal-cobalt-label">Produk Layak Retail</span>
+                                <span class="focal-cobalt-chip">
+                                    <i data-lucide="check-circle" class="lucide-xs" aria-hidden="true"></i>
+                                    <span>Terverifikasi</span>
                                 </span>
                             </div>
-                            <div>
-                                <div class="kpi-card-value">{{ $totalProduk }}</div>
-                                <div class="kpi-card-meta">
-                                    <span>Data master terdaftar</span>
-                                    <span class="kpi-card-link-hint">Lihat <i data-lucide="chevron-right" class="lucide-xs" aria-hidden="true"></i></span>
-                                </div>
-                            </div>
-                        </a>
 
-                        <a href="{{ route('hasil.index') }}" class="kpi-card kpi-card--interactive">
-                            <div class="kpi-card-top">
-                                <span class="kpi-card-label">Produk Layak Retail</span>
-                                <span class="kpi-card-icon kpi-card-icon--success" aria-hidden="true">
-                                    <i data-lucide="check-circle"></i>
-                                </span>
-                            </div>
                             <div>
-                                <div class="kpi-card-value kpi-card-value--success">{{ $totalLayakRetail }}</div>
-                                <div class="kpi-card-meta">
-                                    <span>Akumulasi periode selesai</span>
-                                    <span class="kpi-card-link-hint">Hasil <i data-lucide="chevron-right" class="lucide-xs" aria-hidden="true"></i></span>
+                                <div class="focal-cobalt-figure">{{ $totalLayakRetail }}</div>
+                                <div class="focal-cobalt-caption tabular-nums">
+                                    Akumulasi produk layak dari {{ $totalProduk }} produk UMKM terdaftar
                                 </div>
                             </div>
-                        </a>
 
-                        <a href="{{ route('admin.kurasi.index') }}" class="kpi-card kpi-card--interactive">
-                            <div class="kpi-card-top">
-                                <span class="kpi-card-label">Periode Kurasi</span>
-                                <span class="kpi-card-icon kpi-card-icon--info" aria-hidden="true">
-                                    <i data-lucide="calendar"></i>
-                                </span>
+                            <div class="focal-cobalt-footer">
+                                <a href="{{ route('hasil.index') }}" class="btn-institutional btn-institutional--light-on-dark">
+                                    <span>Lihat Hasil Kurasi</span>
+                                    <i data-lucide="arrow-right" class="lucide-sm" aria-hidden="true"></i>
+                                </a>
                             </div>
-                            <div>
-                                <div class="kpi-card-value">{{ $totalPeriodeKurasi }}</div>
-                                <div class="kpi-card-meta">
-                                    <span>Seluruh batch kurasi</span>
-                                    <span class="kpi-card-link-hint">Kelola <i data-lucide="chevron-right" class="lucide-xs" aria-hidden="true"></i></span>
-                                </div>
-                            </div>
-                        </a>
+                        </div>
 
-                        <a href="{{ route('admin.kriteria') }}" class="kpi-card kpi-card--interactive">
-                            <div class="kpi-card-top">
-                                <span class="kpi-card-label">Kriteria Penilaian</span>
-                                <span class="kpi-card-icon kpi-card-icon--warning" aria-hidden="true">
-                                    <i data-lucide="list-checks"></i>
-                                </span>
-                            </div>
-                            <div>
-                                <div class="kpi-card-value">{{ $totalKriteria }}</div>
-                                <div class="kpi-card-meta">
-                                    <span>Parameter & rubrik aktif</span>
-                                    <span class="kpi-card-link-hint">Atur <i data-lucide="chevron-right" class="lucide-xs" aria-hidden="true"></i></span>
+                        {{-- Tile 2: Stacked Clean Master Metrics --}}
+                        <div class="bento-stack-col">
+                            <a href="{{ route('admin.produk') }}" class="kpi-card kpi-card--interactive">
+                                <div class="kpi-card-top">
+                                    <span class="kpi-card-label">Total Produk UMKM</span>
+                                    <span class="kpi-card-icon" aria-hidden="true">
+                                        <i data-lucide="package"></i>
+                                    </span>
                                 </div>
+                                <div>
+                                    <div class="kpi-card-value">{{ $totalProduk }}</div>
+                                    <div class="kpi-card-meta">
+                                        <span>Data master aktif</span>
+                                        <span class="kpi-card-link-hint">Kelola <i data-lucide="chevron-right" class="lucide-xs" aria-hidden="true"></i></span>
+                                    </div>
+                                </div>
+                            </a>
+
+                            <a href="{{ route('admin.kurasi.index') }}" class="kpi-card kpi-card--interactive">
+                                <div class="kpi-card-top">
+                                    <span class="kpi-card-label">Periode Kurasi</span>
+                                    <span class="kpi-card-icon" aria-hidden="true">
+                                        <i data-lucide="calendar"></i>
+                                    </span>
+                                </div>
+                                <div>
+                                    <div class="kpi-card-value">{{ $totalPeriodeKurasi }}</div>
+                                    <div class="kpi-card-meta">
+                                        <span>Total batch kurasi</span>
+                                        <span class="kpi-card-link-hint">Lihat <i data-lucide="chevron-right" class="lucide-xs" aria-hidden="true"></i></span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+
+                        {{-- Tile 3: Tren 5 Periode Terakhir (Fenco Capsule Pill Bar Chart) --}}
+                        <div class="bento-card bento-trend-hero">
+                            <div class="bento-card-header">
+                                <div>
+                                    <h2 class="bento-card-title">Tren Layak Retail</h2>
+                                    <p class="bento-card-subtitle">5 periode kurasi selesai terakhir</p>
+                                </div>
+                                <a href="{{ route('admin.kriteria') }}" class="bento-pill-tag tabular-nums" title="Lihat kriteria penilaian">
+                                    {{ $totalKriteria }} Kriteria
+                                </a>
                             </div>
-                        </a>
+
+                            <div class="bento-card-body">
+                                @if(count($trendData) > 0)
+                                    <div class="trend-chart-wrap">
+                                        <canvas id="trendBarChart" aria-label="Grafik tren produk layak retail 5 periode terakhir"></canvas>
+                                    </div>
+                                @else
+                                    <div class="empty-state-box" style="padding: 20px 12px;">
+                                        <span class="empty-state-icon" aria-hidden="true">
+                                            <i data-lucide="bar-chart-2"></i>
+                                        </span>
+                                        <p class="empty-state-desc">Grafik muncul setelah ada periode selesai.</p>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
                     </section>
 
-                    {{-- Baris 2: Top 5 Produk & Bobot Kriteria AHP Aktif --}}
+                    {{-- Baris 2: Top 5 Produk Kurasi & Bobot Kriteria AHP --}}
                     <section aria-label="Peringkat produk dan bobot kriteria" class="bento-analytics-grid">
                         {{-- Kolom Kiri: Top 5 Produk Kurasi --}}
                         <div class="bento-card">
                             <div class="bento-card-header">
                                 <div>
-                                    <h2 class="bento-card-title">
-                                        <i data-lucide="trophy" style="color: var(--color-warning);" aria-hidden="true"></i>
-                                        <span>Top 5 Produk Kurasi</span>
-                                    </h2>
-                                    <p class="bento-card-subtitle">
-                                        Peringkat skor Profile Matching tertinggi pada periode terpilih.
-                                    </p>
+                                    <h2 class="bento-card-title">Top 5 Produk Kurasi</h2>
+                                    <p class="bento-card-subtitle">Peringkat skor Profile Matching tertinggi</p>
                                 </div>
                                 @if(count($periodeSelesaiList) > 0)
                                     <form method="GET" action="{{ route('dashboard') }}" id="formPeriodeDropdown" class="m-0">
@@ -200,28 +219,25 @@
                                     </span>
                                     <h3 class="empty-state-title">Belum Ada Periode Selesai</h3>
                                     <p class="empty-state-desc">
-                                        Daftar peringkat 5 produk terbaik akan muncul otomatis setelah kurator menyelesaikan penilaian pada suatu periode.
+                                        Peringkat produk terbaik akan tampil otomatis setelah kurator menyelesaikan penilaian pada suatu periode.
                                     </p>
                                     <a href="{{ route('admin.kurasi.index') }}" class="btn-institutional btn-institutional--secondary mt-1">
-                                        <i data-lucide="calendar" aria-hidden="true"></i>
                                         <span>Buka Periode Kurasi</span>
                                     </a>
                                 </div>
                             @endif
                         </div>
 
-                        {{-- Kolom Kanan: Bobot Kriteria AHP Aktif (Horizontal Bar Terurut) --}}
+                        {{-- Kolom Kanan: Bobot Kriteria AHP Aktif --}}
                         <div class="bento-card">
                             <div class="bento-card-header">
                                 <div>
-                                    <h2 class="bento-card-title">
-                                        <i data-lucide="scale" style="color: var(--color-primary);" aria-hidden="true"></i>
-                                        <span>Bobot Kriteria AHP Aktif</span>
-                                    </h2>
-                                    <p class="bento-card-subtitle">
-                                        Diurutkan dari prioritas tertinggi ke terendah.
-                                    </p>
+                                    <h2 class="bento-card-title">Bobot Kriteria AHP</h2>
+                                    <p class="bento-card-subtitle">Prioritas tertinggi ke terendah</p>
                                 </div>
+                                <a href="{{ route('admin.bobot.index') }}" class="bento-pill-tag">
+                                    Atur Bobot
+                                </a>
                             </div>
 
                             @php
@@ -261,54 +277,11 @@
                                         </span>
                                         <h3 class="empty-state-title">Bobot AHP Belum Ditetapkan</h3>
                                         <p class="empty-state-desc">
-                                            Lakukan perbandingan berpasangan antar kriteria hingga konsisten (CR &le; 0,10) agar bobot prioritas aktif.
+                                            Lakukan perbandingan berpasangan antar kriteria hingga konsisten (CR &le; 0,10).
                                         </p>
                                     </div>
                                 @endif
                             </div>
-
-                            <div class="bento-card-footer">
-                                <span style="font-size: var(--font-size-xs); color: var(--color-ink-muted);">
-                                    Total {{ $sortedBobots->count() }} kriteria
-                                </span>
-                                <a href="{{ route('admin.bobot.index') }}" class="bento-footer-link">
-                                    <span>Atur Bobot AHP</span>
-                                    <i data-lucide="arrow-right" class="lucide-sm" aria-hidden="true"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </section>
-
-                    {{-- Baris 3: Tren 5 Periode Terakhir --}}
-                    <section aria-label="Tren kelayakan 5 periode terakhir" class="bento-card">
-                        <div class="bento-card-header">
-                            <div>
-                                <h2 class="bento-card-title">
-                                    <i data-lucide="bar-chart-3" style="color: var(--color-accent-slate);" aria-hidden="true"></i>
-                                    <span>Tren 5 Periode Terakhir (Produk Layak Retail)</span>
-                                </h2>
-                                <p class="bento-card-subtitle">
-                                    Jumlah produk yang memenuhi kategori Layak Retail dan Layak Bersyarat pada tiap periode selesai.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="bento-card-body">
-                            @if(count($trendData) > 0)
-                                <div class="trend-chart-wrap">
-                                    <canvas id="trendBarChart" aria-label="Grafik tren produk layak retail 5 periode terakhir"></canvas>
-                                </div>
-                            @else
-                                <div class="empty-state-box">
-                                    <span class="empty-state-icon" aria-hidden="true">
-                                        <i data-lucide="bar-chart-3"></i>
-                                    </span>
-                                    <h3 class="empty-state-title">Belum Ada Data Tren Periode</h3>
-                                    <p class="empty-state-desc">
-                                        Grafik perkembangan jumlah produk layak retail akan tampil setelah minimal satu periode kurasi berstatus selesai.
-                                    </p>
-                                </div>
-                            @endif
                         </div>
                     </section>
                 </div>
@@ -333,11 +306,11 @@
                             datasets: [{
                                 label: 'Produk Layak Retail',
                                 data: trendValues,
-                                backgroundColor: '#4F73B8',
-                                hoverBackgroundColor: '#1D5FD6',
-                                borderRadius: 10,
+                                backgroundColor: '#6E8EC9',
+                                hoverBackgroundColor: '#2E60C2',
+                                borderRadius: 999,
                                 borderSkipped: false,
-                                maxBarThickness: 56
+                                maxBarThickness: 28
                             }]
                         },
                         options: {
@@ -346,28 +319,29 @@
                             scales: {
                                 x: {
                                     grid: { display: false },
+                                    border: { display: false },
                                     ticks: {
-                                        color: '#4A5560',
+                                        color: '#4E535C',
                                         font: {
                                             family: "'Poppins', sans-serif",
-                                            size: 13,
+                                            size: 12,
                                             weight: '500'
                                         }
                                     }
                                 },
                                 y: {
                                     beginAtZero: true,
+                                    border: { display: false },
                                     grid: {
-                                        color: '#DDE2E5',
-                                        drawBorder: false
+                                        color: 'rgba(28, 32, 38, 0.06)'
                                     },
                                     ticks: {
                                         stepSize: 1,
                                         precision: 0,
-                                        color: '#5C6873',
+                                        color: '#5D626B',
                                         font: {
                                             family: "'Poppins', sans-serif",
-                                            size: 13
+                                            size: 12
                                         }
                                     }
                                 }
@@ -375,7 +349,7 @@
                             plugins: {
                                 legend: { display: false },
                                 tooltip: {
-                                    backgroundColor: '#1E242B',
+                                    backgroundColor: '#222427',
                                     titleFont: {
                                         family: "'Poppins', sans-serif",
                                         size: 13,
@@ -386,7 +360,7 @@
                                         size: 13
                                     },
                                     padding: 12,
-                                    cornerRadius: 8,
+                                    cornerRadius: 12,
                                     callbacks: {
                                         label: function (context) {
                                             return context.raw + ' Produk Layak Retail';

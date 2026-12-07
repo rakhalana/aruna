@@ -106,7 +106,7 @@
                                                     <div class="btn-group shadow-sm rounded-pill overflow-hidden">
                                                         <button class="btn btn-sm btn-white border-right" data-toggle="modal"
                                                             data-target="#modalEditUser-{{ $user->id }}" title="Edit User">
-                                                            <i data-lucide="edit-3" class="text-primary mr-1"
+                                                            <i data-lucide="pencil" class="text-primary mr-1"
                                                                 style="width: 14px;"></i> Edit
                                                         </button>
                                                         <button class="btn btn-sm btn-white text-danger"

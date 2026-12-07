@@ -11,95 +11,149 @@
                 @include('layouts.navbar')
 
                 <div class="dashboard-content">
-                    {{-- Header Sapaan Kurator --}}
+                    {{-- Sapaan Editorial Langsung di Atas Kanvas --}}
                     <div class="dashboard-header">
                         <div>
-                            <h1 class="dashboard-title">Selamat datang, {{ auth()->user()->name }}</h1>
+                            <h1 class="dashboard-title">Halo, {{ auth()->user()->name }}</h1>
                             <p class="dashboard-subtitle">
-                                Pantau progres kurasi aktif dan selesaikan penilaian produk UMKM sesuai rubrik kriteria.
+                                Pantau progres kurasi aktif dan selesaikan penilaian produk UMKM sesuai rubrik.
                             </p>
                         </div>
                         <div class="dashboard-header-actions">
                             <a href="{{ route('kurator.penilaian.index') }}" class="btn-institutional btn-institutional--secondary">
-                                <i data-lucide="clipboard-pen" aria-hidden="true"></i>
+                                <i data-lucide="clipboard-list" aria-hidden="true"></i>
                                 <span>Daftar Tugas Kurasi</span>
                             </a>
                         </div>
                     </div>
 
-                    {{-- Kartu Fokus Utama (Deep Charcoal Emphasis) --}}
-                    @if($recentActiveTask)
-                        <section aria-label="Tugas kurasi aktif" class="kurator-focus-card">
-                            <div>
-                                <span class="status-badge status-badge--dark-inverse">
-                                    <i data-lucide="activity" aria-hidden="true"></i>
-                                    <span>{{ $recentActiveTask->status_kurasi === 'berlangsung' ? 'Sedang Berlangsung' : 'Siap Dinilai' }}</span>
-                                </span>
+                    @php
+                        $pct = max(0, min(100, (int) ($progress['percentage'] ?? 0)));
+                        $assessedCount = (int) ($progress['assessed'] ?? 0);
+                        $totalCount = (int) ($progress['total'] ?? 0);
+                        $remainingCount = max(0, $totalCount - $assessedCount);
+                        // Semi-circle arc length for radius 80: pi * 80 = 251.33
+                        $arcTotal = 251.33;
+                        $arcDone = round(($pct / 100) * $arcTotal, 2);
+                    @endphp
 
-                                <h2 class="kurator-focus-title">{{ $recentActiveTask->nama_periode }}</h2>
-                                <p class="kurator-focus-desc">
-                                    Lanjutkan penilaian produk UMKM yang lolos legalitas pada periode ini. Nilai tersimpan otomatis setiap langkah.
-                                </p>
+                    {{-- Baris 1: Obsidian Focus Tile + Semi-Donut Gauge (Fenco DNA) --}}
+                    <section aria-label="Tugas kurasi aktif dan progres" class="kurator-bento-hero">
+                        @if($recentActiveTask)
+                            <div class="kurator-focus-card">
+                                <div>
+                                    <span class="status-badge status-badge--dark-inverse">
+                                        <i data-lucide="activity" aria-hidden="true"></i>
+                                        <span>{{ $recentActiveTask->status_kurasi === 'berlangsung' ? 'Sedang Berlangsung' : 'Siap Dinilai' }}</span>
+                                    </span>
 
-                                <div class="kurator-progress-wrap">
-                                    <div class="kurator-progress-meta">
-                                        <span>Progres penilaian produk</span>
-                                        <strong class="tabular-nums">{{ $progress['assessed'] }} dari {{ $progress['total'] }} produk</strong>
-                                    </div>
-                                    <div class="kurator-progress-track" role="progressbar" aria-label="Progres penilaian kurasi" aria-valuenow="{{ $progress['percentage'] }}" aria-valuemin="0" aria-valuemax="100">
-                                        <div class="kurator-progress-fill" style="width: {{ $progress['percentage'] }}%;"></div>
-                                    </div>
+                                    <h2 class="kurator-focus-title">{{ $recentActiveTask->nama_periode }}</h2>
+                                    <p class="kurator-focus-desc">
+                                        Lanjutkan penilaian produk UMKM lolos legalitas pada periode ini. Setiap jawaban rubrik tersimpan otomatis.
+                                    </p>
                                 </div>
 
-                                <a href="{{ route('kurator.penilaian.detail', $recentActiveTask->id_periode_kurasi) }}" class="btn-institutional btn-institutional--light-on-dark">
-                                    <span>Lanjutkan Penilaian</span>
-                                    <i data-lucide="arrow-right" aria-hidden="true"></i>
-                                </a>
-                            </div>
-
-                            <div class="kurator-focus-stat">
-                                <div class="kurator-focus-pct">{{ $progress['percentage'] }}%</div>
-                                <div class="kurator-focus-stat-label">
-                                    Selesai dinilai ({{ $progress['assessed'] }}/{{ $progress['total'] }} produk)
+                                <div class="d-flex flex-wrap align-items-center justify-content-between" style="gap: 16px;">
+                                    <a href="{{ route('kurator.penilaian.detail', $recentActiveTask->id_periode_kurasi) }}" class="btn-institutional btn-institutional--light-on-dark">
+                                        <span>Lanjutkan Penilaian</span>
+                                        <i data-lucide="arrow-right" aria-hidden="true"></i>
+                                    </a>
+                                    <span class="tabular-nums" style="font-size: var(--font-size-sm); color: var(--color-ink-inverse-muted);">
+                                        {{ $assessedCount }} dari {{ $totalCount }} produk dinilai
+                                    </span>
                                 </div>
                             </div>
-                        </section>
-                    @else
-                        <section aria-label="Status tugas kurasi" class="kurator-focus-card kurator-focus-card--done">
-                            <div>
-                                <span class="status-badge status-badge--dark-inverse">
-                                    <i data-lucide="check-circle" aria-hidden="true"></i>
-                                    <span>Semua Tugas Selesai</span>
-                                </span>
-                                <h2 class="kurator-focus-title">Tidak Ada Periode Kurasi Aktif</h2>
-                                <p class="kurator-focus-desc">
-                                    Seluruh periode kurasi yang ditugaskan kepada Anda telah selesai. Anda dapat meninjau riwayat penilaian atau laporan hasil kurasi.
-                                </p>
+                        @else
+                            <div class="kurator-focus-card">
+                                <div>
+                                    <span class="status-badge status-badge--dark-inverse">
+                                        <i data-lucide="check-circle" aria-hidden="true"></i>
+                                        <span>Semua Tugas Selesai</span>
+                                    </span>
+                                    <h2 class="kurator-focus-title">Tidak Ada Periode Aktif</h2>
+                                    <p class="kurator-focus-desc">
+                                        Seluruh periode kurasi yang ditugaskan kepada Anda telah selesai. Anda dapat meninjau riwayat tugas atau hasil kurasi.
+                                    </p>
+                                </div>
+
                                 <div class="d-flex flex-wrap" style="gap: 12px;">
                                     <a href="{{ route('kurator.penilaian.index') }}" class="btn-institutional btn-institutional--light-on-dark">
-                                        <i data-lucide="history" aria-hidden="true"></i>
                                         <span>Lihat Riwayat Tugas</span>
                                     </a>
                                     <a href="{{ route('hasil.index') }}" class="btn-institutional btn-institutional--primary">
-                                        <i data-lucide="bar-chart-3" aria-hidden="true"></i>
                                         <span>Buka Hasil Kurasi</span>
                                     </a>
                                 </div>
                             </div>
-                        </section>
-                    @endif
+                        @endif
 
-                    {{-- Ringkasan 3 Kartu KPI --}}
+                        {{-- Semi-Donut Progress Gauge Card (Ref 2 Analytics Silhouette) --}}
+                        <div class="gauge-card">
+                            <div>
+                                <h2 class="bento-card-title">Progres Penilaian</h2>
+                                <p class="bento-card-subtitle">
+                                    {{ $recentActiveTask ? $recentActiveTask->nama_periode : 'Status penyelesaian keseluruhan' }}
+                                </p>
+                            </div>
+
+                            <div class="gauge-svg-wrap" role="img" aria-label="Progres penilaian {{ $recentActiveTask ? $pct : 100 }} persen selesai">
+                                <svg class="gauge-svg" viewBox="0 0 200 112">
+                                    {{-- Background Track Arc --}}
+                                    <path
+                                        d="M 20 100 A 80 80 0 0 1 180 100"
+                                        fill="none"
+                                        stroke="#EFECE4"
+                                        stroke-width="18"
+                                        stroke-linecap="round" />
+                                    @if($recentActiveTask && $remainingCount > 0)
+                                        {{-- Remaining Sand Accent Arc --}}
+                                        <path
+                                            d="M 20 100 A 80 80 0 0 1 180 100"
+                                            fill="none"
+                                            stroke="#E2BE68"
+                                            stroke-width="18"
+                                            stroke-linecap="round"
+                                            opacity="0.65" />
+                                    @endif
+                                    {{-- Completed Dusty-Blue Arc --}}
+                                    <path
+                                        d="M 20 100 A 80 80 0 0 1 180 100"
+                                        fill="none"
+                                        stroke="#6E8EC9"
+                                        stroke-width="18"
+                                        stroke-linecap="round"
+                                        stroke-dasharray="{{ $recentActiveTask ? $arcDone : $arcTotal }} {{ $arcTotal }}" />
+                                </svg>
+                                <div class="gauge-center-label">
+                                    <div class="gauge-pct">{{ $recentActiveTask ? $pct : 100 }}%</div>
+                                    <div class="gauge-sub">Selesai</div>
+                                </div>
+                            </div>
+
+                            <div class="gauge-legend">
+                                <span class="gauge-legend-item tabular-nums">
+                                    <span class="gauge-dot gauge-dot--done" aria-hidden="true"></span>
+                                    <span>Selesai ({{ $recentActiveTask ? $assessedCount : $totalProductsCount }})</span>
+                                </span>
+                                <span class="gauge-legend-item tabular-nums">
+                                    <span class="gauge-dot gauge-dot--remaining" aria-hidden="true"></span>
+                                    <span>Sisa ({{ $recentActiveTask ? $remainingCount : 0 }})</span>
+                                </span>
+                            </div>
+                        </div>
+                    </section>
+
+                    {{-- Baris 2: 3 Kartu KPI Monokrom Tenang --}}
                     <section aria-label="Ringkasan statistik kurator" class="kpi-grid-3">
                         <a href="{{ route('kurator.penilaian.index') }}" class="kpi-card kpi-card--interactive">
                             <div class="kpi-card-top">
                                 <span class="kpi-card-label">Tugas Aktif</span>
-                                <span class="kpi-card-icon kpi-card-icon--primary" aria-hidden="true">
-                                    <i data-lucide="clipboard-pen"></i>
+                                <span class="kpi-card-icon" aria-hidden="true">
+                                    <i data-lucide="clipboard-list"></i>
                                 </span>
                             </div>
                             <div>
-                                <div class="kpi-card-value kpi-card-value--primary">{{ $activeTasksCount }}</div>
+                                <div class="kpi-card-value">{{ $activeTasksCount }}</div>
                                 <div class="kpi-card-meta">
                                     <span>Periode perlu dinilai</span>
                                     <span class="kpi-card-link-hint">Buka <i data-lucide="chevron-right" class="lucide-xs" aria-hidden="true"></i></span>
@@ -110,7 +164,7 @@
                         <div class="kpi-card">
                             <div class="kpi-card-top">
                                 <span class="kpi-card-label">Produk Telah Dinilai</span>
-                                <span class="kpi-card-icon kpi-card-icon--warning" aria-hidden="true">
+                                <span class="kpi-card-icon" aria-hidden="true">
                                     <i data-lucide="package"></i>
                                 </span>
                             </div>
@@ -125,12 +179,12 @@
                         <a href="{{ route('hasil.index') }}" class="kpi-card kpi-card--interactive">
                             <div class="kpi-card-top">
                                 <span class="kpi-card-label">Periode Selesai</span>
-                                <span class="kpi-card-icon kpi-card-icon--success" aria-hidden="true">
+                                <span class="kpi-card-icon" aria-hidden="true">
                                     <i data-lucide="check-circle"></i>
                                 </span>
                             </div>
                             <div>
-                                <div class="kpi-card-value kpi-card-value--success">{{ $completedTasksCount }}</div>
+                                <div class="kpi-card-value">{{ $completedTasksCount }}</div>
                                 <div class="kpi-card-meta">
                                     <span>Laporan hasil tersedia</span>
                                     <span class="kpi-card-link-hint">Lihat <i data-lucide="chevron-right" class="lucide-xs" aria-hidden="true"></i></span>
@@ -139,7 +193,7 @@
                         </a>
                     </section>
 
-                    {{-- Informasi Metode Penilaian --}}
+                    {{-- Catatan Metode Penilaian --}}
                     <div class="alert-institutional alert-institutional--info" role="note">
                         <i data-lucide="info" aria-hidden="true"></i>
                         <span>

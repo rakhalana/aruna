@@ -1,20 +1,20 @@
 // ============================================
 // Dashboard Page Styles (Admin & Kurator)
-// Calm Institutional Bento for PNS 30-50
+// True Floating Warm Bento (Fenco + Nadia + ARUNA)
 // ============================================
 .dashboard-main {
     background-color: var(--color-canvas);
 }
 
 .dashboard-content {
-    padding: var(--space-6) var(--space-8) var(--space-10);
+    padding: var(--space-3) var(--space-8) var(--space-10);
     max-width: 1440px;
 
     @media (max-width: ($tablet-bkp - 0.02px)) {
-        padding: var(--space-5) var(--space-4) var(--space-8);
+        padding: var(--space-2) var(--space-4) var(--space-8);
     }
 
-    // Page Greeting Header
+    // Editorial Greeting Directly in Canvas
     .dashboard-header {
         display: flex;
         flex-wrap: wrap;
@@ -29,7 +29,8 @@
         font-weight: 700;
         color: var(--color-ink-primary);
         line-height: var(--line-height-tight);
-        margin: 0 0 var(--space-1);
+        letter-spacing: -0.02em;
+        margin: 0 0 4px;
 
         @media (max-width: ($mobile-bkp - 0.02px)) {
             font-size: 1.5rem;
@@ -40,7 +41,7 @@
         font-size: var(--font-size-md);
         color: var(--color-ink-secondary);
         margin: 0;
-        max-width: 68ch;
+        max-width: 66ch;
     }
 
     .dashboard-header-actions {
@@ -49,38 +50,116 @@
         gap: var(--space-3);
     }
 
-    // KPI Grids
-    .kpi-grid-4 {
+    // ============================================
+    // Admin Bento Row 1: Asymmetric 3-Column Composition
+    // (Focal Dusty-Cobalt Tile + Stacked Master KPIs + Fenco Pill Bar Chart)
+    // ============================================
+    .bento-hero-grid {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.92fr) minmax(0, 1.25fr);
         gap: var(--space-5);
         margin-bottom: var(--space-6);
 
-        @media (max-width: 1199.98px) {
+        @media (max-width: 1240px) {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        @media (max-width: ($mobile-bkp - 0.02px)) {
+        @media (max-width: ($tablet-bkp - 0.02px)) {
             grid-template-columns: 1fr;
         }
     }
 
-    .kpi-grid-3 {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+    // Signature Focal Dusty-Cobalt Card (Ref 2 Bank Tile + Ref 1 Soft Blue)
+    .focal-cobalt-card {
+        background: linear-gradient(135deg, var(--color-focal-start) 0%, var(--color-focal-end) 100%);
+        color: #ffffff;
+        border-radius: var(--radius-lg);
+        padding: 26px;
+        box-shadow: 0 12px 28px rgba(61, 100, 181, 0.22);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
         gap: var(--space-5);
-        margin-bottom: var(--space-6);
+        position: relative;
+        overflow: hidden;
+        min-height: 248px;
+    }
 
-        @media (max-width: ($big-tablet-bkp - 0.02px)) {
-            grid-template-columns: 1fr;
+    .focal-cobalt-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3);
+    }
+
+    .focal-cobalt-label {
+        font-size: var(--font-size-sm);
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .focal-cobalt-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        border-radius: var(--radius-pill);
+        background-color: rgba(255, 255, 255, 0.18);
+        color: #ffffff;
+        font-size: var(--font-size-xs);
+        font-weight: 600;
+    }
+
+    .focal-cobalt-figure {
+        font-size: 2.75rem;
+        font-weight: 700;
+        line-height: 1.05;
+        color: #ffffff;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.02em;
+    }
+
+    .focal-cobalt-caption {
+        font-size: var(--font-size-sm);
+        color: rgba(255, 255, 255, 0.88);
+        margin-top: 6px;
+    }
+
+    .focal-cobalt-footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3);
+    }
+
+    // Center Stacked Master Metrics Column
+    .bento-stack-col {
+        display: grid;
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        gap: var(--space-4);
+    }
+
+    // Compact Pill Bar Trend Card in Hero Row
+    .bento-trend-hero {
+        @media (max-width: 1240px) and (min-width: $tablet-bkp) {
+            grid-column: 1 / -1;
         }
     }
 
-    // Main Bento Analytics Grid (Admin Row 2)
+    .trend-chart-wrap {
+        position: relative;
+        height: 175px;
+        width: 100%;
+    }
+
+    // ============================================
+    // Admin Bento Row 2: Top 5 List + AHP Priority Bars
+    // ============================================
     .bento-analytics-grid {
         display: grid;
-        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-        gap: var(--space-6);
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: var(--space-5);
         margin-bottom: var(--space-6);
 
         @media (max-width: 1199.98px) {
@@ -88,14 +167,13 @@
         }
     }
 
-    // Period Filter Select inside Card Header
     .periode-select {
         min-height: 40px;
-        min-width: 190px;
-        padding: 0 var(--space-3);
-        border-radius: var(--radius-sm);
-        border: 1.5px solid var(--color-border-strong);
-        background-color: var(--color-surface);
+        min-width: 180px;
+        padding: 0 14px;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--color-border-strong);
+        background-color: var(--color-surface-subtle);
         color: var(--color-ink-primary);
         font-size: var(--font-size-sm);
         font-weight: 500;
@@ -108,75 +186,67 @@
         }
     }
 
-    // Top 5 Product List (Spacious Fenco-inspired list rows)
+    // Spacious Borderless Transaction-Style Top 5 List (Ref 2)
     .top5-list {
         list-style: none;
-        padding: 0;
+        padding: 4px 12px 12px;
         margin: 0;
     }
 
     .top5-item {
         display: grid;
-        grid-template-columns: 36px 46px minmax(0, 1fr) auto;
+        grid-template-columns: 32px 44px minmax(0, 1fr) auto;
         align-items: center;
         gap: var(--space-3);
-        padding: var(--space-4) var(--space-6);
-        border-bottom: 1px solid var(--color-border);
+        padding: 12px 14px;
+        border-radius: var(--radius-md);
         transition: background-color var(--duration-fast) var(--ease-standard);
-
-        &:last-child {
-            border-bottom: none;
-        }
 
         &:hover {
             background-color: var(--color-surface-subtle);
         }
 
         @media (max-width: ($mobile-bkp - 0.02px)) {
-            grid-template-columns: 32px 42px minmax(0, 1fr);
-            padding: var(--space-4);
+            grid-template-columns: 28px 40px minmax(0, 1fr);
+            padding: 12px 10px;
         }
     }
 
     .top5-rank {
-        width: 32px;
-        height: 32px;
+        width: 30px;
+        height: 30px;
         border-radius: 50%;
-        font-size: var(--font-size-sm);
+        font-size: var(--font-size-xs);
         font-weight: 700;
         font-variant-numeric: tabular-nums;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        background-color: var(--color-surface-subtle);
+        background-color: var(--color-canvas);
         color: var(--color-ink-secondary);
-        border: 1px solid var(--color-border);
 
         &--1 {
             background-color: #fef3c7;
-            border-color: #f5d99b;
-            color: #925400;
+            color: #8a4b08;
         }
 
         &--2 {
-            background-color: #eef2f6;
-            border-color: #cbd5e1;
-            color: #334155;
+            background-color: #eaecef;
+            color: #2f3640;
         }
 
         &--3 {
-            background-color: #f8ebe4;
-            border-color: #e4c1ae;
-            color: #8a3f1f;
+            background-color: #f6e7df;
+            color: #843d1d;
         }
     }
 
     .top5-thumb {
         width: 44px;
         height: 44px;
-        border-radius: var(--radius-sm);
+        border-radius: 50%;
         overflow: hidden;
-        background-color: var(--color-surface-subtle);
+        background-color: var(--color-canvas);
         border: 1px solid var(--color-border);
         display: flex;
         align-items: center;
@@ -206,7 +276,7 @@
 
     .top5-brand {
         font-size: var(--font-size-xs);
-        color: var(--color-ink-secondary);
+        color: var(--color-ink-muted);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -232,17 +302,17 @@
         color: var(--color-ink-primary);
         font-variant-numeric: tabular-nums;
         text-align: right;
-        min-width: 56px;
+        min-width: 54px;
     }
 
-    // Horizontal AHP Weight Bars (Replaces 10-color Rainbow Doughnut)
+    // Horizontal AHP Pill Bars
     .ahp-bar-list {
         list-style: none;
         padding: 0;
         margin: 0;
         display: flex;
         flex-direction: column;
-        gap: var(--space-4);
+        gap: 14px;
     }
 
     .ahp-bar-item {
@@ -292,13 +362,6 @@
         }
     }
 
-    // Trend Chart Container
-    .trend-chart-wrap {
-        position: relative;
-        height: 290px;
-        width: 100%;
-    }
-
     .bento-footer-link {
         font-size: var(--font-size-sm);
         font-weight: 600;
@@ -314,26 +377,51 @@
         }
     }
 
+    .bento-pill-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 12px;
+        border-radius: var(--radius-pill);
+        background-color: var(--color-canvas);
+        color: var(--color-ink-secondary);
+        font-size: var(--font-size-xs);
+        font-weight: 600;
+        text-decoration: none;
+
+        &:hover {
+            background-color: var(--color-primary-soft);
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+    }
+
     // ============================================
-    // Kurator Hero Focus Card (Deep Charcoal Emphasis)
+    // Kurator Bento Row 1: Obsidian Focus + Fenco Semi-Donut Gauge
     // ============================================
+    .kurator-bento-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.95fr);
+        gap: var(--space-5);
+        margin-bottom: var(--space-6);
+
+        @media (max-width: 1100px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
     .kurator-focus-card {
         background-color: var(--color-surface-emphasis);
         color: var(--color-ink-inverse);
-        border: 1px solid rgba(255, 255, 255, 0.08);
         border-radius: var(--radius-lg);
-        box-shadow: var(--shadow-sm);
+        box-shadow: var(--shadow-dock);
         padding: var(--space-8);
-        margin-bottom: var(--space-6);
-        display: grid;
-        grid-template-columns: minmax(0, 1.5fr) minmax(220px, 0.7fr);
-        align-items: center;
-        gap: var(--space-8);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: var(--space-5);
 
-        @media (max-width: ($big-tablet-bkp - 0.02px)) {
-            grid-template-columns: 1fr;
+        @media (max-width: ($tablet-bkp - 0.02px)) {
             padding: var(--space-6);
-            gap: var(--space-5);
         }
     }
 
@@ -349,65 +437,99 @@
         font-size: var(--font-size-md);
         color: var(--color-ink-inverse-muted);
         line-height: var(--line-height-base);
-        margin: 0 0 var(--space-5);
+        margin: 0;
+        max-width: 54ch;
     }
 
-    .kurator-progress-wrap {
-        margin-bottom: var(--space-6);
-    }
-
-    .kurator-progress-meta {
+    // Semi-Donut Progress Gauge Card (Exact Fenco Analytics Silhouette)
+    .gauge-card {
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-xs);
+        padding: 24px 26px;
         display: flex;
+        flex-direction: column;
         justify-content: space-between;
-        align-items: baseline;
-        font-size: var(--font-size-sm);
-        color: var(--color-ink-inverse-muted);
-        margin-bottom: var(--space-2);
-
-        strong {
-            color: var(--color-ink-inverse);
-            font-weight: 600;
-        }
     }
 
-    .kurator-progress-track {
+    .gauge-svg-wrap {
+        position: relative;
+        width: 220px;
+        height: 126px;
+        margin: var(--space-2) auto 0;
+    }
+
+    .gauge-svg {
         width: 100%;
-        height: 10px;
-        border-radius: var(--radius-pill);
-        background-color: rgba(255, 255, 255, 0.14);
-        overflow: hidden;
-    }
-
-    .kurator-progress-fill {
         height: 100%;
-        border-radius: var(--radius-pill);
-        background-color: #60a5fa;
+        overflow: visible;
     }
 
-    .kurator-focus-stat {
-        background-color: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: var(--radius-md);
-        padding: var(--space-5);
+    .gauge-center-label {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 6px;
         text-align: center;
     }
 
-    .kurator-focus-pct {
-        font-size: 2.5rem;
+    .gauge-pct {
+        font-size: 2rem;
         font-weight: 700;
         line-height: 1.1;
-        color: var(--color-ink-inverse);
+        color: var(--color-ink-primary);
         font-variant-numeric: tabular-nums;
     }
 
-    .kurator-focus-stat-label {
-        font-size: var(--font-size-sm);
-        color: var(--color-ink-inverse-muted);
-        margin-top: var(--space-2);
+    .gauge-sub {
+        font-size: var(--font-size-xs);
+        color: var(--color-ink-muted);
+        font-weight: 500;
     }
 
-    .kurator-focus-card--done {
-        grid-template-columns: 1fr;
-        text-align: left;
+    .gauge-legend {
+        display: flex;
+        justify-content: center;
+        gap: var(--space-5);
+        margin-top: var(--space-4);
+        padding-top: var(--space-3);
+        border-top: 1px solid var(--color-border);
+    }
+
+    .gauge-legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: var(--font-size-xs);
+        color: var(--color-ink-secondary);
+        font-weight: 500;
+    }
+
+    .gauge-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex-shrink: 0;
+
+        &--done {
+            background-color: var(--color-accent-slate);
+        }
+
+        &--remaining {
+            background-color: var(--color-accent-sand);
+        }
+    }
+
+    // 3-Column KPI Grid
+    .kpi-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-5);
+        margin-bottom: var(--space-6);
+
+        @media (max-width: ($big-tablet-bkp - 0.02px)) {
+            grid-template-columns: 1fr;
+        }
     }
 }

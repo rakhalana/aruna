@@ -118,7 +118,7 @@
                             <button class="btn btn-outline-primary rounded-pill px-4 py-2 mr-2 mb-2 shadow-sm"
                                 data-toggle="modal" data-target="#modalEditProduk-{{ $item->id_alternatif }}"
                                 data-dismiss="modal">
-                                <i data-lucide="edit-3" class="mr-2"></i>Ubah Data
+                                <i data-lucide="pencil" class="mr-2"></i>Ubah Data
                             </button>
                             <button class="btn btn-outline-danger rounded-pill px-4 py-2 mb-2 shadow-sm"
                                 data-toggle="modal" data-target="#modalDeleteProduk-{{ $item->id_alternatif }}"

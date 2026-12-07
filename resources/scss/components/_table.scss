@@ -225,15 +225,17 @@
         input {
             min-height: 42px;
             border: 1.5px solid var(--color-border-strong);
-            border-radius: var(--radius-sm);
-            padding: 6px 12px;
+            border-radius: var(--radius-pill);
+            padding: 6px 16px;
             font-size: var(--font-size-sm);
             color: var(--color-ink-primary);
-            background-color: var(--color-surface);
+            background-color: var(--color-surface-subtle);
             transition: border-color var(--duration-fast) var(--ease-standard),
+                background-color var(--duration-fast) var(--ease-standard),
                 box-shadow var(--duration-fast) var(--ease-standard);
 
             &:focus {
+                background-color: var(--color-surface);
                 border-color: var(--color-primary);
                 box-shadow: var(--focus-ring);
                 outline: none;
@@ -318,7 +320,7 @@
                 align-items: center;
                 justify-content: center;
                 border: 1px solid var(--color-border);
-                border-radius: var(--radius-sm) !important;
+                border-radius: var(--radius-pill) !important;
                 color: var(--color-ink-secondary);
                 background-color: var(--color-surface);
                 font-weight: 600;
