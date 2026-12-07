@@ -12,12 +12,11 @@
             <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-0 dashboard-main">
                 @include('layouts.navbar')
 
-                <div class="px-4 py-3 dashboard-content" data-aos="fade-up">
-                    <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="dashboard-content">
+                    <div class="page-header-bar">
                         <div>
-                            <h4 class="font-weight-bold text-primary mb-1">Bobot Kriteria</h4>
-                            <p class="text-muted small mb-0">Penentuan tingkat kepentingan antar kriteria menggunakan AHP
-                                (Analytical Hierarchy Process).</p>
+                            <h1 class="page-title">Bobot Kriteria AHP</h1>
+                            <p class="page-subtitle">Penentuan tingkat kepentingan antar kriteria menggunakan Analytical Hierarchy Process (batas konsistensi CR &le; 0,10).</p>
                         </div>
                     </div>
 
@@ -64,28 +63,22 @@
                             <form action="{{ route('admin.bobot.calculate') }}" method="POST">
                                 @csrf
 
-                                <div class="d-flex flex-column flex-xl-row justify-content-between align-items-xl-center mb-4 bg-white p-3 rounded-lg shadow-sm border"
-                                    style="position: sticky; top: 70px; z-index: 1020;">
-                                    <div class="d-flex align-items-center mb-3 mb-xl-0 mr-xl-4 text-muted">
-                                        <div class="rounded-circle mr-3 d-flex align-items-center justify-content-center text-primary"
-                                            style="width: 48px; height: 48px; flex-shrink: 0; background-color: rgba(78, 115, 223, 0.1);">
-                                            <i data-lucide="help-circle" style="width: 24px; height: 24px;"></i>
+                                <div class="ahp-sticky-bar d-flex flex-column flex-xl-row justify-content-between align-items-xl-center">
+                                    <div class="d-flex align-items-center mb-3 mb-xl-0 mr-xl-4">
+                                        <div class="ahp-guide-icon mr-3" aria-hidden="true">
+                                            <i data-lucide="help-circle"></i>
                                         </div>
-                                        <div class="small" style="line-height: 1.6;">
-                                            <strong class="text-dark d-block mb-1">Panduan Pengisian Form
-                                                Perbandingan</strong>
-                                            Pilih angka pada slider ke arah kriteria yang
-                                            <strong>lebih penting</strong>. Semakin jauh angkanya, semakin mutlak
-                                            kepentingannya. Pilih angka <strong>1</strong> (tengah) jika keduanya sama
-                                            penting.
+                                        <div style="font-size: var(--font-size-sm); color: var(--color-ink-secondary); line-height: 1.55;">
+                                            <strong class="d-block mb-1" style="color: var(--color-ink-primary);">Panduan Pengisian Perbandingan Kriteria</strong>
+                                            Pilih angka ke arah kriteria yang <strong>lebih penting</strong>. Semakin besar angkanya, semakin dominan kepentingannya. Pilih angka <strong>1</strong> (tengah) jika keduanya sama penting.
                                         </div>
                                     </div>
                                     <button type="submit" id="btn-simpan-ahp"
-                                        class="btn btn-primary shadow-sm rounded-pill font-weight-bold d-flex align-items-center justify-content-center px-4"
-                                        style="white-space: nowrap; flex-shrink: 0; height: 48px; transition: all 0.3s;">
-                                        <div id="btn-content-simpan" class="d-flex align-items-center">
-                                            <i data-lucide="save" class="mr-2" style="width: 18px; height: 18px;"></i>Simpan
-                                            Bobot AHP
+                                        class="btn-institutional btn-institutional--primary"
+                                        style="min-height: 48px; flex-shrink: 0;">
+                                        <div id="btn-content-simpan" class="d-flex align-items-center" style="gap: 8px;">
+                                            <i data-lucide="save" aria-hidden="true"></i>
+                                            <span>Simpan Bobot AHP</span>
                                         </div>
                                     </button>
                                 </div>

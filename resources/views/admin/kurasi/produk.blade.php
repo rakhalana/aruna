@@ -17,21 +17,26 @@
         <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-0 dashboard-main">
             @include('layouts.navbar')
 
-            <div class="px-4 py-3 dashboard-content" data-aos="fade-up">
+            <div class="dashboard-content">
                 @php $isReadonly = $periode->status_kurasi !== 'belum'; @endphp
-                <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="page-header-bar">
                     <div>
-                        <h4 class="font-weight-bold text-primary mb-1">
+                        <h1 class="page-title">
                             {{ $isReadonly ? 'Daftar' : 'Kelola' }} Produk: {{ $periode->nama_periode }}
-                        </h4>
-                        <p class="text-muted small mb-0 mt-2">
+                        </h1>
+                        <p class="page-subtitle">
                             @if($isReadonly)
-                                Produk yang terdaftar pada periode kurasi: <strong class="text-dark">{{ $periode->nama_periode }}</strong>.
-                                <span class="badge badge-{{ $periode->status_kurasi == 'selesai' ? 'success' : 'warning' }} ml-1">{{ ucfirst($periode->status_kurasi) }}</span>
+                                Daftar produk peserta pada periode kurasi ini terkunci karena status periode sudah <strong>{{ ucfirst($periode->status_kurasi) }}</strong>.
                             @else
-                                Pilih produk-produk yang akan dinilai pada periode kurasi: <strong class="text-dark">{{ $periode->nama_periode }}</strong>.
+                                Centang produk UMKM yang akan diikutsertakan dalam penilaian periode kurasi <strong>{{ $periode->nama_periode }}</strong>.
                             @endif
                         </p>
+                    </div>
+                    <div class="page-actions">
+                        <a href="{{ route('admin.kurasi.index') }}" class="btn-institutional btn-institutional--secondary">
+                            <i data-lucide="arrow-left" aria-hidden="true"></i>
+                            <span>Kembali</span>
+                        </a>
                     </div>
                 </div>
 
@@ -57,10 +62,11 @@
                     <form action="{{ route('admin.kurasi.produk.store', $periode->id_periode_kurasi) }}" method="POST">
                         @csrf
                         <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
-                            <h6 class="m-0 font-weight-bold text-dark"><i data-lucide="list-checks" class="mr-2 text-primary" style="width: 18px;"></i>Daftar Produk (Alternatif)</h6>
+                            <h6 class="m-0 font-weight-bold text-dark"><i data-lucide="list-checks" class="mr-2 text-primary" aria-hidden="true"></i>Daftar Produk (Alternatif)</h6>
                             @if(!$isReadonly)
-                            <button type="submit" class="btn btn-primary btn-sm rounded-pill font-weight-bold px-4 shadow-sm">
-                                <i data-lucide="save" class="mr-2" style="width: 14px;"></i>Simpan Pilihan Produk
+                            <button type="submit" class="btn-institutional btn-institutional--primary" style="min-height: 42px;">
+                                <i data-lucide="save" aria-hidden="true"></i>
+                                <span>Simpan Pilihan Produk</span>
                             </button>
                             @endif
                         </div>

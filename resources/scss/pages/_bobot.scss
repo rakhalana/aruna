@@ -1,39 +1,84 @@
+// ============================================
+// Pembobotan Kriteria AHP (PNS 30-50)
+// ============================================
+.ahp-sticky-bar {
+    position: sticky;
+    top: 78px;
+    z-index: 40;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-4) var(--space-5);
+    margin-bottom: var(--space-5);
+}
+
+.ahp-guide-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-primary-soft);
+    border: 1px solid var(--color-primary-border);
+    color: var(--color-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ahp-radio-group {
+    background-color: var(--color-surface-subtle) !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-pill);
+    padding: 6px 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+}
+
 .ahp-radio-btn {
-    width: 34px;
-    height: 34px;
-    display: flex;
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
     cursor: pointer;
-    font-size: 14px;
-    font-weight: bold;
-    color: #6c757d;
-    background: #fff;
-    border: 1px solid #ced4da;
-    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink-secondary);
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-border-strong);
+    transition: background-color var(--duration-fast) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard),
+        color var(--duration-fast) var(--ease-standard),
+        transform var(--duration-fast) var(--ease-standard);
+
+    &:hover {
+        background-color: var(--color-canvas);
+        border-color: var(--color-ink-muted);
+        color: var(--color-ink-primary);
+    }
 }
-.ahp-radio-btn:hover {
-    background: #e9ecef;
+
+input[type='radio']:checked + .ahp-btn-left {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    border-color: var(--color-primary);
+    box-shadow: 0 2px 6px rgba(29, 95, 214, 0.35);
 }
-input[type="radio"]:checked + .ahp-btn-left {
-    background: #0d6efd;
-    color: white;
-    border-color: #0d6efd;
-    transform: scale(1.15);
-    box-shadow: 0 4px 8px rgba(13, 110, 253, 0.3);
+
+input[type='radio']:checked + .ahp-btn-center {
+    background-color: var(--color-surface-emphasis);
+    color: #ffffff;
+    border-color: var(--color-surface-emphasis);
+    box-shadow: 0 2px 6px rgba(30, 36, 43, 0.25);
 }
-input[type="radio"]:checked + .ahp-btn-center {
-    background: #6c757d;
-    color: white;
-    border-color: #6c757d;
-    transform: scale(1.15);
-    box-shadow: 0 4px 8px rgba(108, 117, 125, 0.3);
-}
-input[type="radio"]:checked + .ahp-btn-right {
-    background: #198754;
-    color: white;
-    border-color: #198754;
-    transform: scale(1.15);
-    box-shadow: 0 4px 8px rgba(25, 135, 84, 0.3);
+
+input[type='radio']:checked + .ahp-btn-right {
+    background-color: var(--color-success);
+    color: #ffffff;
+    border-color: var(--color-success);
+    box-shadow: 0 2px 6px rgba(21, 115, 71, 0.3);
 }

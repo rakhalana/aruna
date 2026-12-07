@@ -12,21 +12,24 @@
             <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-0 dashboard-main">
                 @include('layouts.navbar')
 
-                <div class="px-4 py-3 dashboard-content" data-aos="fade-up">
-                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
-                        <div class="mb-3 mb-md-0">
-                            <h4 class="font-weight-bold text-primary mb-1">Manajemen Produk UMKM</h4>
-                            <p class="text-muted small mb-0">Kelola data produk, brand, dan filter legalitas sebelum masuk ke tahap kurasi.</p>
+                <div class="dashboard-content">
+                    <div class="page-header-bar">
+                        <div>
+                            <h1 class="page-title">Manajemen Produk UMKM</h1>
+                            <p class="page-subtitle">Kelola data master produk, identitas brand, dan verifikasi dokumen legalitas wajib sebelum masuk periode kurasi.</p>
                         </div>
-                        <div class="d-flex flex-wrap gap-2">
-                            <a href="{{ route('admin.produk.template') }}" class="btn btn-outline-secondary rounded-pill px-3 shadow-sm mr-2 mb-2 mb-md-0">
-                                <i data-lucide="download" class="mr-2" style="width: 18px; height: 18px;"></i>Template
+                        <div class="page-actions">
+                            <a href="{{ route('admin.produk.template') }}" class="btn-institutional btn-institutional--secondary">
+                                <i data-lucide="download" aria-hidden="true"></i>
+                                <span>Unduh Template</span>
                             </a>
-                            <button class="btn btn-success rounded-pill px-3 shadow-sm mr-2 mb-2 mb-md-0" data-toggle="modal" data-target="#modalImport">
-                                <i data-lucide="file-up" class="mr-2" style="width: 18px; height: 18px;"></i>Import
+                            <button type="button" class="btn-institutional btn-institutional--secondary" data-toggle="modal" data-target="#modalImport">
+                                <i data-lucide="file-up" aria-hidden="true"></i>
+                                <span>Import Excel</span>
                             </button>
-                            <button class="btn btn-primary rounded-pill px-4 shadow-sm mb-2 mb-md-0" data-toggle="modal" data-target="#modalAddProduk">
-                                <i data-lucide="plus-circle" class="mr-2" style="width: 18px; height: 18px;"></i>Tambah Produk
+                            <button type="button" class="btn-institutional btn-institutional--primary" data-toggle="modal" data-target="#modalAddProduk">
+                                <i data-lucide="plus-circle" aria-hidden="true"></i>
+                                <span>Tambah Produk</span>
                             </button>
                         </div>
                     </div>
@@ -89,19 +92,19 @@
                                                     <span class="text-sm font-weight-500 text-dark">{{ $item->nama_pemilik }}</span>
                                                 </td>
                                                 <td class="text-center">
-                                                    <div class="d-flex justify-content-center flex-wrap gap-1" style="gap: 4px;">
+                                                    <div class="d-flex justify-content-center flex-wrap" style="gap: 6px;">
                                                         @if($item->legalitas)
                                                             @if($item->legalitas->is_nib)
-                                                                <span class="badge badge-outline-secondary small px-2 py-1" style="font-size: 0.65rem; border: 1px solid #dee2e6;">NIB</span>
+                                                                <span class="doc-chip">NIB</span>
                                                             @endif
                                                             @if($item->legalitas->is_sertifikat_halal)
-                                                                <span class="badge badge-outline-secondary small px-2 py-1" style="font-size: 0.65rem; border: 1px solid #dee2e6;">HALAL</span>
+                                                                <span class="doc-chip">Halal</span>
                                                             @endif
                                                             @if($item->legalitas->is_bpom)
-                                                                <span class="badge badge-outline-secondary small px-2 py-1" style="font-size: 0.65rem; border: 1px solid #dee2e6;">BPOM</span>
+                                                                <span class="doc-chip">BPOM</span>
                                                             @endif
                                                             @if($item->legalitas->is_sp_pirt)
-                                                                <span class="badge badge-outline-secondary small px-2 py-1" style="font-size: 0.65rem; border: 1px solid #dee2e6;">PIRT</span>
+                                                                <span class="doc-chip">SP-PIRT</span>
                                                             @endif
                                                             @if(!$item->legalitas->is_nib && !$item->legalitas->is_sertifikat_halal && !$item->legalitas->is_bpom && !$item->legalitas->is_sp_pirt)
                                                                 <span class="text-muted small">-</span>
@@ -113,19 +116,27 @@
                                                 </td>
                                                 <td class="text-center">
                                                     @if($item->is_aktif)
-                                                        <span class="badge badge-pill badge-success px-3 py-2">Sudah Diisi</span>
+                                                        <span class="status-badge status-badge--success">
+                                                            <i data-lucide="check" aria-hidden="true"></i>
+                                                            <span>Sudah Diisi</span>
+                                                        </span>
                                                     @else
-                                                        <span class="badge badge-pill badge-warning px-3 py-2 text-white">Belum Diisi</span>
+                                                        <span class="status-badge status-badge--warning">
+                                                            <i data-lucide="clock" aria-hidden="true"></i>
+                                                            <span>Belum Diisi</span>
+                                                        </span>
                                                     @endif
                                                 </td>
                                                 <td class="text-center">
                                                     @if($item->legalitas && $item->legalitas->lolos_filter)
-                                                        <span class="badge badge-pill badge-success px-3 py-2">
-                                                            <i data-lucide="check-check" class="mr-1" style="width: 12px; height: 12px;"></i> Lolos
+                                                        <span class="status-badge status-badge--success">
+                                                            <i data-lucide="check-circle" aria-hidden="true"></i>
+                                                            <span>Lolos</span>
                                                         </span>
                                                     @else
-                                                        <span class="badge badge-pill badge-danger px-3 py-2">
-                                                            <i data-lucide="x-circle" class="mr-1" style="width: 12px; height: 12px;"></i> Tidak Lolos
+                                                        <span class="status-badge status-badge--danger">
+                                                            <i data-lucide="x-circle" aria-hidden="true"></i>
+                                                            <span>Tidak Lolos</span>
                                                         </span>
                                                     @endif
                                                 </td>
@@ -178,11 +189,6 @@
 @push('scripts')
 <script>
     $(document).ready(function() {
-        AOS.init({
-            duration: 800,
-            once: true
-        });
-
         $('#tableProduk').DataTable({
             "language": {
                 "search": "Cari produk:",

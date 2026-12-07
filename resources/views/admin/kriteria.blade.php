@@ -12,12 +12,11 @@
             <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-0 dashboard-main">
                 @include('layouts.navbar')
 
-                <div class="px-4 py-3 dashboard-content" data-aos="fade-up">
-                    <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="dashboard-content">
+                    <div class="page-header-bar">
                         <div>
-                            <h4 class="font-weight-bold text-primary mb-1">Manajemen Kriteria & Parameter</h4>
-                            <p class="text-muted small mb-0">Konfigurasi kriteria penilaian dan aktifkan/nonaktifkan skala
-                                penilaian.</p>
+                            <h1 class="page-title">Manajemen Kriteria & Parameter</h1>
+                            <p class="page-subtitle">Konfigurasi kriteria penilaian, nilai target ideal, dan rubrik skala aktif (1-5).</p>
                         </div>
                     </div>
 
@@ -52,23 +51,22 @@
                                             <span class="target-pill mr-3">
                                                 Nilai Target: {{ $item->target_nilai }}
                                             </span>
-                                            <button class="btn btn-sm btn-light btn-collapse-trigger shadow-sm collapsed mr-2"
+                                            <button class="btn btn-collapse-trigger collapsed mr-2"
                                                 type="button" data-toggle="collapse"
-                                                data-target="#collapse-{{ $item->id_kriteria }}" aria-expanded="false">
-                                                <i data-lucide="chevron-down" style="width: 16px; height: 16px;"></i>
+                                                data-target="#collapse-{{ $item->id_kriteria }}" aria-expanded="false"
+                                                aria-label="Tampilkan atau sembunyikan skala {{ $item->nama_kriteria }}">
+                                                <i data-lucide="chevron-down" style="width: 18px; height: 18px;" aria-hidden="true"></i>
                                             </button>
-                                            <button class="btn btn-sm btn-outline-primary px-3 rounded-pill" data-toggle="modal"
+                                            <button class="btn-institutional btn-institutional--secondary" style="min-height: 40px; padding: 0 14px;" data-toggle="modal"
                                                 data-target="#modalEdit-{{ $item->id_kriteria }}">
-                                                <i data-lucide="pencil" class="mr-sm-1"
-                                                    style="width: 13px; height: 13px;"></i><span
-                                                    class="d-none d-sm-inline">Edit</span>
+                                                <i data-lucide="pencil" class="lucide-sm" aria-hidden="true"></i>
+                                                <span class="d-none d-sm-inline">Edit</span>
                                             </button>
                                         </div>
                                     </div>
                                     <div class="collapse" id="collapse-{{ $item->id_kriteria }}">
                                         <div class="card-body pt-0">
-                                            <div class="p-3 mb-3 bg-light rounded-lg text-muted small"
-                                                style="border-left: 4px solid #4a90e2; font-size: 0.82rem; line-height: 1.5;">
+                                            <div class="kriteria-desc-box">
                                                 {{ $item->deskripsi_kriteria }}
                                             </div>
 
@@ -147,14 +145,11 @@
 @push('scripts')
     <script>
         $(document).ready(function () {
-            AOS.init({
-                duration: 800,
-                once: true
-            });
-
             // Re-initialize Lucide icons after modals are shown
             $(document).on('shown.bs.modal', function () {
-                lucide.createIcons();
+                if (window.lucide) {
+                    window.lucide.createIcons();
+                }
             });
         });
     </script>

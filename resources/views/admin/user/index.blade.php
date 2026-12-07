@@ -12,16 +12,19 @@
             <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-0 dashboard-main">
                 @include('layouts.navbar')
 
-                <div class="px-4 py-3 dashboard-content" data-aos="fade-up">
-                    <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="dashboard-content">
+                    <div class="page-header-bar">
                         <div>
-                            <h4 class="font-weight-bold text-primary mb-1">Manajemen Pengguna</h4>
-                            <p class="text-muted small mb-0">Kelola akun administrator dan kurator sistem.</p>
+                            <h1 class="page-title">Manajemen Pengguna</h1>
+                            <p class="page-subtitle">Kelola akun Admin Dinas dan Kurator yang memiliki akses ke sistem.</p>
                         </div>
-                        <button class="btn btn-primary rounded-pill px-4 shadow-sm" data-toggle="modal"
-                            data-target="#modalAddUser">
-                            <i data-lucide="plus-circle" class="mr-2"></i>Tambah Pengguna
-                        </button>
+                        <div class="page-actions">
+                            <button type="button" class="btn-institutional btn-institutional--primary" data-toggle="modal"
+                                data-target="#modalAddUser">
+                                <i data-lucide="plus-circle" aria-hidden="true"></i>
+                                <span>Tambah Pengguna</span>
+                            </button>
+                        </div>
                     </div>
 
                     @if(session('success'))
@@ -74,20 +77,18 @@
                                                 <td class="pl-4 text-muted small">{{ $index + 1 }}</td>
                                                 <td>
                                                     <div class="d-flex align-items-center">
-                                                        <div class="avatar-circle mr-3"
-                                                            style="width: 40px; height: 40px; background: #e3f2fd; color: #0d6efd; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: bold;">
+                                                        <div class="avatar-circle mr-3" aria-hidden="true">
                                                             {{ strtoupper(substr($user->name, 0, 1)) }}
                                                         </div>
                                                         <div>
                                                             <h6 class="mb-0 font-weight-bold text-dark">{{ $user->name }}</h6>
-                                                            <small class="text-muted">{{ $user->email }}</small>
+                                                            <small style="color: var(--color-ink-secondary);">{{ $user->email }}</small>
                                                         </div>
                                                     </div>
                                                 </td>
                                                 <td>
-                                                    <span
-                                                        class="badge badge-pill {{ $user->role === 'admin' ? 'badge-primary' : 'badge-info' }} px-3 py-2">
-                                                        {{ ucfirst($user->role) }}
+                                                    <span class="status-badge {{ $user->role === 'admin' ? 'status-badge--info' : 'status-badge--success' }}">
+                                                        {{ $user->role === 'admin' ? 'Admin Dinas' : 'Kurator' }}
                                                     </span>
                                                 </td>
                                                 <td>

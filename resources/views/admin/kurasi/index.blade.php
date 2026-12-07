@@ -10,18 +10,20 @@
         <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-0 dashboard-main">
             @include('layouts.navbar')
 
-            <div class="px-4 py-3 dashboard-content" data-aos="fade-up">
-                <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="dashboard-content">
+                <div class="page-header-bar">
                     <div>
-                        <h4 class="font-weight-bold text-primary mb-1">Periode Kurasi</h4>
-                        <p class="text-muted small mb-0">Manajemen jadwal dan status kurasi produk UMKM.</p>
+                        <h1 class="page-title">Periode Kurasi</h1>
+                        <p class="page-subtitle">Manajemen jadwal, penugasan kurator, daftar produk peserta, dan status periode kurasi UMKM.</p>
                     </div>
-                    <button class="btn btn-primary shadow-sm rounded-pill font-weight-bold px-4" 
-                        data-toggle="modal" 
-                        data-target="{{ $activeAHP ? '#addPeriodeModal' : '#warningAHPModal' }}"
-                    >
-                        <i data-lucide="plus" class="mr-2" style="width: 18px; height: 18px;"></i>Tambah Periode
-                    </button>
+                    <div class="page-actions">
+                        <button type="button" class="btn-institutional btn-institutional--primary"
+                            data-toggle="modal"
+                            data-target="{{ $activeAHP ? '#addPeriodeModal' : '#warningAHPModal' }}">
+                            <i data-lucide="plus" aria-hidden="true"></i>
+                            <span>Tambah Periode</span>
+                        </button>
+                    </div>
                 </div>
 
                 @if(session('success'))
@@ -105,11 +107,20 @@
                                             </td>
                                             <td class="py-3 text-center">
                                                 @if($p->status_kurasi == 'belum')
-                                                    <span class="badge badge-pill badge-secondary px-3 py-2">Belum Mulai</span>
+                                                    <span class="status-badge status-badge--info">
+                                                        <i data-lucide="clock" aria-hidden="true"></i>
+                                                        <span>Belum Mulai</span>
+                                                    </span>
                                                 @elseif($p->status_kurasi == 'berlangsung')
-                                                    <span class="badge badge-pill badge-warning px-3 py-2 text-white">Berlangsung</span>
+                                                    <span class="status-badge status-badge--warning">
+                                                        <i data-lucide="activity" aria-hidden="true"></i>
+                                                        <span>Berlangsung</span>
+                                                    </span>
                                                 @else
-                                                    <span class="badge badge-pill badge-success px-3 py-2">Selesai</span>
+                                                    <span class="status-badge status-badge--success">
+                                                        <i data-lucide="check-circle" aria-hidden="true"></i>
+                                                        <span>Selesai</span>
+                                                    </span>
                                                 @endif
                                             </td>
                                             <td class="py-3 pr-4 text-right">
@@ -163,11 +174,6 @@
 @push('scripts')
 <script>
     $(document).ready(function() {
-        AOS.init({
-            duration: 800,
-            once: true
-        });
-
         $('#tableKurasi').DataTable({
             "language": {
                 "search": "Cari periode:",

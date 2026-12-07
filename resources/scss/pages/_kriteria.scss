@@ -1,183 +1,168 @@
+// ============================================
+// Manajemen Kriteria & Parameter (PNS 30-50)
+// ============================================
 .kriteria-main {
-    background:
-        radial-gradient(circle at top right, rgba(13, 110, 253, 0.08), transparent 28%),
-        linear-gradient(180deg, #f7f9fc 0%, #eef2f7 100%);
+    background-color: var(--color-canvas);
     min-height: 100vh;
 }
 
-.kriteria-content {
-    .card-header h5,
-    h6 {
-        color: #1f2a44;
-        font-weight: 600;
-    }
-
-    .table {
-        thead th {
-            border-top: 0;
-            border-bottom: 1px solid #e9edf5;
-            color: #6b7280;
-            font-size: 0.76rem;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-        }
-
-        td {
-            border-color: #eef1f6;
-            vertical-align: middle;
-        }
-    }
-
-    .font-weight-semibold {
-        font-weight: 600;
-    }
-}
-
-/* Premium Card Kriteria */
 .card-kriteria {
-    transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
-    border-radius: 16px;
-    border: 1px solid rgba(226, 232, 240, 0.8);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03) !important;
-    background-color: #ffffff;
-    margin-bottom: 20px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-xs);
+    background-color: var(--color-surface);
+    margin-bottom: var(--space-4);
+    transition: border-color var(--duration-fast) var(--ease-standard);
 
     &:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.065) !important;
-        border-color: rgba(74, 144, 226, 0.3);
+        border-color: var(--color-border-strong);
     }
 }
 
-/* Kode Kriteria Badge Gradient */
 .kriteria-code-badge {
-    background: linear-gradient(135deg, #4a90e2 0%, #357ebd 100%);
-    color: #ffffff;
+    background-color: var(--color-surface-emphasis);
+    color: var(--color-ink-inverse);
     font-weight: 700;
-    box-shadow: 0 3px 8px rgba(74, 144, 226, 0.3);
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    display: flex;
+    font-size: var(--font-size-sm);
+    font-variant-numeric: tabular-nums;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
 }
 
-/* Aspek Chip Stylings */
 .aspek-chip {
-    border-radius: 30px;
+    border-radius: var(--radius-pill);
     display: inline-flex;
     align-items: center;
-    font-size: 0.75rem;
+    font-size: var(--font-size-xs);
     font-weight: 600;
-    padding: 4px 12px;
-    letter-spacing: 0.02em;
+    padding: 3px 10px;
+    border: 1px solid transparent;
 
     &.aspek-kualitas-produk {
-        background: rgba(25, 135, 84, 0.08);
-        color: #198754;
-        border: 1px solid rgba(25, 135, 84, 0.15);
+        background-color: var(--color-success-bg);
+        color: var(--color-success);
+        border-color: var(--color-success-border);
     }
 
     &.aspek-kemasan {
-        background: rgba(253, 126, 20, 0.08);
-        color: #fd7e14;
-        border: 1px solid rgba(253, 126, 20, 0.15);
+        background-color: var(--color-warning-bg);
+        color: var(--color-warning);
+        border-color: var(--color-warning-border);
     }
 }
 
-/* Target Pill styling */
 .target-pill {
-    background: rgba(13, 202, 240, 0.08);
-    color: #0aa2c0;
-    border: 1px solid rgba(13, 202, 240, 0.15);
-    border-radius: 30px;
+    background-color: var(--color-info-bg);
+    color: var(--color-info);
+    border: 1px solid var(--color-info-border);
+    border-radius: var(--radius-pill);
     display: inline-flex;
     align-items: center;
-    font-size: 0.75rem;
+    font-size: var(--font-size-xs);
     font-weight: 600;
     padding: 6px 14px;
-    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
 }
 
-/* Status Indicator Dots */
 .status-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 4px 12px;
-    font-size: 0.75rem;
+    padding: 5px 12px;
+    font-size: var(--font-size-xs);
     font-weight: 600;
-    border-radius: 30px;
-    line-height: 1;
+    border-radius: var(--radius-pill);
+    line-height: 1.2;
+    border: 1px solid transparent;
 
     .status-dot {
-        width: 6px;
-        height: 6px;
+        width: 7px;
+        height: 7px;
         border-radius: 50%;
         display: inline-block;
     }
 
     &.status-active {
-        background: rgba(25, 135, 84, 0.08);
-        color: #198754;
-        border: 1px solid rgba(25, 135, 84, 0.15);
+        background-color: var(--color-success-bg);
+        color: var(--color-success);
+        border-color: var(--color-success-border);
 
         .status-dot {
-            background-color: #198754;
-            box-shadow: 0 0 8px #198754;
+            background-color: var(--color-success);
         }
     }
 
     &.status-inactive {
-        background: rgba(108, 117, 125, 0.08);
-        color: #6c757d;
-        border: 1px solid rgba(108, 117, 125, 0.15);
+        background-color: var(--color-surface-subtle);
+        color: var(--color-ink-muted);
+        border-color: var(--color-border-strong);
 
         .status-dot {
-            background-color: #6c757d;
+            background-color: var(--color-ink-muted);
         }
     }
 }
 
-/* Collapse trigger rotating arrow */
 .btn-collapse-trigger {
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: var(--radius-sm) !important;
+    border: 1px solid var(--color-border-strong);
+    background-color: var(--color-surface);
+    color: var(--color-ink-primary);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
-    padding: 0;
-    border-radius: 50% !important;
+    transition: transform var(--duration-base) var(--ease-standard),
+        background-color var(--duration-fast) var(--ease-standard);
 
-    &[aria-expanded="true"] {
+    &:hover {
+        background-color: var(--color-surface-subtle);
+    }
+
+    &[aria-expanded='true'] {
         transform: rotate(180deg);
-        background-color: #f1f5f9;
+        background-color: var(--color-primary-soft);
+        border-color: var(--color-primary-border);
+        color: var(--color-primary);
     }
 }
 
-/* Scale badge in parameter table */
+.kriteria-desc-box {
+    padding: var(--space-3) var(--space-4);
+    margin-bottom: var(--space-4);
+    background-color: var(--color-surface-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-ink-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-base);
+}
+
 .scale-badge-pill {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    color: #475569;
+    background-color: var(--color-surface-subtle);
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-ink-primary);
     font-weight: 600;
-    font-size: 0.75rem;
-    padding: 5px 12px;
-    border-radius: 30px;
+    font-size: var(--font-size-xs);
+    font-variant-numeric: tabular-nums;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
     display: inline-flex;
     align-items: center;
 }
 
 .text-strikethrough {
     text-decoration: line-through;
-    opacity: 0.65;
+    color: var(--color-ink-muted) !important;
 }
 
-/* Text truncation for nama kriteria & aspek */
 .kriteria-info {
     min-width: 0;
     flex: 1 1 0;
@@ -196,4 +181,3 @@
     text-overflow: ellipsis;
     max-width: 100%;
 }
-
