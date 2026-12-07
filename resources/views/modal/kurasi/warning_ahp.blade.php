@@ -14,7 +14,7 @@
                         <i data-lucide="alert-triangle"></i>
                     </div>
                     <div>
-                        <p class="mb-2 text-dark font-weight-bold">Bobot AHP Belum Ditentukan</p>
+                        <p class="mb-2 text-dark font-weight-bold">Bobot Kriteria Belum Ditentukan</p>
                         <p class="mb-0 text-muted small">
                             Saat ini tidak ada bobot kriteria yang aktif di sistem. Silakan tentukan bobot kriteria terlebih dahulu sebelum menambahkan periode kurasi baru.
                         </p>

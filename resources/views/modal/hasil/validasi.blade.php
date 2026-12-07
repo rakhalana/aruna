@@ -16,7 +16,7 @@
                 <div class="modal-body">
                     <div class="alert alert-info mb-4">
                         <i data-lucide="info" class="mr-2" style="width: 16px; vertical-align: middle;" aria-hidden="true"></i>
-                        Rekomendasi awal sistem SPK untuk produk <strong>{{ $res->alternatif->nama_produk }}</strong> adalah <strong>Layak Retail Bersyarat</strong>. Tentukan status kelayakan akhir produk ini.
+                        Rekomendasi awal sistem untuk produk <strong>{{ $res->alternatif->nama_produk }}</strong> adalah <strong>Layak Retail Bersyarat</strong>. Tentukan status kelayakan akhir produk ini.
                     </div>
 
                     <div class="form-group mb-4">

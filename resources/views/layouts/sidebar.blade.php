@@ -3,7 +3,7 @@
         {{-- Kapsul Utama (Floating Obsidian Dock) --}}
         <div class="sidebar-dock sidebar-dock--main">
             {{-- Identitas Brand ARUNA --}}
-            <a href="{{ url('/dashboard') }}" class="sidebar-brand" title="ARUNA - SPK Kurasi UMKM Sidoarjo">
+            <a href="{{ url('/dashboard') }}" class="sidebar-brand" title="ARUNA - Kurasi UMKM Sidoarjo">
                 @if(file_exists(public_path('assets/images/aruna-lockup-inverse.svg')) && file_exists(public_path('assets/images/aruna-mark-inverse.svg')))
                     <img src="{{ asset('assets/images/aruna-lockup-inverse.svg') }}" alt="ARUNA" class="sidebar-brand-lockup">
                     <img src="{{ asset('assets/images/aruna-mark-inverse.svg') }}" alt="ARUNA" class="sidebar-brand-mark-mini">
@@ -61,7 +61,7 @@
                         </li>
 
                         <li class="sidebar-heading" aria-hidden="true">
-                            <span class="nav-text">Pengaturan SPK</span>
+                            <span class="nav-text">Pengaturan</span>
                         </li>
                         <li class="nav-item">
                             @php $isKriteria = request()->is('admin/kriteria*'); @endphp
@@ -77,10 +77,10 @@
                             @php $isBobot = request()->is('admin/bobot*'); @endphp
                             <a class="nav-link {{ $isBobot ? 'active' : '' }}"
                                 href="{{ url('/admin/bobot') }}"
-                                title="Bobot Kriteria AHP"
+                                title="Bobot Prioritas Kriteria"
                                 @if($isBobot) aria-current="page" @endif>
                                 <span class="nav-icon" aria-hidden="true"><i data-lucide="scale"></i></span>
-                                <span class="nav-text">Bobot AHP</span>
+                                <span class="nav-text">Bobot Kriteria</span>
                             </a>
                         </li>
                         <li class="nav-item">
@@ -120,7 +120,7 @@
                             href="{{ url('/hasil-kurasi') }}"
                             title="Hasil Kurasi"
                             @if($isHasil) aria-current="page" @endif>
-                            <span class="nav-icon" aria-hidden="true"><i data-lucide="bar-chart-2"></i></span>
+                            <span class="nav-icon" aria-hidden="true"><i data-lucide="bar-chart-3"></i></span>
                             <span class="nav-text">Hasil Kurasi</span>
                         </a>
                     </li>

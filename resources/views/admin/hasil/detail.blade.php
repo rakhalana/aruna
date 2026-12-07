@@ -53,7 +53,7 @@
                 <div class="page-header-bar">
                     <div>
                         <h1 class="page-title">Hasil Penilaian: {{ $periode->nama_periode }}</h1>
-                        <p class="page-subtitle">Hasil akhir perhitungan Profile Matching, integrasi Bobot AHP, dan validasi rekomendasi kelayakan.</p>
+                        <p class="page-subtitle">Hasil akhir penilaian kesesuaian standar, bobot prioritas kriteria, dan validasi rekomendasi kelayakan.</p>
                     </div>
                     <div class="page-actions">
                         @if($pendingValidationCount > 0)
@@ -278,8 +278,8 @@
                                                                     {{-- Breakdown Perhitungan --}}
                                                                     <div class="col-md-7">
                                                                         <div class="d-flex justify-content-between align-items-center flex-wrap mb-3" style="gap: 8px;">
-                                                                            <h6 class="font-weight-bold text-dark mb-0">Breakdown Skor (Profile Matching)</h6>
-                                                                            <span class="text-muted small"><i data-lucide="info" class="mr-1" style="width: 14px;" aria-hidden="true"></i> Skor = Bobot Gap &times; Bobot AHP</span>
+                                                                            <h6 class="font-weight-bold text-dark mb-0">Rincian Skor Penilaian</h6>
+                                                                            <span class="text-muted small"><i data-lucide="info" class="mr-1" style="width: 14px;" aria-hidden="true"></i> Skor = Nilai Selisih &times; Bobot Prioritas</span>
                                                                         </div>
                                                                         <div class="table-responsive rounded border bg-white">
                                                                             <table class="table table-compact table-borderless small mb-0 tabular-nums">
@@ -288,8 +288,8 @@
                                                                                         <th>Kriteria</th>
                                                                                         <th class="text-center">Aktual</th>
                                                                                         <th class="text-center">Target</th>
-                                                                                        <th class="text-center" style="width: 80px;">Gap</th>
-                                                                                        <th class="text-center">Bobot</th>
+                                                                                        <th class="text-center" style="width: 80px;">Selisih</th>
+                                                                                        <th class="text-center">Nilai Selisih</th>
                                                                                         <th class="text-right">Kontribusi</th>
                                                                                     </tr>
                                                                                 </thead>

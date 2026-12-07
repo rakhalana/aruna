@@ -18,7 +18,7 @@
                                 </span>
                                 <div>
                                     <div class="auth-brand-org">ARUNA</div>
-                                    <div class="auth-brand-sub">Kurasi Produk UMKM &middot; Kab. Sidoarjo</div>
+                                    <div class="auth-brand-sub">Kurasi Produk UMKM - Kab. Sidoarjo</div>
                                 </div>
                             </div>
 
@@ -31,11 +31,11 @@
                         <ul class="auth-pillars">
                             <li>
                                 <span class="auth-pillar-icon" aria-hidden="true"><i data-lucide="mail-check"></i></span>
-                                <span>Tautan reset dikirim hanya ke email terdaftar</span>
+                                <span>Tautan pengaturan ulang dikirim hanya ke email terdaftar</span>
                             </li>
                             <li>
                                 <span class="auth-pillar-icon" aria-hidden="true"><i data-lucide="lock"></i></span>
-                                <span>Token berlaku terbatas demi keamanan akun</span>
+                                <span>Tautan berlaku terbatas demi keamanan akun</span>
                             </li>
                         </ul>
                     </div>
@@ -51,7 +51,7 @@
                                 </span>
                                 <div>
                                     <div class="auth-brand-org">ARUNA</div>
-                                    <div class="auth-brand-sub">Kurasi Produk UMKM &middot; Kab. Sidoarjo</div>
+                                    <div class="auth-brand-sub">Kurasi Produk UMKM - Kab. Sidoarjo</div>
                                 </div>
                             </div>
 
@@ -103,13 +103,13 @@
                                 </div>
 
                                 <button type="submit" class="btn-login mt-2" data-loading-text="Mengirim tautan...">
-                                    <span>Kirim Tautan Reset Kata Sandi</span>
+                                    <span>Kirim Tautan Atur Ulang Sandi</span>
                                     <i data-lucide="send" aria-hidden="true"></i>
                                 </button>
                             </form>
 
                             <div class="login-footer-text">
-                                &copy; {{ date('Y') }} ARUNA &middot; SPK Kurasi Produk UMKM Kabupaten Sidoarjo
+                                &copy; {{ date('Y') }} ARUNA - Kurasi Produk UMKM Kabupaten Sidoarjo
                             </div>
                         </div>
                     </div>

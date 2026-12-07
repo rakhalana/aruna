@@ -1,6 +1,6 @@
 @extends('base.app')
 
-@section('title', 'Workspace Penilaian - ' . $produkAktif->alternatif->nama_alternatif)
+@section('title', 'Penilaian Produk - ' . ($produkAktif->alternatif->nama_produk ?? $produkAktif->alternatif->nama_alternatif))
 
 @section('class-body', 'workspace-page')
 

@@ -174,6 +174,6 @@ class HasilKurasiController extends Controller
             'komentar_override' => null,
         ]);
 
-        return redirect()->back()->with('success', 'Validasi berhasil dibatalkan. Status kembali ke rekomendasi SPK.');
+        return redirect()->back()->with('success', 'Validasi berhasil dibatalkan. Status kembali ke rekomendasi awal sistem.');
     }
 }

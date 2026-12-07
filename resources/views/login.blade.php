@@ -18,28 +18,28 @@
                                 </span>
                                 <div>
                                     <div class="auth-brand-org">ARUNA</div>
-                                    <div class="auth-brand-sub">Kurasi Produk UMKM &middot; Kab. Sidoarjo</div>
+                                    <div class="auth-brand-sub">Kurasi Produk UMKM - Kab. Sidoarjo</div>
                                 </div>
                             </div>
 
-                            <h1 class="login-left-title">Sistem Pendukung Keputusan Kurasi Produk UMKM</h1>
+                            <h1 class="login-left-title">Kurasi Kelayakan Produk UMKM</h1>
                             <p class="login-left-desc">
-                                Portal operasional untuk pengelolaan kriteria, pembobotan AHP, penilaian kurator, dan pemeringkatan kelayakan produk pangan menuju pasar retail.
+                                Layanan internal untuk mengelola kriteria penilaian, menentukan prioritas kriteria, menilai produk bersama kurator, dan menyusun peringkat kelayakan produk pangan menuju pasar retail.
                             </p>
                         </div>
 
                         <ul class="auth-pillars">
                             <li>
                                 <span class="auth-pillar-icon" aria-hidden="true"><i data-lucide="scale"></i></span>
-                                <span>Pembobotan AHP teruji konsistensi (CR &le; 0,10)</span>
+                                <span>Penentuan bobot prioritas kriteria yang konsisten</span>
                             </li>
                             <li>
                                 <span class="auth-pillar-icon" aria-hidden="true"><i data-lucide="clipboard-check"></i></span>
-                                <span>Filter legalitas wajib dan Profile Matching</span>
+                                <span>Pemeriksaan kelengkapan legalitas dan kesesuaian mutu produk</span>
                             </li>
                             <li>
                                 <span class="auth-pillar-icon" aria-hidden="true"><i data-lucide="printer"></i></span>
-                                <span>Laporan peringkat dan evaluasi siap cetak</span>
+                                <span>Laporan peringkat dan rekomendasi evaluasi siap cetak</span>
                             </li>
                         </ul>
                     </div>
@@ -56,7 +56,7 @@
                                 </span>
                                 <div>
                                     <div class="auth-brand-org">ARUNA</div>
-                                    <div class="auth-brand-sub">Kurasi Produk UMKM &middot; Kab. Sidoarjo</div>
+                                    <div class="auth-brand-sub">Kurasi Produk UMKM - Kab. Sidoarjo</div>
                                 </div>
                             </div>
 
@@ -160,7 +160,7 @@
                             </form>
 
                             <div class="login-footer-text">
-                                &copy; {{ date('Y') }} ARUNA &middot; SPK Kurasi Produk UMKM Kabupaten Sidoarjo
+                                &copy; {{ date('Y') }} ARUNA - Kurasi Produk UMKM Kabupaten Sidoarjo
                             </div>
                         </div>
                     </div>

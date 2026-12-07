@@ -17,7 +17,7 @@
                         <div class="alert alert-warning mb-4 d-flex align-items-start" style="gap: 12px;">
                             <i data-lucide="alert-triangle" style="width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px;" aria-hidden="true"></i>
                             <div class="small">
-                                <strong>Perhatian:</strong> Bobot kriteria AHP belum ditentukan atau aktif. Silakan tentukan bobot kriteria AHP terlebih dahulu.
+                                <strong>Perhatian:</strong> Bobot prioritas kriteria belum ditentukan atau belum aktif. Silakan atur bobot kriteria terlebih dahulu.
                             </div>
                         </div>
                     @endif

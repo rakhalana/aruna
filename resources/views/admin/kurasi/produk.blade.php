@@ -64,7 +64,7 @@
                         <div class="card-header d-flex justify-content-between align-items-center flex-wrap" style="gap: 12px;">
                             <h2 class="h6 m-0 font-weight-bold text-dark d-flex align-items-center">
                                 <i data-lucide="list-checks" class="mr-2 text-primary" style="width: 18px;" aria-hidden="true"></i>
-                                <span>Daftar Produk (Alternatif)</span>
+                                <span>Daftar Produk UMKM</span>
                             </h2>
                             @if(!$isReadonly)
                             <button type="submit" class="btn-institutional btn-institutional--primary" style="min-height: 42px;">

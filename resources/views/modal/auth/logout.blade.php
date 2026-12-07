@@ -16,7 +16,7 @@
                     <div>
                         <p class="mb-2 text-dark font-weight-600">Sesi login Anda akan segera diakhiri.</p>
                         <p class="mb-0" style="font-size: var(--font-size-sm); color: var(--color-ink-secondary);">
-                            Pastikan seluruh perubahan data produk, bobot AHP, atau penilaian kurasi telah tersimpan sebelum keluar.
+                            Pastikan seluruh perubahan data produk, bobot kriteria, atau penilaian kurasi telah tersimpan sebelum keluar.
                         </p>
                     </div>
                 </div>

@@ -77,7 +77,7 @@
                         data-toggle="modal"
                         data-target="#logoutModal">
                         <i data-lucide="log-out" aria-hidden="true"></i>
-                        <span>Keluar (Logout)</span>
+                        <span>Keluar</span>
                     </button>
                 </div>
             </div>

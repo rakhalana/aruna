@@ -16,7 +16,7 @@
                         <div>
                             <h1 class="dashboard-title">Halo, {{ auth()->user()->name }}</h1>
                             <p class="dashboard-subtitle">
-                                Pantau progres kurasi aktif dan selesaikan penilaian produk UMKM sesuai rubrik.
+                                Pantau progres kurasi aktif dan selesaikan penilaian produk UMKM sesuai panduan.
                             </p>
                         </div>
                         <div class="dashboard-header-actions">
@@ -49,7 +49,7 @@
 
                                     <h2 class="kurator-focus-title">{{ $recentActiveTask->nama_periode }}</h2>
                                     <p class="kurator-focus-desc">
-                                        Lanjutkan penilaian produk UMKM lolos legalitas pada periode ini. Setiap jawaban rubrik tersimpan otomatis.
+                                        Lanjutkan penilaian produk UMKM yang lulus pemeriksaan legalitas pada periode ini. Setiap jawaban tersimpan otomatis.
                                     </p>
                                 </div>
 
@@ -197,7 +197,7 @@
                     <div class="alert-institutional alert-institutional--info" role="note">
                         <i data-lucide="info" aria-hidden="true"></i>
                         <span>
-                            Sistem menghitung skor kelayakan secara otomatis menggunakan bobot <strong>AHP (Analytical Hierarchy Process)</strong> dan analisis selisih <strong>Profile Matching</strong> berdasarkan nilai yang Anda input.
+                            Sistem menghitung skor kelayakan secara otomatis berdasarkan bobot prioritas kriteria dan kesesuaian nilai produk yang Anda berikan terhadap standar.
                         </span>
                     </div>
                 </div>

@@ -4,7 +4,7 @@
             <div class="modal-header">
                 <h5 class="modal-title" id="modalLegalitasLabel-{{ $item->id_alternatif }}">
                     <i data-lucide="shield-check" aria-hidden="true"></i>
-                    <span>Filter Legalitas Produk</span>
+                    <span>Kelengkapan Legalitas Produk</span>
                 </h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
                     <span aria-hidden="true">&times;</span>
@@ -130,7 +130,7 @@
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
                     <button type="submit" class="btn btn-primary">
                         <i data-lucide="save" style="width: 16px;" aria-hidden="true"></i>
-                        <span>Update Status Filter</span>
+                        <span>Simpan Status Legalitas</span>
                     </button>
                 </div>
             </form>

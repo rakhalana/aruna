@@ -16,7 +16,7 @@
                     <div class="page-header-bar">
                         <div>
                             <h1 class="page-title">Manajemen Kriteria & Parameter</h1>
-                            <p class="page-subtitle">Konfigurasi kriteria penilaian, nilai target ideal, dan rubrik skala aktif (1-5).</p>
+                            <p class="page-subtitle">Kelola kriteria penilaian, nilai standar ideal, dan skala penilaian aktif (1-5).</p>
                         </div>
                     </div>
 

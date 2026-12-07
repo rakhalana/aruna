@@ -16,7 +16,7 @@
                     <div class="page-header-bar">
                         <div>
                             <h1 class="page-title">Manajemen Produk UMKM</h1>
-                            <p class="page-subtitle">Kelola data master produk, identitas brand, dan verifikasi dokumen legalitas wajib sebelum masuk periode kurasi.</p>
+                            <p class="page-subtitle">Kelola data produk UMKM, identitas merek, dan pemeriksaan kelengkapan dokumen legalitas sebelum masuk periode kurasi.</p>
                         </div>
                         <div class="page-actions">
                             <a href="{{ route('admin.produk.template') }}" class="btn-institutional btn-institutional--secondary">

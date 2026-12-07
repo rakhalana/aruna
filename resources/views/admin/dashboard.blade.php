@@ -16,7 +16,7 @@
                         <div>
                             <h1 class="dashboard-title">Halo, {{ auth()->user()->name }}</h1>
                             <p class="dashboard-subtitle">
-                                Ringkasan kelayakan produk UMKM, tren periode kurasi, dan bobot prioritas AHP aktif.
+                                Ringkasan kelayakan produk UMKM, tren periode kurasi, dan bobot prioritas kriteria yang aktif.
                             </p>
                         </div>
                         <div class="dashboard-header-actions">
@@ -70,7 +70,7 @@
                                 <div>
                                     <div class="kpi-card-value">{{ $totalProduk }}</div>
                                     <div class="kpi-card-meta">
-                                        <span>Data master aktif</span>
+                                        <span>Produk terdaftar</span>
                                         <span class="kpi-card-link-hint">Kelola <i data-lucide="chevron-right" class="lucide-xs" aria-hidden="true"></i></span>
                                     </div>
                                 </div>
@@ -86,7 +86,7 @@
                                 <div>
                                     <div class="kpi-card-value">{{ $totalPeriodeKurasi }}</div>
                                     <div class="kpi-card-meta">
-                                        <span>Total batch kurasi</span>
+                                        <span>Total periode terdaftar</span>
                                         <span class="kpi-card-link-hint">Lihat <i data-lucide="chevron-right" class="lucide-xs" aria-hidden="true"></i></span>
                                     </div>
                                 </div>
@@ -113,7 +113,7 @@
                                 @else
                                     <div class="empty-state-box" style="padding: 20px 12px;">
                                         <span class="empty-state-icon" aria-hidden="true">
-                                            <i data-lucide="bar-chart-2"></i>
+                                            <i data-lucide="bar-chart-3"></i>
                                         </span>
                                         <p class="empty-state-desc">Grafik muncul setelah ada periode selesai.</p>
                                     </div>
@@ -128,8 +128,8 @@
                         <div class="bento-card">
                             <div class="bento-card-header">
                                 <div>
-                                    <h2 class="bento-card-title">Top 5 Produk Kurasi</h2>
-                                    <p class="bento-card-subtitle">Peringkat skor Profile Matching tertinggi</p>
+                                    <h2 class="bento-card-title">5 Produk Terbaik</h2>
+                                    <p class="bento-card-subtitle">Peringkat skor penilaian tertinggi</p>
                                 </div>
                                 @if(count($periodeSelesaiList) > 0)
                                     <form method="GET" action="{{ route('dashboard') }}" id="formPeriodeDropdown" class="m-0">
@@ -176,7 +176,7 @@
                                             </div>
 
                                             <div class="top5-score-col">
-                                                <span class="top5-score" title="Skor akhir Profile Matching">
+                                                <span class="top5-score" title="Skor akhir penilaian">
                                                     {{ number_format($item->total_score, 3) }}
                                                 </span>
 
@@ -232,7 +232,7 @@
                         <div class="bento-card">
                             <div class="bento-card-header">
                                 <div>
-                                    <h2 class="bento-card-title">Bobot Kriteria AHP</h2>
+                                    <h2 class="bento-card-title">Bobot Prioritas Kriteria</h2>
                                     <p class="bento-card-subtitle">Prioritas tertinggi ke terendah</p>
                                 </div>
                                 <a href="{{ route('admin.bobot.index') }}" class="bento-pill-tag">
@@ -275,9 +275,9 @@
                                         <span class="empty-state-icon" aria-hidden="true">
                                             <i data-lucide="scale"></i>
                                         </span>
-                                        <h3 class="empty-state-title">Bobot AHP Belum Ditetapkan</h3>
+                                        <h3 class="empty-state-title">Bobot Kriteria Belum Ditetapkan</h3>
                                         <p class="empty-state-desc">
-                                            Lakukan perbandingan berpasangan antar kriteria hingga konsisten (CR &le; 0,10).
+                                            Bandingkan tingkat kepentingan antar kriteria hingga penilaian dinyatakan konsisten.
                                         </p>
                                     </div>
                                 @endif

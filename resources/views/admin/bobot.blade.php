@@ -15,8 +15,8 @@
                 <div class="dashboard-content">
                     <div class="page-header-bar">
                         <div>
-                            <h1 class="page-title">Bobot Kriteria AHP</h1>
-                            <p class="page-subtitle">Penentuan tingkat kepentingan antar kriteria menggunakan Analytical Hierarchy Process (batas konsistensi CR &le; 0,10).</p>
+                            <h1 class="page-title">Bobot Prioritas Kriteria</h1>
+                            <p class="page-subtitle">Tentukan tingkat kepentingan antar kriteria secara berpasangan agar penilaian tetap konsisten (batas rasio &le; 0,10).</p>
                         </div>
                     </div>
 
@@ -49,7 +49,7 @@
                         <li class="nav-item">
                             <a class="nav-link" id="hasil-tab" data-toggle="tab" href="#hasil-ahp"
                                 role="tab" aria-controls="hasil-ahp" aria-selected="false">
-                                <i data-lucide="bar-chart-3" class="mr-2" style="width: 16px;" aria-hidden="true"></i>Matriks Perbandingan
+                                <i data-lucide="bar-chart-3" class="mr-2" style="width: 16px;" aria-hidden="true"></i>Tabel Perbandingan
                             </a>
                         </li>
                     </ul>
@@ -225,15 +225,15 @@
                                                 <div class="ahp-live-card__header">
                                                     <h2 class="ahp-live-card__title">
                                                         <i data-lucide="activity" class="text-primary" style="width: 18px;" aria-hidden="true"></i>
-                                                        <span>Live Bobot AHP</span>
+                                                        <span>Pratinjau Bobot</span>
                                                     </h2>
                                                     <span id="live-status-badge" class="status-badge status-badge--success">Konsisten</span>
                                                 </div>
                                                 <div class="ahp-live-card__body">
                                                     <div class="ahp-cr-summary">
-                                                        <span class="ahp-cr-summary__label">Consistency Ratio (CR)</span>
+                                                        <span class="ahp-cr-summary__label">Rasio Konsistensi</span>
                                                         <div id="live-cr" class="ahp-cr-summary__value text-success">0.0000</div>
-                                                        <span id="live-cr-msg" class="ahp-cr-summary__msg text-success">CR &le; 0,10 (Konsisten)</span>
+                                                        <span id="live-cr-msg" class="ahp-cr-summary__msg text-success">Konsisten (batas &le; 0,10)</span>
                                                     </div>
 
                                                     <div class="ahp-weights-title">Bobot Prioritas Kriteria</div>
@@ -251,7 +251,7 @@
                                                         style="min-height: 46px;">
                                                         <span id="btn-content-simpan" class="d-inline-flex align-items-center" style="gap: 8px;">
                                                             <i data-lucide="save" aria-hidden="true"></i>
-                                                            <span>Simpan Bobot AHP</span>
+                                                            <span>Simpan Bobot Kriteria</span>
                                                         </span>
                                                     </button>
                                                 </div>
@@ -270,7 +270,7 @@
                                                         <thead>
                                                             <tr>
                                                                 <th class="text-center" style="width: 22%;">Skala</th>
-                                                                <th>Keterangan AHP</th>
+                                                                <th>Arti Nilai</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
@@ -324,7 +324,7 @@
                             @if(!$hasilAhp)
                                 <div class="alert alert-info text-center">
                                     <i data-lucide="info" class="mr-2" aria-hidden="true"></i>Belum ada data perhitungan. Silakan isi form
-                                    perbandingan dan klik <strong>Simpan Bobot AHP</strong>.
+                                    perbandingan dan klik <strong>Simpan Bobot Kriteria</strong>.
                                 </div>
                             @else
                                 <!-- Matriks Perbandingan -->
@@ -334,7 +334,7 @@
                                             <i data-lucide="grid" style="width: 20px; height: 20px;"></i>
                                         </div>
                                         <div>
-                                            <h2 class="h6 m-0 font-weight-bold text-dark">Matriks Perbandingan Berpasangan</h2>
+                                            <h2 class="h6 m-0 font-weight-bold text-dark">Tabel Perbandingan Berpasangan</h2>
                                             <small class="text-muted">Nilai rasio kepentingan antar kriteria hasil pengisian form.</small>
                                         </div>
                                     </div>
@@ -387,8 +387,8 @@
                                             <i data-lucide="percent" style="width: 20px; height: 20px;"></i>
                                         </div>
                                         <div>
-                                            <h2 class="h6 m-0 font-weight-bold text-dark">Matriks Normalisasi &amp; Bobot Prioritas</h2>
-                                            <small class="text-muted">Normalisasi kolom dan rata-rata bobot prioritas tiap kriteria.</small>
+                                            <h2 class="h6 m-0 font-weight-bold text-dark">Perhitungan Bobot Prioritas</h2>
+                                            <small class="text-muted">Hasil penyetaraan nilai kolom dan rata-rata bobot prioritas tiap kriteria.</small>
                                         </div>
                                     </div>
                                     <div class="card-body p-0">
@@ -431,12 +431,12 @@
                                                 <div class="ahp-section-icon ahp-section-icon--info" aria-hidden="true">
                                                     <i data-lucide="activity" style="width: 20px; height: 20px;"></i>
                                                 </div>
-                                                <h2 class="h6 m-0 font-weight-bold text-dark">Parameter Konsistensi</h2>
+                                                <h2 class="h6 m-0 font-weight-bold text-dark">Ringkasan Konsistensi</h2>
                                             </div>
                                             <div class="card-body p-4">
                                                 <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
                                                     <div class="text-muted d-flex align-items-center">
-                                                        <i data-lucide="hash" class="mr-2" style="width: 16px;" aria-hidden="true"></i> Lambda Max (&lambda; max)
+                                                        <i data-lucide="hash" class="mr-2" style="width: 16px;" aria-hidden="true"></i> Nilai Maksimum Konsistensi
                                                     </div>
                                                     <div class="font-weight-bold text-dark h5 mb-0" style="font-variant-numeric: tabular-nums;">
                                                         {{ number_format($hasilAhp['sesi']->lambda_max, 4) }}
@@ -444,7 +444,7 @@
                                                 </div>
                                                 <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
                                                     <div class="text-muted d-flex align-items-center">
-                                                        <i data-lucide="bar-chart-3" class="mr-2" style="width: 16px;" aria-hidden="true"></i> Consistency Index (CI)
+                                                        <i data-lucide="bar-chart-3" class="mr-2" style="width: 16px;" aria-hidden="true"></i> Indeks Penyimpangan
                                                     </div>
                                                     <div class="font-weight-bold text-dark h5 mb-0" style="font-variant-numeric: tabular-nums;">
                                                         {{ number_format($hasilAhp['sesi']->ci, 4) }}
@@ -452,7 +452,7 @@
                                                 </div>
                                                 <div class="d-flex justify-content-between align-items-center">
                                                     <div class="text-muted d-flex align-items-center">
-                                                        <i data-lucide="check-square" class="mr-2" style="width: 16px;" aria-hidden="true"></i> Consistency Ratio (CR)
+                                                        <i data-lucide="check-square" class="mr-2" style="width: 16px;" aria-hidden="true"></i> Rasio Konsistensi
                                                     </div>
                                                     <div class="font-weight-bold {{ $hasilAhp['sesi']->cr > 0.1 ? 'text-danger' : 'text-success' }} h4 mb-0" style="font-variant-numeric: tabular-nums;">
                                                         {{ number_format($hasilAhp['sesi']->cr, 4) }}
@@ -462,10 +462,10 @@
                                             <div class="ahp-consistency-banner {{ $hasilAhp['sesi']->cr > 0.1 ? 'ahp-consistency-banner--invalid' : 'ahp-consistency-banner--valid' }}">
                                                 @if($hasilAhp['sesi']->cr > 0.1)
                                                     <i data-lucide="alert-triangle" aria-hidden="true"></i>
-                                                    <span>Tidak Konsisten (CR &gt; 0,10)</span>
+                                                    <span>Belum Konsisten (rasio &gt; 0,10)</span>
                                                 @else
                                                     <i data-lucide="check-circle" aria-hidden="true"></i>
-                                                    <span>Konsisten (CR &le; 0,10) dan Valid</span>
+                                                    <span>Konsisten dan Siap Digunakan (rasio &le; 0,10)</span>
                                                 @endif
                                             </div>
                                         </div>
@@ -478,24 +478,24 @@
                                                 </h2>
                                                 <p class="text-muted mb-3" style="line-height: 1.6; font-size: var(--font-size-sm);">
                                                     Bobot prioritas yang dihasilkan digunakan sebagai
-                                                    <strong>pengali</strong> pada nilai kriteria masing-masing alternatif produk
+                                                    <strong>pengali</strong> pada nilai kriteria masing-masing produk
                                                     untuk menentukan skor akhir.
                                                 </p>
-                                                <div class="text-dark font-weight-bold mb-2" style="font-size: var(--font-size-sm);">Asal Usul Parameter:</div>
+                                                <div class="text-dark font-weight-bold mb-2" style="font-size: var(--font-size-sm);">Keterangan Indikator:</div>
                                                 <ul class="text-muted pl-3 mb-0" style="line-height: 1.6; font-size: var(--font-size-sm);">
-                                                    <li class="mb-2"><strong>Lambda Max (&lambda; max)</strong>: Total jumlahan dari
-                                                        perkalian antara <em>Jumlah Kolom</em> dengan <em>Bobot (%)</em>.
+                                                    <li class="mb-2"><strong>Nilai Maksimum Konsistensi</strong>: Total perkalian antara
+                                                        <em>Jumlah Kolom</em> dan <em>Bobot (%)</em>.
                                                         Semakin dekat nilainya dengan jumlah kriteria
-                                                        (n={{ count($kriterias) }}), semakin sempurna konsistensinya.</li>
-                                                    <li class="mb-2"><strong>CI (Consistency Index)</strong>: Indeks
-                                                        penyimpangan pengisian dengan rumus <code>(&lambda; max - n) / (n - 1)</code>.
+                                                        ({{ count($kriterias) }} kriteria), semakin konsisten penilaian Anda.</li>
+                                                    <li class="mb-2"><strong>Indeks Penyimpangan</strong>: Ukuran tingkat selisih
+                                                        perbandingan terhadap jumlah kriteria yang dinilai.
                                                     </li>
-                                                    <li class="mb-2"><strong>RI (Random Index)</strong>: Ketetapan indeks acak
-                                                        standar Saaty. Untuk n={{ count($kriterias) }}, nilai RI baku adalah
-                                                        <strong>1.45</strong>.</li>
-                                                    <li><strong>CR (Consistency Ratio)</strong>: Rasio konsistensi akhir
-                                                        dengan rumus <code>CI / RI</code>. Toleransi batas maksimal agar data
-                                                        dianggap valid adalah <strong>0,10 (10%)</strong>.</li>
+                                                    <li class="mb-2"><strong>Indeks Acuan</strong>: Nilai pembanding baku
+                                                        untuk {{ count($kriterias) }} kriteria sebesar
+                                                        <strong>1,45</strong>.</li>
+                                                    <li><strong>Rasio Konsistensi</strong>: Perbandingan antara indeks penyimpangan
+                                                        dan indeks acuan. Batas maksimal agar bobot dapat disimpan adalah
+                                                        <strong>0,10 (10%)</strong>.</li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -604,7 +604,7 @@
                     const cr = ri === 0 ? 0 : ci / ri;
 
                     if (isNaN(cr)) {
-                        $('#live-cr').text('NaN').removeClass('text-success').addClass('text-danger');
+                        $('#live-cr').text('Tidak valid').removeClass('text-success').addClass('text-danger');
                         return;
                     }
 
@@ -613,21 +613,21 @@
                     if (cr <= 0.1 && cr >= 0) {
                         $('#live-cr').removeClass('text-danger').addClass('text-success');
                         $('#live-status-badge').removeClass('status-badge--danger').addClass('status-badge--success').text('Konsisten');
-                        $('#live-cr-msg').removeClass('text-danger').addClass('text-success').text('CR ≤ 0,10 (Konsisten)');
+                        $('#live-cr-msg').removeClass('text-danger').addClass('text-success').text('Konsisten (batas ≤ 0,10)');
                         $('#btn-simpan-ahp')
                             .prop('disabled', false)
                             .removeClass('btn-institutional--danger btn-danger')
                             .addClass('btn-institutional--primary');
-                        $('#btn-content-simpan').html('<i data-lucide="save" aria-hidden="true"></i><span>Simpan Bobot AHP</span>');
+                        $('#btn-content-simpan').html('<i data-lucide="save" aria-hidden="true"></i><span>Simpan Bobot Kriteria</span>');
                     } else {
                         $('#live-cr').removeClass('text-success').addClass('text-danger');
-                        $('#live-status-badge').removeClass('status-badge--success').addClass('status-badge--danger').text('Tidak Konsisten');
-                        $('#live-cr-msg').removeClass('text-success').addClass('text-danger').text('CR > 0,10 (Tidak Konsisten)');
+                        $('#live-status-badge').removeClass('status-badge--success').addClass('status-badge--danger').text('Belum Konsisten');
+                        $('#live-cr-msg').removeClass('text-success').addClass('text-danger').text('Belum konsisten (rasio > 0,10)');
                         $('#btn-simpan-ahp')
                             .prop('disabled', true)
                             .removeClass('btn-institutional--primary btn-primary')
                             .addClass('btn-institutional--danger');
-                        $('#btn-content-simpan').html('<i data-lucide="alert-circle" aria-hidden="true"></i><span>CR Tidak Konsisten</span>');
+                        $('#btn-content-simpan').html('<i data-lucide="alert-circle" aria-hidden="true"></i><span>Penilaian Belum Konsisten</span>');
                     }
 
                     if (window.lucide && window.lucide.icons) {
@@ -639,7 +639,7 @@
                         $('#live-bobot-' + k.id_kriteria).text(wPct + '%');
                     });
                 } catch (e) {
-                    $('#live-cr').text('ERR').removeClass('text-success').addClass('text-danger');
+                    $('#live-cr').text('Galat').removeClass('text-success').addClass('text-danger');
                     $('#live-cr-msg').text(e.message).removeClass('text-success').addClass('text-danger');
                     console.error("AHP Live Error: ", e);
                 }
