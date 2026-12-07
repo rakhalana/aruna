@@ -1,55 +1,51 @@
 <?php
-// Force PHP to display all errors
-ini_set('display_errors', '1');
-ini_set('display_startup_errors', '1');
-error_reporting(E_ALL);
 
-// Force environment variables for Vercel
-$_ENV['APP_STORAGE'] = '/tmp/storage';
-$_ENV['VIEW_COMPILED_PATH'] = '/tmp/storage/framework/views';
-$_ENV['SESSION_DRIVER'] = 'cookie';
-$_ENV['SESSION_DOMAIN'] = null; // Biarkan null agar menggunakan host saat ini
-$_ENV['SESSION_SECURE_COOKIE'] = true; // Wajib true di Vercel (karena https)
+$isDebug = filter_var(getenv('APP_DEBUG') ?: 'false', FILTER_VALIDATE_BOOLEAN);
 
-// Set up temporary storage for Vercel Serverless environment
+ini_set('display_errors', $isDebug ? '1' : '0');
+ini_set('display_startup_errors', $isDebug ? '1' : '0');
+error_reporting($isDebug ? E_ALL : (E_ALL & ~E_DEPRECATED & ~E_STRICT));
+
+// Prepare writable temporary storage directories for Vercel Serverless
 $storagePath = '/tmp/storage';
-if (!is_dir($storagePath)) {
-    mkdir($storagePath, 0777, true);
-    mkdir($storagePath . '/framework/cache/data', 0777, true);
-    mkdir($storagePath . '/framework/sessions', 0777, true);
-    mkdir($storagePath . '/framework/views', 0777, true);
-    mkdir($storagePath . '/logs', 0777, true);
+$requiredDirs = [
+    $storagePath . '/framework/cache/data',
+    $storagePath . '/framework/sessions',
+    $storagePath . '/framework/views',
+    $storagePath . '/logs',
+];
+
+foreach ($requiredDirs as $dir) {
+    if (!is_dir($dir)) {
+        mkdir($dir, 0775, true);
+    }
 }
 
-$_ENV['APP_STORAGE'] = $storagePath;
-$_SERVER['APP_STORAGE'] = $storagePath;
-putenv("APP_STORAGE={$storagePath}");
+$serverlessEnv = [
+    'APP_STORAGE' => $storagePath,
+    'VIEW_COMPILED_PATH' => $storagePath . '/framework/views',
+    'SESSION_DRIVER' => getenv('SESSION_DRIVER') ?: 'cookie',
+    'SESSION_DOMAIN' => '',
+    'SESSION_SECURE_COOKIE' => 'true',
+];
 
-$_ENV['APP_DEBUG'] = 'true';
-$_SERVER['APP_DEBUG'] = 'true';
-putenv("APP_DEBUG=true");
+foreach ($serverlessEnv as $key => $value) {
+    $_ENV[$key] = $value === '' ? null : $value;
+    $_SERVER[$key] = $value === '' ? null : $value;
+    putenv("{$key}={$value}");
+}
 
-$_ENV['SESSION_DRIVER'] = 'cookie';
-$_SERVER['SESSION_DRIVER'] = 'cookie';
-putenv("SESSION_DRIVER=cookie");
-
-$_ENV['SESSION_DOMAIN'] = null;
-$_SERVER['SESSION_DOMAIN'] = null;
-putenv("SESSION_DOMAIN=");
-
-$_ENV['SESSION_SECURE_COOKIE'] = 'true';
-$_SERVER['SESSION_SECURE_COOKIE'] = 'true';
-putenv("SESSION_SECURE_COOKIE=true");
-
-$_ENV['VIEW_COMPILED_PATH'] = $storagePath . '/framework/views';
-$_SERVER['VIEW_COMPILED_PATH'] = $storagePath . '/framework/views';
-putenv("VIEW_COMPILED_PATH={$storagePath}/framework/views");
-
-// Forward Vercel requests to normal index.php
+// Forward Vercel requests to Laravel public front controller
 try {
     require __DIR__ . '/../public/index.php';
 } catch (\Throwable $e) {
     http_response_code(500);
-    echo '<h1>Error</h1>';
-    echo '<pre>' . $e->getMessage() . "\n\n" . $e->getTraceAsString() . '</pre>';
+
+    if ($isDebug) {
+        echo '<h1>Application Error</h1>';
+        echo '<pre>' . htmlspecialchars($e->getMessage() . "\n\n" . $e->getTraceAsString(), ENT_QUOTES, 'UTF-8') . '</pre>';
+    } else {
+        error_log('[Vercel PHP Fatal] ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
+        echo '<h1>500 - Terjadi Gangguan Sistem</h1><p>Silakan coba kembali beberapa saat lagi atau hubungi Administrator Dinas.</p>';
+    }
 }
