@@ -3,7 +3,7 @@
         {{-- Kapsul Utama (Floating Obsidian Dock) --}}
         <div class="sidebar-dock sidebar-dock--main">
             {{-- Identitas Brand ARUNA --}}
-            <a href="{{ url('/dashboard') }}" class="sidebar-brand" title="ARUNA - Kurasi UMKM Sidoarjo">
+            <a href="{{ url('/dashboard') }}" class="sidebar-brand" title="ARUNA - Kurasi UMKM Pangan Sidoarjo">
                 @if(file_exists(public_path('assets/images/aruna-lockup-inverse.svg')) && file_exists(public_path('assets/images/aruna-mark-inverse.svg')))
                     <img src="{{ asset('assets/images/aruna-lockup-inverse.svg') }}" alt="ARUNA" class="sidebar-brand-lockup">
                     <img src="{{ asset('assets/images/aruna-mark-inverse.svg') }}" alt="ARUNA" class="sidebar-brand-mark-mini">
@@ -15,7 +15,7 @@
                         <span class="sidebar-brand-title">ARUNA</span>
                     </span>
                 @endif
-                <span class="sidebar-brand-caption">Kurasi UMKM Sidoarjo</span>
+                <span class="sidebar-brand-caption">Kurasi UMKM Pangan Sidoarjo</span>
             </a>
 
             {{-- Daftar Menu Navigasi (Full Label + White Active Pill ala Fenco) --}}
@@ -122,6 +122,20 @@
                             @if($isHasil) aria-current="page" @endif>
                             <span class="nav-icon" aria-hidden="true"><i data-lucide="bar-chart-3"></i></span>
                             <span class="nav-text">Hasil Kurasi</span>
+                        </a>
+                    </li>
+
+                    <li class="sidebar-heading" aria-hidden="true">
+                        <span class="nav-text">Informasi</span>
+                    </li>
+                    <li class="nav-item">
+                        @php $isTentang = request()->is('tentang-aruna*'); @endphp
+                        <a class="nav-link {{ $isTentang ? 'active' : '' }}"
+                            href="{{ route('tentang') }}"
+                            title="Tentang ARUNA"
+                            @if($isTentang) aria-current="page" @endif>
+                            <span class="nav-icon" aria-hidden="true"><i data-lucide="info"></i></span>
+                            <span class="nav-text">Tentang ARUNA</span>
                         </a>
                     </li>
                 </ul>
