@@ -10,21 +10,21 @@
             <div class="row no-gutters">
                 {{-- Sisi Kiri: Identitas Instansi & Ringkasan Sistem --}}
                 <div class="col-lg-5 d-none d-lg-block">
-                    <div class="login-left">
-                        <div>
-                            <div class="auth-brand-row">
+                    <div class="login-left login-left--centered">
+                        <div class="login-left-content">
+                            <div class="auth-brand-row auth-brand-row--centered">
                                 <span class="auth-brand-badge" aria-hidden="true">
                                     <img src="{{ asset('assets/images/aruna-mark.svg') }}" alt="">
                                 </span>
                                 <div>
                                     <div class="auth-brand-org">ARUNA</div>
-                                    <div class="auth-brand-sub">Kurasi Produk UMKM - Kab. Sidoarjo</div>
+                                    <div class="auth-brand-sub">Evaluasi UMKM Pangan - Kab. Sidoarjo</div>
                                 </div>
                             </div>
 
-                            <h1 class="login-left-title">Kurasi Kelayakan Produk UMKM</h1>
+                            <h1 class="login-left-title">Evaluasi Kelayakan UMKM Pangan</h1>
                             <p class="login-left-desc">
-                                Layanan internal untuk mengelola kriteria penilaian, menentukan prioritas kriteria, menilai produk bersama kurator, dan menyusun peringkat kelayakan produk pangan menuju pasar retail.
+                                Layanan internal untuk mengelola kriteria penilaian, menentukan bobot prioritas, mengevaluasi mutu produk makanan UMKM bersama kurator, dan menyusun peringkat kelayakan UMKM Pangan menuju pasar retail.
                             </p>
                         </div>
                     </div>
@@ -41,7 +41,7 @@
                                 </span>
                                 <div>
                                     <div class="auth-brand-org">ARUNA</div>
-                                    <div class="auth-brand-sub">Kurasi Produk UMKM - Kab. Sidoarjo</div>
+                                    <div class="auth-brand-sub">Evaluasi UMKM Pangan - Kab. Sidoarjo</div>
                                 </div>
                             </div>
 
@@ -144,8 +144,32 @@
                                 </button>
                             </form>
 
+                            <div class="auth-demo-section" aria-label="Akses cepat demo">
+                                <div class="auth-demo-divider">
+                                    <span>Akses cepat demo</span>
+                                </div>
+                                <div class="auth-demo-actions">
+                                    <form action="{{ route('demo.login') }}" method="POST" data-submit-loading>
+                                        @csrf
+                                        <input type="hidden" name="role" value="admin">
+                                        <button type="submit" class="btn-demo-role" data-loading-text="Masuk...">
+                                            <i data-lucide="shield" aria-hidden="true"></i>
+                                            <span>Admin Dinas</span>
+                                        </button>
+                                    </form>
+                                    <form action="{{ route('demo.login') }}" method="POST" data-submit-loading>
+                                        @csrf
+                                        <input type="hidden" name="role" value="kurator">
+                                        <button type="submit" class="btn-demo-role" data-loading-text="Masuk...">
+                                            <i data-lucide="clipboard-check" aria-hidden="true"></i>
+                                            <span>Kurator</span>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+
                             <div class="login-footer-text">
-                                &copy; {{ date('Y') }} ARUNA - Kurasi Produk UMKM Kabupaten Sidoarjo
+                                &copy; {{ date('Y') }} ARUNA - Evaluasi UMKM Pangan Kabupaten Sidoarjo
                             </div>
                         </div>
                     </div>

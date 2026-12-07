@@ -50,6 +50,33 @@ class AuthController extends Controller
     }
 
     /**
+     * Masuk langsung ke akun demo Admin atau Kurator untuk kebutuhan pratinjau/portofolio.
+     */
+    public function demoLogin(Request $request)
+    {
+        $validated = $request->validate([
+            'role' => ['required', 'in:admin,kurator'],
+        ]);
+
+        $defaultEmail = $validated['role'] === 'admin' ? 'admin@admin.com' : 'kurator@kurator.com';
+
+        $user = \App\Models\User::where('email', $defaultEmail)->first()
+            ?? \App\Models\User::where('role', $validated['role'])->orderBy('id')->first();
+
+        if (!$user) {
+            return back()->withErrors([
+                'email' => 'Akun demo untuk peran yang dipilih belum tersedia.',
+            ]);
+        }
+
+        Auth::login($user);
+        $request->session()->regenerate();
+        $user->forceFill(['last_login_at' => now()])->save();
+
+        return redirect('/dashboard');
+    }
+
+    /**
      * Mengarahkan pengguna ke halaman dashboard sesuai dengan role masing-masing.
      */
     public function dashboard()

@@ -20,6 +20,7 @@ Route::get('/', function () {
 })->name('login');
 
 Route::post('/', [AuthController::class, 'authenticate']);
+Route::post('/demo-login', [AuthController::class, 'demoLogin'])->name('demo.login');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Forgot Password Routes
