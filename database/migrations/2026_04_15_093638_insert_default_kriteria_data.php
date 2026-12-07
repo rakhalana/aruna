@@ -94,13 +94,16 @@ return new class extends Migration {
 
         // Menyisipkan data ke database
         DB::table('kriteria')->insert($kriteria);
+
+        // Sinkronisasi sequence PostgreSQL setelah insert ID eksplisit
+        if (DB::getDriverName() === 'pgsql') {
+            DB::statement("SELECT setval(pg_get_serial_sequence('kriteria', 'id_kriteria'), COALESCE((SELECT MAX(id_kriteria) FROM kriteria), 1), true)");
+        }
     }
 
     public function down(): void
     {
-        // Mengosongkan kembali tabel kriteria dengan mengabaikan integrity constraints sementara
-        \Illuminate\Support\Facades\Schema::disableForeignKeyConstraints();
-        DB::table('kriteria')->truncate();
-        \Illuminate\Support\Facades\Schema::enableForeignKeyConstraints();
+        // Menghapus data default secara aman untuk MySQL maupun PostgreSQL (Neon)
+        DB::table('kriteria')->whereIn('id_kriteria', range(1, 9))->delete();
     }
 };

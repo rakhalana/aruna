@@ -2,10 +2,24 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 return new class extends Migration {
     public function up(): void
     {
+        // Pastikan minimal ada 1 user admin agar FK ahp_sesi.dibuat_oleh valid saat fresh migrate di Neon
+        $adminId = DB::table('users')->where('role', 'admin')->value('id');
+        if (!$adminId) {
+            $adminId = DB::table('users')->insertGetId([
+                'name' => 'Admin User',
+                'email' => 'admin@admin.com',
+                'password' => Hash::make('password'),
+                'role' => 'admin',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        }
+
         // 1. Insert data for ahp_sesi
         DB::table('ahp_sesi')->insert([
             'id_ahp_sesi' => 1,
@@ -14,10 +28,10 @@ return new class extends Migration {
             'lambda_max' => 9.3205,
             'ci' => 0.0401,
             'cr' => 0.0276,
-            'status_aktif' => 1,
-            'dibuat_oleh' => 1,
+            'status_aktif' => true,
+            'dibuat_oleh' => $adminId,
             'created_at' => '2026-05-25 01:35:51',
-            'updated_at' => '2026-05-24 18:36:07'
+            'updated_at' => '2026-05-24 18:36:07',
         ]);
 
         // 2. Insert data for ahp_bobot
@@ -74,12 +88,20 @@ return new class extends Migration {
             ['id_ahp_perbandingan' => 36, 'id_ahp_sesi' => 1, 'kriteria_1_id' => 8, 'kriteria_2_id' => 9, 'nilai_perbandingan' => 0.2000],
         ];
         DB::table('ahp_perbandingan')->insert($ahpPerbandinganData);
+
+        // Sinkronisasi sequence PostgreSQL setelah insert ID eksplisit
+        if (DB::getDriverName() === 'pgsql') {
+            DB::statement("SELECT setval(pg_get_serial_sequence('ahp_sesi', 'id_ahp_sesi'), COALESCE((SELECT MAX(id_ahp_sesi) FROM ahp_sesi), 1), true)");
+            DB::statement("SELECT setval(pg_get_serial_sequence('ahp_bobot', 'id_ahp_bobot'), COALESCE((SELECT MAX(id_ahp_bobot) FROM ahp_bobot), 1), true)");
+            DB::statement("SELECT setval(pg_get_serial_sequence('ahp_perbandingan', 'id_ahp_perbandingan'), COALESCE((SELECT MAX(id_ahp_perbandingan) FROM ahp_perbandingan), 1), true)");
+        }
     }
 
     public function down(): void
     {
-        DB::table('ahp_perbandingan')->truncate();
-        DB::table('ahp_bobot')->truncate();
-        DB::table('ahp_sesi')->truncate();
+        // Hapus berurutan dari tabel anak agar aman pada PostgreSQL dengan foreign key
+        DB::table('ahp_perbandingan')->where('id_ahp_sesi', 1)->delete();
+        DB::table('ahp_bobot')->where('id_ahp_sesi', 1)->delete();
+        DB::table('ahp_sesi')->where('id_ahp_sesi', 1)->delete();
     }
 };

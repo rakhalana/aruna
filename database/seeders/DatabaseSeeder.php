@@ -3,36 +3,35 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
     /**
-     * Seed the application's database.
+     * Seed default users idempotently (safe for Neon PostgreSQL with foreign keys).
      */
     public function run(): void
     {
-        Schema::disableForeignKeyConstraints();
-        User::truncate(); // Clear existing users
-        Schema::enableForeignKeyConstraints();
+        User::updateOrCreate(
+            ['email' => 'admin@admin.com'],
+            [
+                'name' => 'Admin User',
+                'password' => Hash::make('password'),
+                'role' => 'admin',
+            ]
+        );
 
-        User::create([
-            'name' => 'Admin User',
-            'email' => 'admin@admin.com',
-            'password' => Hash::make('password'),
-            'role' => 'admin',
-        ]);
-
-        User::create([
-            'name' => 'Kurator User',
-            'email' => 'kurator@kurator.com',
-            'password' => Hash::make('password'),
-            'role' => 'kurator',
-        ]);
+        User::updateOrCreate(
+            ['email' => 'kurator@kurator.com'],
+            [
+                'name' => 'Kurator User',
+                'password' => Hash::make('password'),
+                'role' => 'kurator',
+            ]
+        );
     }
 }
