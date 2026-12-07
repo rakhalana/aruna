@@ -277,6 +277,35 @@
         }
     }
 
+    &--danger {
+        background-color: var(--color-danger);
+        border-color: var(--color-danger);
+        color: #ffffff;
+
+        &:hover:not(:disabled) {
+            background-color: var(--color-danger-hover);
+            border-color: var(--color-danger-hover);
+            color: #ffffff;
+        }
+    }
+
+    &--success {
+        background-color: var(--color-success);
+        border-color: var(--color-success);
+        color: #ffffff;
+
+        &:hover:not(:disabled) {
+            background-color: var(--color-success-hover);
+            border-color: var(--color-success-hover);
+            color: #ffffff;
+        }
+    }
+
+    &:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+    }
+
     &--light-on-dark {
         background-color: #ffffff;
         border-color: #ffffff;

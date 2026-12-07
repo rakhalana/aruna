@@ -52,44 +52,44 @@
                         </div>
                     @endif
 
-                    <div class="card border-0 shadow-sm rounded-lg overflow-hidden">
+                    <div class="card overflow-hidden">
                         <div class="card-body p-0">
                             <div class="table-responsive">
                                 <table class="table table-hover align-middle mb-0" id="tableProduk">
-                                    <thead class="bg-light text-muted small uppercase tracking-wider">
+                                    <thead>
                                         <tr>
-                                            <th class="pl-4 py-3" style="width: 50px;">No</th>
-                                            <th class="py-3">Produk & Brand</th>
-                                            <th class="py-3">Pemilik</th>
-                                            <th class="py-3 text-center">Dokumen</th>
-                                            <th class="py-3 text-center">Data Legalitas</th>
-                                            <th class="py-3 text-center">Verifikasi Legalitas</th>
-                                            <th class="py-3 pr-4 text-right">Aksi</th>
+                                            <th style="width: 64px;">No</th>
+                                            <th>Produk &amp; Brand</th>
+                                            <th>Pemilik</th>
+                                            <th class="text-center">Dokumen</th>
+                                            <th class="text-center">Data Legalitas</th>
+                                            <th class="text-center">Verifikasi Legalitas</th>
+                                            <th class="text-right">Aksi</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         @forelse($produk as $index => $item)
                                             <tr>
-                                                <td class="pl-4 text-muted small">{{ $index + 1 }}</td>
+                                                <td class="text-muted small tabular-nums">{{ $index + 1 }}</td>
                                                 <td class="cursor-pointer" data-toggle="modal" data-target="#modalDetailProduk-{{ $item->id_alternatif }}">
                                                     <div class="d-flex align-items-center">
-                                                        <div class="product-img-wrapper mr-3 rounded shadow-sm overflow-hidden" style="width: 48px; height: 48px; background: #f8f9fa;">
+                                                        <div class="table-img-wrapper mr-3">
                                                             @if($item->foto_produk)
-                                                                <img src="{{ $item->foto_url }}" alt="{{ $item->nama_produk }}" class="w-100 h-100 object-fit-cover">
+                                                                <img src="{{ $item->foto_url }}" alt="{{ $item->nama_produk }}">
                                                             @else
                                                                 <div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted">
-                                                                    <i data-lucide="package" style="width: 20px;"></i>
+                                                                    <i data-lucide="package" style="width: 20px;" aria-hidden="true"></i>
                                                                 </div>
                                                             @endif
                                                         </div>
                                                         <div>
-                                                            <h6 class="mb-0 font-weight-bold text-dark">{{ $item->nama_produk }}</h6>
+                                                            <div class="font-weight-bold text-dark">{{ $item->nama_produk }}</div>
                                                             <small class="text-primary font-weight-500">{{ $item->nama_brand_umkm }}</small>
                                                         </div>
                                                     </div>
                                                 </td>
                                                 <td>
-                                                    <span class="text-sm font-weight-500 text-dark">{{ $item->nama_pemilik }}</span>
+                                                    <span class="font-weight-500 text-dark">{{ $item->nama_pemilik }}</span>
                                                 </td>
                                                 <td class="text-center">
                                                     <div class="d-flex justify-content-center flex-wrap" style="gap: 6px;">
@@ -140,13 +140,14 @@
                                                         </span>
                                                     @endif
                                                 </td>
-                                                <td class="pr-4 text-right">
-                                                    <div class="btn-group shadow-sm rounded-pill overflow-hidden">
-                                                        <button class="btn btn-sm btn-white border-right" data-toggle="modal" data-target="#modalLegalitas-{{ $item->id_alternatif }}" title="Manage Legalitas">
-                                                            <i data-lucide="shield-check" class="text-info mr-1"></i> Legalitas
+                                                <td class="text-right">
+                                                    <div class="table-actions">
+                                                        <button type="button" class="btn-table-action" data-toggle="modal" data-target="#modalLegalitas-{{ $item->id_alternatif }}" title="Kelola Legalitas">
+                                                            <i data-lucide="shield-check" class="text-primary" aria-hidden="true"></i>
+                                                            <span>Legalitas</span>
                                                         </button>
-                                                        <button class="btn btn-sm btn-white" data-toggle="modal" data-target="#modalDetailProduk-{{ $item->id_alternatif }}" title="Detail Produk">
-                                                            <i data-lucide="eye" class="text-primary"></i>
+                                                        <button type="button" class="btn-table-action btn-table-action--icon" data-toggle="modal" data-target="#modalDetailProduk-{{ $item->id_alternatif }}" title="Detail Produk" aria-label="Detail {{ $item->nama_produk }}">
+                                                            <i data-lucide="eye" aria-hidden="true"></i>
                                                         </button>
                                                     </div>
                                                 </td>
@@ -211,7 +212,9 @@
 
         // Re-initialize Lucide icons after modals are shown
         $(document).on('shown.bs.modal', function() {
-            lucide.createIcons();
+            if (window.lucide && window.lucide.icons) {
+                lucide.createIcons({ icons: lucide.icons });
+            }
         });
 
         // Auto-reopen legalitas modal if there's a validation error

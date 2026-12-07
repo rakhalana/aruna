@@ -1,39 +1,42 @@
 <div class="modal fade" id="addPeriodeModal" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content border-0 shadow-lg rounded-lg">
-            <div class="modal-header border-bottom-0 pb-0">
-                <h5 class="modal-title font-weight-bold text-dark">Tambah Periode Kurasi</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i data-lucide="calendar-plus" aria-hidden="true"></i>
+                    <span>Tambah Periode Kurasi</span>
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
             <form action="{{ route('admin.kurasi.store') }}" method="POST">
                 @csrf
-                <div class="modal-body py-4">
+                <div class="modal-body">
                     @if(!$activeAHP)
-                        <div class="alert alert-warning border-0 shadow-sm mb-4 d-flex align-items-center">
-                            <i data-lucide="alert-triangle" class="text-warning mr-3" style="width: 24px; height: 24px; flex-shrink: 0;"></i>
+                        <div class="alert alert-warning mb-4 d-flex align-items-start" style="gap: 12px;">
+                            <i data-lucide="alert-triangle" style="width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px;" aria-hidden="true"></i>
                             <div class="small">
-                                <strong>Perhatian:</strong> Bobot kriteria AHP belum ditentukan/aktif. Silakan tentukan bobot kriteria AHP terlebih dahulu.
+                                <strong>Perhatian:</strong> Bobot kriteria AHP belum ditentukan atau aktif. Silakan tentukan bobot kriteria AHP terlebih dahulu.
                             </div>
                         </div>
                     @endif
                     <div class="form-group">
-                        <label class="font-weight-bold text-dark small">Nama Periode</label>
-                        <input type="text" name="nama_periode" class="form-control rounded-lg bg-light border-0" placeholder="Contoh: Kurasi Tahap I 2026" required>
+                        <label>Nama Periode</label>
+                        <input type="text" name="nama_periode" class="form-control" placeholder="Contoh: Kurasi Tahap I 2026" required>
                     </div>
                     <div class="form-group">
-                        <label class="font-weight-bold text-dark small">Tanggal Kurasi</label>
-                        <input type="date" name="tanggal_kurasi" class="form-control rounded-lg bg-light border-0" value="{{ date('Y-m-d') }}" required>
+                        <label>Tanggal Kurasi</label>
+                        <input type="date" name="tanggal_kurasi" class="form-control" value="{{ date('Y-m-d') }}" required>
                         <small class="text-muted mt-1 d-block">Bulan dan Tahun akan diisi otomatis berdasarkan tanggal ini.</small>
                     </div>
                     <div class="form-group">
-                        <label class="font-weight-bold text-dark small">Penanggung Jawab</label>
-                        <input type="text" name="penanggung_jawab" class="form-control rounded-lg bg-light border-0" placeholder="Nama instansi/panitia" required>
+                        <label>Penanggung Jawab</label>
+                        <input type="text" name="penanggung_jawab" class="form-control" placeholder="Nama instansi atau panitia" required>
                     </div>
                     <div class="form-group">
-                        <label class="font-weight-bold text-dark small">Kurator (Opsional)</label>
-                        <select name="id_kurator" class="form-control rounded-lg bg-light border-0">
+                        <label>Kurator (Opsional)</label>
+                        <select name="id_kurator" class="form-control">
                             <option value="">-- Pilih Kurator (Kosongkan jika belum ada) --</option>
                             @foreach($kurators as $kur)
                                 <option value="{{ $kur->id }}">{{ $kur->name }}</option>
@@ -41,17 +44,20 @@
                         </select>
                     </div>
                     <div class="form-group mb-0">
-                        <label class="font-weight-bold text-dark small">Catatan Umum</label>
-                        <textarea name="catatan_umum" rows="2" class="form-control rounded-lg bg-light border-0" placeholder="Catatan tambahan..."></textarea>
+                        <label>Catatan Umum</label>
+                        <textarea name="catatan_umum" rows="2" class="form-control" placeholder="Catatan tambahan..."></textarea>
                     </div>
                 </div>
-                <div class="modal-footer border-top-0 pt-0">
-                    <button type="button" class="btn btn-light rounded-pill px-4" data-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm"
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-primary"
                         @if(!$activeAHP)
                             onclick="event.preventDefault(); $('#addPeriodeModal').modal('hide'); $('#warningAHPModal').modal('show');"
                         @endif
-                    >Simpan Periode</button>
+                    >
+                        <i data-lucide="save" style="width: 16px;" aria-hidden="true"></i>
+                        <span>Simpan Periode</span>
+                    </button>
                 </div>
             </form>
         </div>

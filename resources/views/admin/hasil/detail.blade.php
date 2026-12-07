@@ -73,45 +73,44 @@
                 <div class="row">
                     {{-- Leaderboard Table --}}
                     <div class="col-lg-9 mb-4 order-1">
-                        <div class="card border-0 shadow-sm rounded-lg overflow-hidden">
-                            <div class="card-header bg-white py-3 border-bottom-0 d-flex justify-content-between align-items-center">
-                                <h6 class="font-weight-bold text-dark mb-0">Peringkat Produk</h6>
-                                <!-- <span class="badge badge-primary-light text-primary px-3 py-1 small rounded-pill">Profile Matching Engine</span> -->
+                        <div class="card overflow-hidden">
+                            <div class="card-header border-bottom-0 d-flex justify-content-between align-items-center">
+                                <h2 class="h6 font-weight-bold text-dark mb-0">Peringkat Produk</h2>
                             </div>
                             <div class="card-body p-0">
                                 <div class="table-responsive">
                                     <table class="table table-hover align-middle mb-0">
-                                        <thead class="bg-light text-muted small uppercase tracking-wider">
+                                        <thead>
                                             <tr>
-                                                <th class="pl-4 py-3 text-center" style="width: 70px;">Rank</th>
-                                                <th class="py-3">Produk & Brand</th>
-                                                <th class="py-3 text-center">Skor Akhir</th>
-                                                <th class="py-3 text-center">Status</th>
-                                                <th class="py-3 pr-4 text-right">Detail</th>
+                                                <th class="text-center" style="width: 80px;">Rank</th>
+                                                <th>Produk &amp; Brand</th>
+                                                <th class="text-center">Skor Akhir</th>
+                                                <th class="text-center">Status</th>
+                                                <th class="text-right">Aksi</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             @forelse($results as $index => $res)
                                                 <tr class="{{ $index < 3 ? 'bg-rank-' . ($index + 1) : '' }}">
-                                                    <td class="pl-4 py-3 text-center">
+                                                    <td class="text-center">
                                                         @if($index == 0)
-                                                            <div class="rank-badge gold"><i data-lucide="trophy"></i></div>
+                                                            <div class="rank-badge gold"><i data-lucide="trophy" aria-hidden="true"></i></div>
                                                         @elseif($index == 1)
                                                             <div class="rank-badge silver">2</div>
                                                         @elseif($index == 2)
                                                             <div class="rank-badge bronze">3</div>
                                                         @else
-                                                            <span class="font-weight-bold text-muted">#{{ $index + 1 }}</span>
+                                                            <span class="font-weight-bold text-muted tabular-nums">#{{ $index + 1 }}</span>
                                                         @endif
                                                     </td>
-                                                    <td class="py-3">
+                                                    <td>
                                                         <div class="d-flex align-items-center">
-                                                            <div class="product-img-wrapper mr-3 shadow-sm border">
+                                                            <div class="table-img-wrapper mr-3">
                                                                 @if($res->alternatif->foto_produk)
-                                                                    <img src="{{ $res->alternatif->foto_url }}" alt="Foto">
+                                                                    <img src="{{ $res->alternatif->foto_url }}" alt="{{ $res->alternatif->nama_produk }}">
                                                                 @else
-                                                                    <div class="w-100 h-100 d-flex align-items-center justify-content-center bg-light">
-                                                                        <i data-lucide="image" class="text-muted" style="width: 16px;"></i>
+                                                                    <div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted">
+                                                                        <i data-lucide="image" style="width: 16px;" aria-hidden="true"></i>
                                                                     </div>
                                                                 @endif
                                                             </div>
@@ -121,53 +120,61 @@
                                                             </div>
                                                         </div>
                                                     </td>
-                                                    <td class="py-3 text-center">
-                                                        <span class="h6 font-weight-bold text-primary mb-0">{{ number_format($res->total_score, 3) }}</span>
+                                                    <td class="text-center">
+                                                        <span class="h6 font-weight-bold text-primary mb-0 tabular-nums">{{ number_format($res->total_score, 3) }}</span>
                                                     </td>
-                                                      <td class="py-3 text-center">
-                                                         @if($res->status_layak === 'layak_retail')
-                                                             <span class="badge badge-pill badge-success px-3 py-2">
-                                                                 <i data-lucide="check-circle" class="mr-1" style="width: 12px; height: 12px;"></i> Layak Retail
-                                                             </span>
-                                                             @if($res->is_validated)
-                                                                 <div class="text-muted mt-1" style="font-size: 0.7rem; font-weight: 500;">
-                                                                     <i data-lucide="check-square" class="mr-0.5" style="width: 11px; height: 11px; vertical-align: middle;"></i> Divalidasi Kurator
-                                                                 </div>
-                                                             @endif
-                                                         @elseif($res->status_layak === 'layak_retail_bersyarat')
-                                                             <span class="badge badge-pill badge-warning px-3 py-2">
-                                                                 <i data-lucide="alert-circle" class="mr-1" style="width: 12px; height: 12px;"></i> Layak Retail Bersyarat
-                                                             </span>
-                                                             @if($res->is_validated)
-                                                                 <div class="text-muted mt-1" style="font-size: 0.7rem; font-weight: 500;">
-                                                                     <i data-lucide="check-square" class="mr-0.5" style="width: 11px; height: 11px; vertical-align: middle;"></i> Divalidasi Kurator
-                                                                 </div>
-                                                             @endif
-                                                         @else
-                                                             <span class="badge badge-pill badge-danger px-3 py-2">
-                                                                 <i data-lucide="x-circle" class="mr-1" style="width: 12px; height: 12px;"></i> Belum Layak
-                                                             </span>
-                                                         @endif
-                                                     </td>
-                                                     <td class="py-3 pr-4 text-right">
-                                                         <div class="d-inline-flex align-items-center" style="gap: 6px;">
-                                                             @if($res->status_rekomendasi === 'layak_retail_bersyarat' && !$res->is_validated)
-                                                                 <button class="btn btn-sm btn-white border text-success rounded-pill px-3 shadow-sm" style="font-size: 0.75rem;" data-toggle="modal" data-target="#modalValidasi-{{ $res->alternatif->id_alternatif }}">
-                                                                     <i data-lucide="check-square" class="mr-1" style="width: 12px; height: 12px; vertical-align: middle;"></i> Validasi
-                                                                 </button>
-                                                             @elseif($res->is_validated)
-                                                                 <form action="{{ route('hasil.cancel_override', ['id_periode' => $periode->id_periode_kurasi, 'id_alternatif' => $res->alternatif->id_alternatif]) }}" method="POST" class="d-inline" onsubmit="return confirm('Apakah Anda yakin ingin membatalkan keputusan validasi produk ini?')">
-                                                                     @csrf
-                                                                     <button type="submit" class="btn btn-sm btn-white border text-danger rounded-pill px-3 shadow-sm" style="font-size: 0.75rem;">
-                                                                         <i data-lucide="rotate-ccw" class="mr-1" style="width: 12px; height: 12px; vertical-align: middle;"></i> Reset
-                                                                     </button>
-                                                                 </form>
-                                                             @endif
-                                                             <button class="btn btn-sm btn-white border rounded-pill px-3 shadow-sm" style="font-size: 0.75rem;" data-toggle="collapse" data-target="#detail-{{ $res->alternatif->id_alternatif }}">
-                                                                 Detail <i data-lucide="chevron-down" class="ml-1" style="width: 12px; height: 12px; vertical-align: middle;"></i>
-                                                             </button>
-                                                         </div>
-                                                     </td>
+                                                    <td class="text-center">
+                                                        @if($res->status_layak === 'layak_retail')
+                                                            <span class="status-badge status-badge--success">
+                                                                <i data-lucide="check-circle" aria-hidden="true"></i>
+                                                                <span>Layak Retail</span>
+                                                            </span>
+                                                            @if($res->is_validated)
+                                                                <div class="table-validation-note">
+                                                                    <i data-lucide="check-square" aria-hidden="true"></i>
+                                                                    <span>Divalidasi Kurator</span>
+                                                                </div>
+                                                            @endif
+                                                        @elseif($res->status_layak === 'layak_retail_bersyarat')
+                                                            <span class="status-badge status-badge--warning">
+                                                                <i data-lucide="alert-circle" aria-hidden="true"></i>
+                                                                <span>Layak Retail Bersyarat</span>
+                                                            </span>
+                                                            @if($res->is_validated)
+                                                                <div class="table-validation-note">
+                                                                    <i data-lucide="check-square" aria-hidden="true"></i>
+                                                                    <span>Divalidasi Kurator</span>
+                                                                </div>
+                                                            @endif
+                                                        @else
+                                                            <span class="status-badge status-badge--danger">
+                                                                <i data-lucide="x-circle" aria-hidden="true"></i>
+                                                                <span>Belum Layak</span>
+                                                            </span>
+                                                        @endif
+                                                    </td>
+                                                    <td class="text-right">
+                                                        <div class="table-actions">
+                                                            @if($res->status_rekomendasi === 'layak_retail_bersyarat' && !$res->is_validated)
+                                                                <button type="button" class="btn-table-action btn-table-action--success" data-toggle="modal" data-target="#modalValidasi-{{ $res->alternatif->id_alternatif }}">
+                                                                    <i data-lucide="check-square" aria-hidden="true"></i>
+                                                                    <span>Validasi</span>
+                                                                </button>
+                                                            @elseif($res->is_validated)
+                                                                <form action="{{ route('hasil.cancel_override', ['id_periode' => $periode->id_periode_kurasi, 'id_alternatif' => $res->alternatif->id_alternatif]) }}" method="POST" class="d-inline" onsubmit="return confirm('Apakah Anda yakin ingin membatalkan keputusan validasi produk ini?')">
+                                                                    @csrf
+                                                                    <button type="submit" class="btn-table-action btn-table-action--danger">
+                                                                        <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                                                                        <span>Reset</span>
+                                                                    </button>
+                                                                </form>
+                                                            @endif
+                                                            <button type="button" class="btn-table-action" data-toggle="collapse" data-target="#detail-{{ $res->alternatif->id_alternatif }}">
+                                                                <span>Detail</span>
+                                                                <i data-lucide="chevron-down" aria-hidden="true"></i>
+                                                            </button>
+                                                        </div>
+                                                    </td>
                                                 </tr>
                                                 {{-- Detail Breakdown Section --}}
                                                 <tr class="detail-row" id="row-detail-{{ $res->alternatif->id_alternatif }}" style="display: none;">
@@ -227,13 +234,13 @@
                                                                                  @endif
 
                                                                                  @if($res->is_validated)
-                                                                                     <div class="mb-3 p-3 bg-white rounded border shadow-sm">
+                                                                                     <div class="mb-3 p-3 bg-white rounded border">
                                                                                          <div class="small font-weight-bold text-dark mb-1">
-                                                                                             <i data-lucide="check-square" class="mr-1" style="width: 14px; height: 14px; vertical-align: middle;"></i> Keputusan Validasi Kurator:
+                                                                                             <i data-lucide="check-square" class="mr-1" style="width: 14px; height: 14px; vertical-align: middle;" aria-hidden="true"></i> Keputusan Validasi Kurator:
                                                                                              @if($res->status_override === 'layak_retail')
-                                                                                                 <span class="badge badge-success px-2 py-1 ml-1" style="font-size: 0.75rem;">Layak Retail</span>
+                                                                                                 <span class="badge badge-success ml-1">Layak Retail</span>
                                                                                              @else
-                                                                                                 <span class="badge badge-warning px-2 py-1 ml-1 text-white" style="font-size: 0.75rem;">Layak Retail Bersyarat (Tetap)</span>
+                                                                                                 <span class="badge badge-warning ml-1">Layak Retail Bersyarat (Tetap)</span>
                                                                                              @endif
                                                                                          </div>
                                                                                          <p class="small text-muted mb-0 mt-2"><strong>Catatan Komentar:</strong> <em>{{ $res->komentar_override ?? 'Tidak ada catatan komentar validasi.' }}</em></p>
@@ -270,45 +277,47 @@
                                                                     
                                                                     {{-- Breakdown Perhitungan --}}
                                                                     <div class="col-md-7">
-                                                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                                                        <div class="d-flex justify-content-between align-items-center flex-wrap mb-3" style="gap: 8px;">
                                                                             <h6 class="font-weight-bold text-dark mb-0">Breakdown Skor (Profile Matching)</h6>
-                                                                            <span class="text-muted" style="font-size: 0.7rem;"><i data-lucide="info" class="mr-1" style="width: 12px;"></i> Skor = Bobot Gap × Bobot AHP</span>
+                                                                            <span class="text-muted small"><i data-lucide="info" class="mr-1" style="width: 14px;" aria-hidden="true"></i> Skor = Bobot Gap &times; Bobot AHP</span>
                                                                         </div>
-                                                                        <table class="table table-sm table-borderless small mb-0">
-                                                                            <thead>
-                                                                                <tr class="text-muted border-bottom">
-                                                                                    <th>Kriteria</th>
-                                                                                    <th class="text-center">Aktual</th>
-                                                                                    <th class="text-center">Target</th>
-                                                                                    <th class="text-center" style="width: 80px;">Gap</th>
-                                                                                    <th class="text-center">Bobot</th>
-                                                                                    <th class="text-right">Kontribusi</th>
-                                                                                </tr>
-                                                                            </thead>
-                                                                            <tbody>
-                                                                                @foreach($kriterias as $k)
-                                                                                    @php $b = $res->breakdown[$k->id_kriteria]; @endphp
-                                                                                    <tr class="border-bottom-faint">
-                                                                                        <td class="font-weight-500 py-2">{{ $k->nama_kriteria }}</td>
-                                                                                        <td class="text-center py-2 font-weight-bold {{ $b['gap'] < 0 ? 'text-danger' : 'text-dark' }}">
-                                                                                            {{ $b['aktual'] }}
-                                                                                        </td>
-                                                                                        <td class="text-center py-2 text-muted">{{ $b['target'] }}</td>
-                                                                                        <td class="text-center py-2">
-                                                                                            <span class="gap-indicator {{ $b['gap'] < 0 ? 'neg' : ($b['gap'] > 0 ? 'pos' : 'zero') }}">
-                                                                                                {{ $b['gap'] > 0 ? '+' . $b['gap'] : $b['gap'] }}
-                                                                                            </span>
-                                                                                        </td>
-                                                                                        <td class="text-center py-2 text-muted">{{ $b['bobot_gap'] }}</td>
-                                                                                        <td class="text-right py-2 font-weight-bold text-dark">{{ number_format($b['skor'], 3) }}</td>
+                                                                        <div class="table-responsive rounded border bg-white">
+                                                                            <table class="table table-compact table-borderless small mb-0 tabular-nums">
+                                                                                <thead>
+                                                                                    <tr>
+                                                                                        <th>Kriteria</th>
+                                                                                        <th class="text-center">Aktual</th>
+                                                                                        <th class="text-center">Target</th>
+                                                                                        <th class="text-center" style="width: 80px;">Gap</th>
+                                                                                        <th class="text-center">Bobot</th>
+                                                                                        <th class="text-right">Kontribusi</th>
                                                                                     </tr>
-                                                                                @endforeach
-                                                                                <tr class="bg-primary-light">
-                                                                                    <td colspan="5" class="text-right font-weight-bold py-2">Total Skor Akhir:</td>
-                                                                                    <td class="text-right font-weight-bold text-primary py-2" style="font-size: 1rem;">{{ number_format($res->total_score, 3) }}</td>
-                                                                                </tr>
-                                                                            </tbody>
-                                                                        </table>
+                                                                                </thead>
+                                                                                <tbody>
+                                                                                    @foreach($kriterias as $k)
+                                                                                        @php $b = $res->breakdown[$k->id_kriteria]; @endphp
+                                                                                        <tr class="border-bottom-faint">
+                                                                                            <td class="font-weight-500">{{ $k->nama_kriteria }}</td>
+                                                                                            <td class="text-center font-weight-bold {{ $b['gap'] < 0 ? 'text-danger' : 'text-dark' }}">
+                                                                                                {{ $b['aktual'] }}
+                                                                                            </td>
+                                                                                            <td class="text-center text-muted">{{ $b['target'] }}</td>
+                                                                                            <td class="text-center">
+                                                                                                <span class="gap-indicator {{ $b['gap'] < 0 ? 'neg' : ($b['gap'] > 0 ? 'pos' : 'zero') }}">
+                                                                                                    {{ $b['gap'] > 0 ? '+' . $b['gap'] : $b['gap'] }}
+                                                                                                </span>
+                                                                                            </td>
+                                                                                            <td class="text-center text-muted">{{ $b['bobot_gap'] }}</td>
+                                                                                            <td class="text-right font-weight-bold text-dark">{{ number_format($b['skor'], 3) }}</td>
+                                                                                        </tr>
+                                                                                    @endforeach
+                                                                                    <tr class="bg-primary-light">
+                                                                                        <td colspan="5" class="text-right font-weight-bold">Total Skor Akhir:</td>
+                                                                                        <td class="text-right font-weight-bold text-primary" style="font-size: 1rem;">{{ number_format($res->total_score, 3) }}</td>
+                                                                                    </tr>
+                                                                                </tbody>
+                                                                            </table>
+                                                                        </div>
                                                                     </div>
                                                                 @endif
                                                             </div>
@@ -335,40 +344,40 @@
 
                     {{-- Info Periode & Bobot AHP (Secondary Sidebar) --}}
                     <div class="col-lg-3 mb-4 order-2">
-                        <div class="card border-0 shadow-sm rounded-lg mb-4">
-                            <div class="card-header bg-white py-3 border-bottom-0">
-                                <h6 class="font-weight-bold text-dark mb-0">Info Periode</h6>
+                        <div class="card mb-4">
+                            <div class="card-header border-bottom-0">
+                                <h2 class="h6 font-weight-bold text-dark mb-0">Info Periode</h2>
                             </div>
                             <div class="card-body pt-0">
-                                <div class="d-flex justify-content-between mb-2">
+                                <div class="d-flex justify-content-between mb-2" style="gap: 8px;">
                                     <span class="text-muted small">Kurator:</span>
-                                    <span class="font-weight-bold small text-dark">{{ $periode->kurator->name }}</span>
+                                    <span class="font-weight-bold small text-dark text-right">{{ $periode->kurator->name }}</span>
                                 </div>
-                                <div class="d-flex justify-content-between mb-2">
+                                <div class="d-flex justify-content-between mb-2" style="gap: 8px;">
                                     <span class="text-muted small">Waktu Pelaksanaan:</span>
-                                    <span class="font-weight-bold small text-dark">{{ \Carbon\Carbon::parse($periode->tanggal_kurasi)->translatedFormat('d F Y') }}</span>
+                                    <span class="font-weight-bold small text-dark text-right">{{ \Carbon\Carbon::parse($periode->tanggal_kurasi)->translatedFormat('d F Y') }}</span>
                                 </div>
-                                <div class="d-flex justify-content-between">
+                                <div class="d-flex justify-content-between" style="gap: 8px;">
                                     <span class="text-muted small">Total Produk:</span>
-                                    <span class="font-weight-bold small text-dark">{{ count($results) }} Produk</span>
+                                    <span class="font-weight-bold small text-dark tabular-nums">{{ count($results) }} Produk</span>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="card border-0 shadow-sm rounded-lg">
-                            <div class="card-header bg-white py-3 border-bottom-0">
-                                <h6 class="font-weight-bold text-dark mb-0">Bobot Kriteria</h6>
+                        <div class="card">
+                            <div class="card-header border-bottom-0">
+                                <h2 class="h6 font-weight-bold text-dark mb-0">Bobot Kriteria</h2>
                             </div>
                             <div class="card-body pt-0">
                                 <p class="text-muted small mb-3">Bobot prioritas yang digunakan pada periode ini.</p>
                                 @foreach($periode->ahpSesi->bobot as $bobot)
                                     <div class="mb-2">
-                                        <div class="d-flex justify-content-between mb-1">
+                                        <div class="d-flex justify-content-between mb-1" style="gap: 8px;">
                                             <span class="small text-dark font-weight-500">{{ $bobot->kriteria->nama_kriteria }}</span>
-                                            <span class="small font-weight-bold text-primary">{{ number_format($bobot->bobot_prioritas * 100, 2) }}%</span>
+                                            <span class="small font-weight-bold text-primary tabular-nums">{{ number_format($bobot->bobot_prioritas * 100, 2) }}%</span>
                                         </div>
-                                        <div class="progress" style="height: 4px;">
-                                            <div class="progress-bar bg-primary" role="progressbar" style="width: {{ $bobot->bobot_prioritas * 100 }}%"></div>
+                                        <div class="progress" style="height: 6px; border-radius: 999px; background-color: var(--color-surface-subtle);">
+                                            <div class="progress-bar bg-primary" role="progressbar" style="width: {{ $bobot->bobot_prioritas * 100 }}%; border-radius: 999px;"></div>
                                         </div>
                                     </div>
                                 @endforeach
@@ -376,9 +385,9 @@
                         </div>
 
                         {{-- Legenda Status --}}
-                        <div class="card border-0 shadow-sm rounded-lg mt-4">
-                            <div class="card-header bg-white py-3 border-bottom-0">
-                                <h6 class="font-weight-bold text-dark mb-0">Keterangan Status</h6>
+                        <div class="card mt-4">
+                            <div class="card-header border-bottom-0">
+                                <h2 class="h6 font-weight-bold text-dark mb-0">Keterangan Status</h2>
                             </div>
                             <div class="card-body pt-0">
                                 <div class="mb-3">
@@ -427,9 +436,9 @@
             $(this).closest('tr.detail-row').hide();
         });
 
-        // Handle icon change on collapse
+        // Handle icon rotation on collapse
         $('[data-toggle="collapse"]').on('click', function() {
-            $(this).find('i').toggleClass('rotate-180');
+            $(this).find('.lucide, svg, i').toggleClass('rotate-180');
         });
     });
 </script>

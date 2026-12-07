@@ -71,10 +71,10 @@
                                             </div>
 
                                             <div class="table-responsive">
-                                                <table class="table table-hover table-borderless align-middle mb-0">
-                                                    <thead class="text-muted small uppercase tracking-wider">
+                                                <table class="table table-compact table-hover table-borderless align-middle mb-0">
+                                                    <thead>
                                                         <tr>
-                                                            <th style="width: 150px;">Nilai Skala</th>
+                                                            <th style="width: 140px;">Nilai Skala</th>
                                                             <th>Deskripsi Parameter / Skala</th>
                                                             <th style="width: 120px;" class="text-center">Status</th>
                                                             <th style="width: 120px;" class="text-center">Aksi</th>
@@ -89,8 +89,7 @@
                                                                     </div>
                                                                 </td>
                                                                 <td>
-                                                                    <span
-                                                                        class="text-sm {{ !$scale->is_aktif ? 'text-muted text-strikethrough' : '' }}">{{ $scale->deskripsi_skala }}</span>
+                                                                    <span class="{{ !$scale->is_aktif ? 'text-muted text-strikethrough' : '' }}">{{ $scale->deskripsi_skala }}</span>
                                                                 </td>
                                                                 <td class="text-center">
                                                                     @if($scale->is_aktif)
@@ -105,14 +104,12 @@
                                                                 </td>
                                                                 <td class="text-center">
                                                                     <button type="button"
-                                                                        class="btn btn-sm btn-outline-secondary rounded-pill px-3"
+                                                                        class="btn-table-action"
                                                                         data-toggle="modal"
                                                                         data-target="#modalEditSkala-{{ $item->id_kriteria }}-{{ $scale->nilai_skala }}"
                                                                         title="Edit Skala">
-                                                                        <i data-lucide="pencil"
-                                                                            style="width: 13px; height: 13px;"></i>
-                                                                        <span class="d-none d-md-inline ml-1"
-                                                                            style="font-size: 0.78rem;">Edit</span>
+                                                                        <i data-lucide="pencil" aria-hidden="true"></i>
+                                                                        <span class="d-none d-md-inline">Edit</span>
                                                                     </button>
                                                                 </td>
                                                             </tr>
@@ -147,8 +144,8 @@
         $(document).ready(function () {
             // Re-initialize Lucide icons after modals are shown
             $(document).on('shown.bs.modal', function () {
-                if (window.lucide) {
-                    window.lucide.createIcons();
+                if (window.lucide && window.lucide.icons) {
+                    window.lucide.createIcons({ icons: window.lucide.icons });
                 }
             });
         });

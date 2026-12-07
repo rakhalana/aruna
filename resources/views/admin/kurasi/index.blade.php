@@ -63,49 +63,49 @@
                     </div>
                 @endif
 
-                <div class="card border-0 shadow-sm rounded-lg overflow-hidden">
+                <div class="card overflow-hidden">
                     <div class="card-body p-0">
                         <div class="table-responsive">
                             <table class="table table-hover align-middle mb-0" id="tableKurasi">
-                                <thead class="bg-light text-muted small uppercase tracking-wider">
+                                <thead>
                                     <tr>
-                                        <th class="pl-4 py-3" style="width: 50px;">No</th>
-                                        <th class="py-3">Nama Periode</th>
-                                        <th class="py-3">Waktu Pelaksanaan</th>
-                                        <th class="py-3 text-center">Jumlah Produk</th>
-                                        <th class="py-3">Kurator</th>
-                                        <th class="py-3 text-center">Status</th>
-                                        <th class="py-3 pr-4 text-right">Aksi</th>
+                                        <th style="width: 64px;">No</th>
+                                        <th>Nama Periode</th>
+                                        <th>Waktu Pelaksanaan</th>
+                                        <th class="text-center">Jumlah Produk</th>
+                                        <th>Kurator</th>
+                                        <th class="text-center">Status</th>
+                                        <th class="text-right">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @forelse($periode as $index => $p)
                                         <tr>
-                                            <td class="pl-4 text-muted small">{{ $index + 1 }}</td>
-                                            <td class="py-3">
+                                            <td class="text-muted small tabular-nums">{{ $index + 1 }}</td>
+                                            <td>
                                                 <div class="font-weight-bold text-dark">{{ $p->nama_periode }}</div>
                                                 <div class="small text-muted">{{ $p->penanggung_jawab }}</div>
                                             </td>
-                                            <td class="py-3">
+                                            <td>
                                                 <div>{{ \Carbon\Carbon::parse($p->tanggal_kurasi)->translatedFormat('d F Y') }}</div>
                                                 <div class="small text-muted">Bulan: {{ $p->bulan }}, Tahun: {{ $p->tahun }}</div>
                                             </td>
-                                            <td class="py-3">
-                                                <span>{{ $p->periode_alternatif_count }} Produk</span>
+                                            <td class="text-center tabular-nums">
+                                                <span class="font-weight-600">{{ $p->periode_alternatif_count }} Produk</span>
                                             </td>
-                                            <td class="py-3">
+                                            <td>
                                                 @if($p->kurator)
                                                     <div class="d-flex align-items-center">
-                                                        <div class="avatar-circle avatar-circle--sm bg-primary-light text-primary mr-2">
+                                                        <div class="avatar-circle avatar-circle--sm mr-2" aria-hidden="true">
                                                             {{ strtoupper(substr($p->kurator->name, 0, 2)) }}
                                                         </div>
                                                         <span>{{ $p->kurator->name }}</span>
                                                     </div>
                                                 @else
-                                                    <span class="text-muted italic">Belum ditentukan</span>
+                                                    <span class="text-muted font-italic">Belum ditentukan</span>
                                                 @endif
                                             </td>
-                                            <td class="py-3 text-center">
+                                            <td class="text-center">
                                                 @if($p->status_kurasi == 'belum')
                                                     <span class="status-badge status-badge--info">
                                                         <i data-lucide="clock" aria-hidden="true"></i>
@@ -123,18 +123,19 @@
                                                     </span>
                                                 @endif
                                             </td>
-                                            <td class="py-3 pr-4 text-right">
-                                                <div class="btn-group shadow-sm rounded-pill overflow-hidden">
-                                                    <a href="{{ route('admin.kurasi.produk', $p->id_periode_kurasi) }}" class="btn btn-sm btn-white border-right" title="{{ $p->status_kurasi == 'belum' ? 'Kelola Produk' : 'Lihat Produk' }}">
-                                                        <i data-lucide="{{ $p->status_kurasi == 'belum' ? 'package' : 'eye' }}" class="text-info mr-1"></i> {{ $p->status_kurasi == 'belum' ? 'Kelola' : 'Lihat' }}
+                                            <td class="text-right">
+                                                <div class="table-actions">
+                                                    <a href="{{ route('admin.kurasi.produk', $p->id_periode_kurasi) }}" class="btn-table-action" title="{{ $p->status_kurasi == 'belum' ? 'Kelola Produk' : 'Lihat Produk' }}">
+                                                        <i data-lucide="{{ $p->status_kurasi == 'belum' ? 'package' : 'eye' }}" class="text-primary" aria-hidden="true"></i>
+                                                        <span>{{ $p->status_kurasi == 'belum' ? 'Kelola' : 'Lihat' }}</span>
                                                     </a>
                                                     @if($p->status_kurasi == 'belum')
-                                                    <button class="btn btn-sm btn-white border-right" data-toggle="modal" data-target="#editPeriodeModal{{ $p->id_periode_kurasi }}" title="Edit">
-                                                        <i data-lucide="pencil" class="text-primary"></i>
-                                                    </button>
-                                                    <button class="btn btn-sm btn-white" data-toggle="modal" data-target="#deletePeriodeModal{{ $p->id_periode_kurasi }}" title="Hapus">
-                                                        <i data-lucide="trash-2" class="text-danger"></i>
-                                                    </button>
+                                                        <button type="button" class="btn-table-action btn-table-action--icon" data-toggle="modal" data-target="#editPeriodeModal{{ $p->id_periode_kurasi }}" title="Edit Periode" aria-label="Edit {{ $p->nama_periode }}">
+                                                            <i data-lucide="pencil" aria-hidden="true"></i>
+                                                        </button>
+                                                        <button type="button" class="btn-table-action btn-table-action--icon btn-table-action--danger" data-toggle="modal" data-target="#deletePeriodeModal{{ $p->id_periode_kurasi }}" title="Hapus Periode" aria-label="Hapus {{ $p->nama_periode }}">
+                                                            <i data-lucide="trash-2" aria-hidden="true"></i>
+                                                        </button>
                                                     @endif
                                                 </div>
                                             </td>
@@ -195,7 +196,9 @@
         });
 
         $(document).on('shown.bs.modal', function() {
-            lucide.createIcons();
+            if (window.lucide && window.lucide.icons) {
+                lucide.createIcons({ icons: lucide.icons });
+            }
         });
     });
 </script>

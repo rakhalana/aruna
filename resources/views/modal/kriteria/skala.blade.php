@@ -7,22 +7,22 @@
                 <input type="hidden" name="id_kriteria" value="{{ $item->id_kriteria }}">
                 <input type="hidden" name="nilai_skala" value="{{ $scale->nilai_skala }}">
 
-                <div class="modal-header modal-header--gradient">
+                <div class="modal-header">
                     <div>
-                        <h6 class="modal-title">
-                            Edit Skala {{ $scale->nilai_skala }}
-                        </h6>
-                        <small class="text-muted">{{ $item->kode_kriteria }} — {{ $item->nama_kriteria }}</small>
+                        <h5 class="modal-title">
+                            <i data-lucide="sliders" aria-hidden="true"></i>
+                            <span>Edit Skala {{ $scale->nilai_skala }}</span>
+                        </h5>
+                        <small class="text-muted d-block mt-1">{{ $item->kode_kriteria }} - {{ $item->nama_kriteria }}</small>
                     </div>
-                    <button type="button" class="close ml-auto" data-dismiss="modal" aria-label="Close">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
 
                 <div class="modal-body">
                     <div class="d-flex align-items-center mb-3">
-                        <span class="badge-skala mr-2">Skala {{ $scale->nilai_skala }}</span>
-                        <!-- <span class="text-muted small">Nilai tidak dapat diubah</span> -->
+                        <span class="badge badge-primary">Skala {{ $scale->nilai_skala }}</span>
                     </div>
 
                     <div class="form-group mb-3">
@@ -38,17 +38,18 @@
                             <option value="1" {{ $scale->is_aktif ? 'selected' : '' }}>Aktif</option>
                             <option value="0" {{ !$scale->is_aktif ? 'selected' : '' }}>Non-aktif</option>
                         </select>
-                        <small class="text-muted d-block mt-1">
-                            <i data-lucide="info"></i>
+                        <small class="text-muted d-block mt-2">
+                            <i data-lucide="info" class="mr-1" style="width: 14px; vertical-align: middle;" aria-hidden="true"></i>
                             Skala non-aktif tidak akan muncul sebagai pilihan penilaian.
                         </small>
                     </div>
                 </div>
 
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-light" data-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
                     <button type="submit" class="btn btn-primary">
-                        <i data-lucide="save"></i>Simpan
+                        <i data-lucide="save" style="width: 16px;" aria-hidden="true"></i>
+                        <span>Simpan</span>
                     </button>
                 </div>
             </form>

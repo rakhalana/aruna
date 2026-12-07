@@ -53,46 +53,45 @@
                         </div>
                     </div>
 
-                    <div class="card border-0 shadow-sm rounded-lg overflow-hidden mb-4">
+                    <div class="card overflow-hidden mb-4">
                         <div class="card-body p-0">
                             <div class="table-responsive">
                                 <table class="table table-hover align-middle mb-0" id="dataTable">
-                                    <thead class="bg-light text-muted small uppercase tracking-wider">
+                                    <thead>
                                         <tr>
-                                            <th class="pl-4 py-3" style="width: 50px;">No</th>
-                                            <th class="py-3">Produk & Brand</th>
-                                            <th class="py-3">Pemilik</th>
-                                            <th class="py-3">Syarat Wajib (Legalitas)</th>
-                                            <th class="py-3">Status Penilaian</th>
+                                            <th style="width: 64px;">No</th>
+                                            <th>Produk &amp; Brand</th>
+                                            <th>Pemilik</th>
+                                            <th>Syarat Wajib (Legalitas)</th>
+                                            <th>Status Penilaian</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         @forelse ($produkList as $index => $item)
                                             @php
                                                 $isEligible = $item->status_lolos_legalitas;
-                                                $rowStyle = !$isEligible ? 'opacity: 0.6; background-color: #f8f9fa;' : '';
                                             @endphp
-                                            <tr style="{{ $rowStyle }}">
-                                                <td class="pl-4 text-muted small">{{ $index + 1 }}</td>
-                                                <td class="py-3">
+                                            <tr class="{{ !$isEligible ? 'table-row-muted' : '' }}">
+                                                <td class="text-muted small tabular-nums">{{ $index + 1 }}</td>
+                                                <td>
                                                     <div class="d-flex align-items-center">
-                                                        <div class="product-img-wrapper mr-3 shadow-sm">
+                                                        <div class="table-img-wrapper mr-3">
                                                             @if($item->alternatif->foto_produk)
-                                                                <img src="{{ $item->alternatif->foto_url }}" alt="{{ $item->alternatif->nama_produk }}" class="w-100 h-100" style="object-fit: cover;">
+                                                                <img src="{{ $item->alternatif->foto_url }}" alt="{{ $item->alternatif->nama_produk }}">
                                                             @else
                                                                 <div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted">
-                                                                    <i data-lucide="package" style="width: 20px;"></i>
+                                                                    <i data-lucide="package" style="width: 20px;" aria-hidden="true"></i>
                                                                 </div>
                                                             @endif
                                                         </div>
                                                         <div>
-                                                            <h6 class="mb-0 font-weight-bold text-dark">{{ $item->alternatif->nama_produk }}</h6>
+                                                            <div class="font-weight-bold text-dark">{{ $item->alternatif->nama_produk }}</div>
                                                             <small class="text-primary font-weight-500">{{ $item->alternatif->nama_brand_umkm }}</small>
                                                         </div>
                                                     </div>
                                                 </td>
-                                                <td class="py-3 text-muted">{{ $item->alternatif->nama_pemilik ?? '-' }}</td>
-                                                <td class="py-3">
+                                                <td class="text-muted">{{ $item->alternatif->nama_pemilik ?? '-' }}</td>
+                                                <td>
                                                     @if($isEligible)
                                                         <span class="status-badge status-badge--success">
                                                             <i data-lucide="check-circle" aria-hidden="true"></i>
@@ -105,7 +104,7 @@
                                                         </span>
                                                     @endif
                                                 </td>
-                                                <td class="py-3">
+                                                <td>
                                                     @if(!$isEligible)
                                                         <span class="text-muted small">-</span>
                                                     @elseif($item->is_dinilai)

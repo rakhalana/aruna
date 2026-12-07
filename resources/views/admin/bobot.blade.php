@@ -21,18 +21,18 @@
                     </div>
 
                     @if(session('success'))
-                        <div class="alert alert-success alert-dismissible fade show mb-4 border-0 shadow-sm" role="alert">
-                            <i data-lucide="check-circle" class="mr-2"></i> {{ session('success') }}
-                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                            <i data-lucide="check-circle" class="mr-2" aria-hidden="true"></i> {{ session('success') }}
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Tutup">
                                 <span aria-hidden="true">&times;</span>
                             </button>
                         </div>
                     @endif
 
                     @if(session('error'))
-                        <div class="alert alert-danger alert-dismissible fade show mb-4 border-0 shadow-sm" role="alert">
-                            <i data-lucide="alert-circle" class="mr-2"></i> {{ session('error') }}
-                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+                            <i data-lucide="alert-circle" class="mr-2" aria-hidden="true"></i> {{ session('error') }}
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Tutup">
                                 <span aria-hidden="true">&times;</span>
                             </button>
                         </div>
@@ -41,15 +41,15 @@
                     <!-- Tabs Nav -->
                     <ul class="nav nav-tabs mb-4" id="ahpTab" role="tablist">
                         <li class="nav-item">
-                            <a class="nav-link active font-weight-bold" id="form-tab" data-toggle="tab" href="#form-ahp"
+                            <a class="nav-link active" id="form-tab" data-toggle="tab" href="#form-ahp"
                                 role="tab" aria-controls="form-ahp" aria-selected="true">
-                                <i data-lucide="sliders" class="mr-2" style="width: 16px;"></i>Form Perbandingan
+                                <i data-lucide="sliders" class="mr-2" style="width: 16px;" aria-hidden="true"></i>Form Perbandingan
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link font-weight-bold" id="hasil-tab" data-toggle="tab" href="#hasil-ahp"
+                            <a class="nav-link" id="hasil-tab" data-toggle="tab" href="#hasil-ahp"
                                 role="tab" aria-controls="hasil-ahp" aria-selected="false">
-                                <i data-lucide="bar-chart-2" class="mr-2" style="width: 16px;"></i>Matriks Perbandingan
+                                <i data-lucide="bar-chart-2" class="mr-2" style="width: 16px;" aria-hidden="true"></i>Matriks Perbandingan
                             </a>
                         </li>
                     </ul>
@@ -60,27 +60,35 @@
                         <!-- Tab 1: Form Perbandingan -->
                         <div class="tab-pane fade show active" id="form-ahp" role="tabpanel" aria-labelledby="form-tab">
 
-                            <form action="{{ route('admin.bobot.calculate') }}" method="POST">
+                            <form id="ahp-form" action="{{ route('admin.bobot.calculate') }}" method="POST">
                                 @csrf
 
-                                <div class="ahp-sticky-bar d-flex flex-column flex-xl-row justify-content-between align-items-xl-center">
-                                    <div class="d-flex align-items-center mb-3 mb-xl-0 mr-xl-4">
-                                        <div class="ahp-guide-icon mr-3" aria-hidden="true">
+                                <div class="ahp-guide-banner">
+                                    <div class="ahp-guide-banner__content">
+                                        <div class="ahp-guide-icon" aria-hidden="true">
                                             <i data-lucide="help-circle"></i>
                                         </div>
-                                        <div style="font-size: var(--font-size-sm); color: var(--color-ink-secondary); line-height: 1.55;">
-                                            <strong class="d-block mb-1" style="color: var(--color-ink-primary);">Panduan Pengisian Perbandingan Kriteria</strong>
-                                            Pilih angka ke arah kriteria yang <strong>lebih penting</strong>. Semakin besar angkanya, semakin dominan kepentingannya. Pilih angka <strong>1</strong> (tengah) jika keduanya sama penting.
+                                        <div>
+                                            <div class="ahp-guide-banner__title">Panduan Pengisian Perbandingan Kriteria</div>
+                                            <p class="ahp-guide-banner__desc">
+                                                Pilih angka ke arah kriteria yang <strong>lebih penting</strong>. Semakin besar angkanya, semakin dominan kepentingannya. Pilih angka <strong>1</strong> (tengah) jika keduanya sama penting.
+                                            </p>
                                         </div>
                                     </div>
-                                    <button type="submit" id="btn-simpan-ahp"
-                                        class="btn-institutional btn-institutional--primary"
-                                        style="min-height: 48px; flex-shrink: 0;">
-                                        <div id="btn-content-simpan" class="d-flex align-items-center" style="gap: 8px;">
-                                            <i data-lucide="save" aria-hidden="true"></i>
-                                            <span>Simpan Bobot AHP</span>
-                                        </div>
-                                    </button>
+                                    <div class="ahp-guide-banner__legend" aria-label="Keterangan warna pilihan">
+                                        <span class="ahp-legend-chip">
+                                            <span class="ahp-legend-chip__dot ahp-legend-chip__dot--left" aria-hidden="true"></span>
+                                            Kriteria kiri dominan
+                                        </span>
+                                        <span class="ahp-legend-chip">
+                                            <span class="ahp-legend-chip__dot ahp-legend-chip__dot--center" aria-hidden="true"></span>
+                                            Sama penting
+                                        </span>
+                                        <span class="ahp-legend-chip">
+                                            <span class="ahp-legend-chip__dot ahp-legend-chip__dot--right" aria-hidden="true"></span>
+                                            Kriteria kanan dominan
+                                        </span>
+                                    </div>
                                 </div>
 
                                 @php
@@ -90,122 +98,115 @@
                                     }
                                 @endphp
 
-                                <div class="row">
+                                <div class="row align-items-start">
                                     <!-- Accordion Kiri -->
-                                    <div class="col-lg-8 col-xl-9">
+                                    <div class="col-lg-8">
                                         <div class="accordion mb-4" id="ahpAccordion">
                                             @foreach($groupedPairs as $k1Name => $group)
-                                                <div class="card border-0 shadow-sm mb-2 rounded-lg overflow-hidden">
-                                                    <div class="card-header bg-white border-bottom-0 p-0"
-                                                        id="heading-{{ Str::slug($k1Name) }}">
+                                                @php
+                                                    $slug = Str::slug($k1Name);
+                                                @endphp
+                                                <div class="card ahp-accordion-card">
+                                                    <div class="card-header" id="heading-{{ $slug }}">
                                                         <h2 class="mb-0">
                                                             <button
-                                                                class="btn btn-link btn-block text-left font-weight-bold text-dark text-decoration-none d-flex justify-content-between align-items-center py-3 px-4"
+                                                                class="btn btn-link ahp-accordion-trigger"
                                                                 type="button" data-toggle="collapse"
-                                                                data-target="#collapse-{{ Str::slug($k1Name) }}"
-                                                                aria-expanded="true"
-                                                                aria-controls="collapse-{{ Str::slug($k1Name) }}">
-                                                                <span class="d-flex align-items-center"><i data-lucide="target"
-                                                                        class="mr-3 text-primary" style="width: 18px;"></i>
-                                                                    Perbandingan untuk Kriteria: <span
-                                                                        class="text-primary ml-1">{{ $k1Name }}</span></span>
-                                                                <i data-lucide="chevron-down" style="width: 18px;"></i>
+                                                                data-target="#collapse-{{ $slug }}"
+                                                                aria-expanded="{{ $loop->first ? 'true' : 'false' }}"
+                                                                aria-controls="collapse-{{ $slug }}">
+                                                                <span class="ahp-accordion-trigger__label">
+                                                                    <i data-lucide="target" class="text-primary" style="width: 18px;" aria-hidden="true"></i>
+                                                                    <span>Perbandingan Kriteria:</span>
+                                                                    <span class="text-primary">{{ $k1Name }}</span>
+                                                                </span>
+                                                                <span class="ahp-accordion-trigger__meta">
+                                                                    <span class="badge badge-secondary">{{ count($group) }} pasang</span>
+                                                                    <i data-lucide="chevron-down" class="ahp-accordion-trigger__chevron" aria-hidden="true"></i>
+                                                                </span>
                                                             </button>
                                                         </h2>
                                                     </div>
 
-                                                    <div id="collapse-{{ Str::slug($k1Name) }}"
+                                                    <div id="collapse-{{ $slug }}"
                                                         class="collapse {{ $loop->first ? 'show' : '' }}"
-                                                        aria-labelledby="heading-{{ Str::slug($k1Name) }}"
+                                                        aria-labelledby="heading-{{ $slug }}"
                                                         data-parent="#ahpAccordion">
-                                                        <div class="card-body bg-light py-4">
-                                                            <div class="row">
+                                                        <div class="card-body">
+                                                            <div class="ahp-pair-list">
                                                                 @foreach($group as $pair)
-                                                                    <div class="col-12 col-xl-6 mb-3">
-                                                                        <div
-                                                                            class="d-flex flex-column align-items-center bg-white p-3 rounded shadow-sm border border-light h-100">
-                                                                            <div
-                                                                                class="d-flex justify-content-between w-100 mb-3 px-2">
-                                                                                <span class="font-weight-bold text-primary"
-                                                                                    style="flex:1; text-align:right;">{{ $pair['k1']->nama_kriteria }}</span>
-                                                                                <span class="text-muted small px-3 text-center"
-                                                                                    style="flex:0; white-space:nowrap;">vs</span>
-                                                                                <span class="font-weight-bold text-success"
-                                                                                    style="flex:1; text-align:left;">{{ $pair['k2']->nama_kriteria }}</span>
-                                                                            </div>
-
-                                                                            <div
-                                                                                class="ahp-radio-group d-flex align-items-center bg-light rounded-pill px-3 py-2 border">
-                                                                                <!-- K1 lebih dominan -->
-                                                                                <label class="m-0 mx-1"
-                                                                                    title="{{ $pair['k1']->nama_kriteria }} Mutlak lebih penting ">
-                                                                                    <input type="radio" class="d-none"
-                                                                                        name="pair[{{ $pair['k1']->id_kriteria }}][{{ $pair['k2']->id_kriteria }}]"
-                                                                                        value="9" {{ $pair['value'] == '9' ? 'checked' : '' }}>
-                                                                                    <div class="ahp-radio-btn ahp-btn-left">9</div>
-                                                                                </label>
-                                                                                <label class="m-0 mx-1"
-                                                                                    title="{{ $pair['k1']->nama_kriteria }} Sangat penting ">
-                                                                                    <input type="radio" class="d-none"
-                                                                                        name="pair[{{ $pair['k1']->id_kriteria }}][{{ $pair['k2']->id_kriteria }}]"
-                                                                                        value="7" {{ $pair['value'] == '7' ? 'checked' : '' }}>
-                                                                                    <div class="ahp-radio-btn ahp-btn-left">7</div>
-                                                                                </label>
-                                                                                <label class="m-0 mx-1"
-                                                                                    title="{{ $pair['k1']->nama_kriteria }} Lebih penting ">
-                                                                                    <input type="radio" class="d-none"
-                                                                                        name="pair[{{ $pair['k1']->id_kriteria }}][{{ $pair['k2']->id_kriteria }}]"
-                                                                                        value="5" {{ $pair['value'] == '5' ? 'checked' : '' }}>
-                                                                                    <div class="ahp-radio-btn ahp-btn-left">5</div>
-                                                                                </label>
-                                                                                <label class="m-0 mx-1"
-                                                                                    title="{{ $pair['k1']->nama_kriteria }} Sedikit lebih penting ">
-                                                                                    <input type="radio" class="d-none"
-                                                                                        name="pair[{{ $pair['k1']->id_kriteria }}][{{ $pair['k2']->id_kriteria }}]"
-                                                                                        value="3" {{ $pair['value'] == '3' ? 'checked' : '' }}>
-                                                                                    <div class="ahp-radio-btn ahp-btn-left">3</div>
-                                                                                </label>
-
-                                                                                <!-- Sama Penting -->
-                                                                                <label class="m-0 mx-2" title="Kedua kriteria Sama penting">
-                                                                                    <input type="radio" class="d-none"
-                                                                                        name="pair[{{ $pair['k1']->id_kriteria }}][{{ $pair['k2']->id_kriteria }}]"
-                                                                                        value="1" {{ $pair['value'] == '1' ? 'checked' : '' }}>
-                                                                                    <div class="ahp-radio-btn ahp-btn-center">1
-                                                                                    </div>
-                                                                                </label>
-
-                                                                                <!-- K2 lebih dominan -->
-                                                                                <label class="m-0 mx-1"
-                                                                                    title="{{ $pair['k2']->nama_kriteria }} Sedikit lebih penting ">
-                                                                                    <input type="radio" class="d-none"
-                                                                                        name="pair[{{ $pair['k1']->id_kriteria }}][{{ $pair['k2']->id_kriteria }}]"
-                                                                                        value="1/3" {{ $pair['value'] == '1/3' ? 'checked' : '' }}>
-                                                                                    <div class="ahp-radio-btn ahp-btn-right">3</div>
-                                                                                </label>
-                                                                                <label class="m-0 mx-1"
-                                                                                    title="{{ $pair['k2']->nama_kriteria }} Lebih penting ">
-                                                                                    <input type="radio" class="d-none"
-                                                                                        name="pair[{{ $pair['k1']->id_kriteria }}][{{ $pair['k2']->id_kriteria }}]"
-                                                                                        value="1/5" {{ $pair['value'] == '1/5' ? 'checked' : '' }}>
-                                                                                    <div class="ahp-radio-btn ahp-btn-right">5</div>
-                                                                                </label>
-                                                                                <label class="m-0 mx-1"
-                                                                                    title="{{ $pair['k2']->nama_kriteria }} Sangat penting ">
-                                                                                    <input type="radio" class="d-none"
-                                                                                        name="pair[{{ $pair['k1']->id_kriteria }}][{{ $pair['k2']->id_kriteria }}]"
-                                                                                        value="1/7" {{ $pair['value'] == '1/7' ? 'checked' : '' }}>
-                                                                                    <div class="ahp-radio-btn ahp-btn-right">7</div>
-                                                                                </label>
-                                                                                <label class="m-0 mx-1"
-                                                                                    title="{{ $pair['k2']->nama_kriteria }} Mutlak lebih penting ">
-                                                                                    <input type="radio" class="d-none"
-                                                                                        name="pair[{{ $pair['k1']->id_kriteria }}][{{ $pair['k2']->id_kriteria }}]"
-                                                                                        value="1/9" {{ $pair['value'] == '1/9' ? 'checked' : '' }}>
-                                                                                    <div class="ahp-radio-btn ahp-btn-right">9</div>
-                                                                                </label>
-                                                                            </div>
+                                                                    <div class="ahp-pair-card">
+                                                                        <div class="ahp-pair-card__mobile-header">
+                                                                            <span class="ahp-pair-card__side ahp-pair-card__side--left">{{ $pair['k1']->nama_kriteria }}</span>
+                                                                            <span class="ahp-pair-vs">vs</span>
+                                                                            <span class="ahp-pair-card__side ahp-pair-card__side--right">{{ $pair['k2']->nama_kriteria }}</span>
                                                                         </div>
+
+                                                                        <span class="ahp-pair-card__side ahp-pair-card__side--left">{{ $pair['k1']->nama_kriteria }}</span>
+
+                                                                        <div class="ahp-radio-group" role="radiogroup" aria-label="Perbandingan {{ $pair['k1']->nama_kriteria }} dengan {{ $pair['k2']->nama_kriteria }}">
+                                                                            <!-- K1 lebih dominan -->
+                                                                            <label title="{{ $pair['k1']->nama_kriteria }} Mutlak lebih penting">
+                                                                                <input type="radio" class="sr-only"
+                                                                                    name="pair[{{ $pair['k1']->id_kriteria }}][{{ $pair['k2']->id_kriteria }}]"
+                                                                                    value="9" {{ $pair['value'] == '9' ? 'checked' : '' }}>
+                                                                                <span class="ahp-radio-btn ahp-btn-left">9</span>
+                                                                            </label>
+                                                                            <label title="{{ $pair['k1']->nama_kriteria }} Sangat penting">
+                                                                                <input type="radio" class="sr-only"
+                                                                                    name="pair[{{ $pair['k1']->id_kriteria }}][{{ $pair['k2']->id_kriteria }}]"
+                                                                                    value="7" {{ $pair['value'] == '7' ? 'checked' : '' }}>
+                                                                                <span class="ahp-radio-btn ahp-btn-left">7</span>
+                                                                            </label>
+                                                                            <label title="{{ $pair['k1']->nama_kriteria }} Lebih penting">
+                                                                                <input type="radio" class="sr-only"
+                                                                                    name="pair[{{ $pair['k1']->id_kriteria }}][{{ $pair['k2']->id_kriteria }}]"
+                                                                                    value="5" {{ $pair['value'] == '5' ? 'checked' : '' }}>
+                                                                                <span class="ahp-radio-btn ahp-btn-left">5</span>
+                                                                            </label>
+                                                                            <label title="{{ $pair['k1']->nama_kriteria }} Sedikit lebih penting">
+                                                                                <input type="radio" class="sr-only"
+                                                                                    name="pair[{{ $pair['k1']->id_kriteria }}][{{ $pair['k2']->id_kriteria }}]"
+                                                                                    value="3" {{ $pair['value'] == '3' ? 'checked' : '' }}>
+                                                                                <span class="ahp-radio-btn ahp-btn-left">3</span>
+                                                                            </label>
+
+                                                                            <!-- Sama Penting -->
+                                                                            <label title="Kedua kriteria sama penting">
+                                                                                <input type="radio" class="sr-only"
+                                                                                    name="pair[{{ $pair['k1']->id_kriteria }}][{{ $pair['k2']->id_kriteria }}]"
+                                                                                    value="1" {{ $pair['value'] == '1' ? 'checked' : '' }}>
+                                                                                <span class="ahp-radio-btn ahp-btn-center">1</span>
+                                                                            </label>
+
+                                                                            <!-- K2 lebih dominan -->
+                                                                            <label title="{{ $pair['k2']->nama_kriteria }} Sedikit lebih penting">
+                                                                                <input type="radio" class="sr-only"
+                                                                                    name="pair[{{ $pair['k1']->id_kriteria }}][{{ $pair['k2']->id_kriteria }}]"
+                                                                                    value="1/3" {{ $pair['value'] == '1/3' ? 'checked' : '' }}>
+                                                                                <span class="ahp-radio-btn ahp-btn-right">3</span>
+                                                                            </label>
+                                                                            <label title="{{ $pair['k2']->nama_kriteria }} Lebih penting">
+                                                                                <input type="radio" class="sr-only"
+                                                                                    name="pair[{{ $pair['k1']->id_kriteria }}][{{ $pair['k2']->id_kriteria }}]"
+                                                                                    value="1/5" {{ $pair['value'] == '1/5' ? 'checked' : '' }}>
+                                                                                <span class="ahp-radio-btn ahp-btn-right">5</span>
+                                                                            </label>
+                                                                            <label title="{{ $pair['k2']->nama_kriteria }} Sangat penting">
+                                                                                <input type="radio" class="sr-only"
+                                                                                    name="pair[{{ $pair['k1']->id_kriteria }}][{{ $pair['k2']->id_kriteria }}]"
+                                                                                    value="1/7" {{ $pair['value'] == '1/7' ? 'checked' : '' }}>
+                                                                                <span class="ahp-radio-btn ahp-btn-right">7</span>
+                                                                            </label>
+                                                                            <label title="{{ $pair['k2']->nama_kriteria }} Mutlak lebih penting">
+                                                                                <input type="radio" class="sr-only"
+                                                                                    name="pair[{{ $pair['k1']->id_kriteria }}][{{ $pair['k2']->id_kriteria }}]"
+                                                                                    value="1/9" {{ $pair['value'] == '1/9' ? 'checked' : '' }}>
+                                                                                <span class="ahp-radio-btn ahp-btn-right">9</span>
+                                                                            </label>
+                                                                        </div>
+
+                                                                        <span class="ahp-pair-card__side ahp-pair-card__side--right">{{ $pair['k2']->nama_kriteria }}</span>
                                                                     </div>
                                                                 @endforeach
                                                             </div>
@@ -216,100 +217,101 @@
                                         </div>
                                     </div>
 
-                                    <!-- Legenda & Live Preview Kanan -->
-                                    <div class="col-lg-4 col-xl-3">
-                                        <!-- Live Result Card -->
-                                        <div class="card border-0 shadow-sm rounded-lg sticky-top mb-3"
-                                            style="top: 20px; z-index: 10;">
-                                            <div
-                                                class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
-                                                <h6 class="m-0 font-weight-bold text-dark"><i data-lucide="activity"
-                                                        class="mr-2 text-primary" style="width: 18px;"></i>Live Bobot AHP</h6>
-                                                <span id="live-status-badge"
-                                                    class="badge badge-success px-2 py-1">Konsisten</span>
-                                            </div>
-                                            <div class="card-body bg-light">
-                                                <div class="mb-3 text-center">
-                                                    <span class="text-muted small d-block mb-1">Consistency Ratio
-                                                        (CR)</span>
-                                                    <h3 id="live-cr" class="m-0 font-weight-bold text-success">0.0000</h3>
-                                                    <small id="live-cr-msg" class="text-success font-weight-bold">✓ CR ≤ 0.1
-                                                        (Valid)</small>
+                                    <!-- Rail Kanan Tunggal (Live Bobot + Tombol Simpan + Keterangan Skala) -->
+                                    <div class="col-lg-4">
+                                        <div class="ahp-right-rail">
+                                            <!-- Live Result Card -->
+                                            <div class="card ahp-live-card">
+                                                <div class="ahp-live-card__header">
+                                                    <h2 class="ahp-live-card__title">
+                                                        <i data-lucide="activity" class="text-primary" style="width: 18px;" aria-hidden="true"></i>
+                                                        <span>Live Bobot AHP</span>
+                                                    </h2>
+                                                    <span id="live-status-badge" class="badge badge-success">Konsisten</span>
                                                 </div>
+                                                <div class="ahp-live-card__body">
+                                                    <div class="ahp-cr-summary">
+                                                        <span class="ahp-cr-summary__label">Consistency Ratio (CR)</span>
+                                                        <div id="live-cr" class="ahp-cr-summary__value text-success">0.0000</div>
+                                                        <span id="live-cr-msg" class="ahp-cr-summary__msg text-success">CR &le; 0,10 (Konsisten)</span>
+                                                    </div>
 
-                                                <hr class="border-light">
+                                                    <div class="ahp-weights-title">Bobot Prioritas Kriteria</div>
+                                                    <div id="live-bobot-list" class="ahp-weights-list">
+                                                        @foreach($kriterias as $k)
+                                                            <div class="ahp-weight-row">
+                                                                <span class="ahp-weight-row__name">{{ $k->nama_kriteria }}</span>
+                                                                <strong class="ahp-weight-row__value" id="live-bobot-{{ $k->id_kriteria }}">0.00%</strong>
+                                                            </div>
+                                                        @endforeach
+                                                    </div>
 
-                                                <h6 class="small font-weight-bold text-muted text-uppercase mb-2">Bobot Kriteria:</h6>
-                                                <div id="live-bobot-list">
-                                                    @foreach($kriterias as $k)
-                                                        <div
-                                                            class="d-flex justify-content-between align-items-center mb-1 small">
-                                                            <span class="text-truncate mr-2"
-                                                                style="max-width: 150px;">{{ $k->nama_kriteria }}</span>
-                                                            <strong class="text-primary"
-                                                                id="live-bobot-{{ $k->id_kriteria }}">0.00%</strong>
-                                                        </div>
-                                                    @endforeach
+                                                    <button type="submit" id="btn-simpan-ahp"
+                                                        class="btn-institutional btn-institutional--primary w-100"
+                                                        style="min-height: 46px;">
+                                                        <span id="btn-content-simpan" class="d-inline-flex align-items-center" style="gap: 8px;">
+                                                            <i data-lucide="save" aria-hidden="true"></i>
+                                                            <span>Simpan Bobot AHP</span>
+                                                        </span>
+                                                    </button>
                                                 </div>
                                             </div>
-                                        </div>
 
-                                        <div class="card border-0 shadow-sm rounded-lg sticky-top" style="top: 360px;">
-                                            <div class="card-header bg-white border-bottom py-3">
-                                                <h6 class="m-0 font-weight-bold text-dark d-flex align-items-center">
-                                                    <i data-lucide="help-circle" class="mr-2 text-primary"
-                                                        style="width: 18px;"></i>
-                                                    Keterangan Skala
-                                                </h6>
-                                            </div>
-                                            <div class="card-body p-0">
-                                                <table class="table table-hover mb-0">
-                                                    <thead class="bg-light text-muted uppercase">
-                                                        <tr>
-                                                            <th class="text-center py-3" style="width: 25%">Skala</th>
-                                                            <th class="py-3">Keterangan AHP</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        <tr>
-                                                            <td class="text-center font-weight-bold text-primary align-middle"
-                                                                style="font-size: 1.1rem;">1</td>
-                                                            <td class="align-middle py-3"><strong>Sama
-                                                                    penting</strong><br><span class="text-muted">Kedua
-                                                                    kriteria sama tingkat kepentingannya.</span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td class="text-center font-weight-bold text-primary align-middle"
-                                                                style="font-size: 1.1rem;">3</td>
-                                                            <td class="align-middle py-3"><strong>Sedikit lebih
-                                                                    penting</strong><br><span class="text-muted">Satu
-                                                                    kriteria sedikit menyokong kriteria lainnya.</span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td class="text-center font-weight-bold text-primary align-middle"
-                                                                style="font-size: 1.1rem;">5</td>
-                                                            <td class="align-middle py-3"><strong>Lebih
-                                                                    penting</strong><br><span class="text-muted">Kepentingan
-                                                                    satu kriteria cukup kuat di atas yang lain.</span></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td class="text-center font-weight-bold text-primary align-middle"
-                                                                style="font-size: 1.1rem;">7</td>
-                                                            <td class="align-middle py-3"><strong>Sangat
-                                                                    penting</strong><br><span class="text-muted">Satu
-                                                                    kriteria sangat mendominasi kriteria lainnya.</span>
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td class="text-center font-weight-bold text-primary align-middle"
-                                                                style="font-size: 1.1rem;">9</td>
-                                                            <td class="align-middle py-3"><strong>Mutlak
-                                                                    penting</strong><br><span class="text-muted">Satu
-                                                                    kriteria secara mutlak melebihi kriteria lainnya.</span>
-                                                            </td>
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
+                                            <!-- Keterangan Skala Saaty -->
+                                            <div class="card ahp-live-card">
+                                                <div class="ahp-live-card__header">
+                                                    <h2 class="ahp-live-card__title">
+                                                        <i data-lucide="help-circle" class="text-primary" style="width: 18px;" aria-hidden="true"></i>
+                                                        <span>Keterangan Skala</span>
+                                                    </h2>
+                                                </div>
+                                                <div class="card-body p-0">
+                                                    <table class="table table-compact table-hover mb-0">
+                                                        <thead>
+                                                            <tr>
+                                                                <th class="text-center" style="width: 22%;">Skala</th>
+                                                                <th>Keterangan AHP</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td class="text-center align-middle"><span class="ahp-scale-num">1</span></td>
+                                                                <td class="align-middle">
+                                                                    <strong>Sama penting</strong><br>
+                                                                    <span class="text-muted small">Kedua kriteria sama tingkat kepentingannya.</span>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td class="text-center align-middle"><span class="ahp-scale-num">3</span></td>
+                                                                <td class="align-middle">
+                                                                    <strong>Sedikit lebih penting</strong><br>
+                                                                    <span class="text-muted small">Satu kriteria sedikit menyokong kriteria lainnya.</span>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td class="text-center align-middle"><span class="ahp-scale-num">5</span></td>
+                                                                <td class="align-middle">
+                                                                    <strong>Lebih penting</strong><br>
+                                                                    <span class="text-muted small">Kepentingan satu kriteria cukup kuat di atas yang lain.</span>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td class="text-center align-middle"><span class="ahp-scale-num">7</span></td>
+                                                                <td class="align-middle">
+                                                                    <strong>Sangat penting</strong><br>
+                                                                    <span class="text-muted small">Satu kriteria sangat mendominasi kriteria lainnya.</span>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td class="text-center align-middle"><span class="ahp-scale-num">9</span></td>
+                                                                <td class="align-middle">
+                                                                    <strong>Mutlak penting</strong><br>
+                                                                    <span class="text-muted small">Satu kriteria secara mutlak melebihi kriteria lainnya.</span>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -320,60 +322,56 @@
                         <!-- Tab 2: Hasil AHP -->
                         <div class="tab-pane fade" id="hasil-ahp" role="tabpanel" aria-labelledby="hasil-tab">
                             @if(!$hasilAhp)
-                                <div class="alert alert-info text-center shadow-sm border-0">
-                                    <i data-lucide="info" class="mr-2"></i>Belum ada data perhitungan. Silakan isi form
+                                <div class="alert alert-info text-center">
+                                    <i data-lucide="info" class="mr-2" aria-hidden="true"></i>Belum ada data perhitungan. Silakan isi form
                                     perbandingan dan klik <strong>Simpan Bobot AHP</strong>.
                                 </div>
                             @else
                                 <!-- Matriks Perbandingan -->
-                                <div class="card border-0 shadow-sm rounded-lg overflow-hidden mb-5">
-                                    <div class="card-header bg-white border-bottom py-3 d-flex align-items-center">
-                                        <div class="rounded-circle mr-3 d-flex align-items-center justify-content-center text-primary"
-                                            style="width: 40px; height: 40px; background-color: rgba(78, 115, 223, 0.1);">
+                                <div class="card mb-4 overflow-hidden">
+                                    <div class="card-header d-flex align-items-center" style="gap: 12px;">
+                                        <div class="ahp-section-icon ahp-section-icon--primary" aria-hidden="true">
                                             <i data-lucide="grid" style="width: 20px; height: 20px;"></i>
                                         </div>
-                                        <h6 class="m-0 font-weight-bold text-dark">Matriks Perbandingan Berpasangan</h6>
+                                        <div>
+                                            <h2 class="h6 m-0 font-weight-bold text-dark">Matriks Perbandingan Berpasangan</h2>
+                                            <small class="text-muted">Nilai rasio kepentingan antar kriteria hasil pengisian form.</small>
+                                        </div>
                                     </div>
                                     <div class="card-body p-0">
                                         <div class="table-responsive">
-                                            <table class="table table-hover text-center align-middle mb-0"
-                                                style="min-width: 1000px;">
-                                                <thead class="bg-light">
+                                            <table class="table table-compact table-hover text-center align-middle mb-0 ahp-matrix-table">
+                                                <thead>
                                                     <tr>
-                                                        <th class="align-middle text-left border-0 text-uppercase text-muted"
-                                                            style="font-size: 0.8rem; letter-spacing: 0.5px;">Kriteria</th>
+                                                        <th class="text-left">Kriteria</th>
                                                         @foreach($kriterias as $k2)
-                                                            <th class="align-middle border-0 text-dark"
-                                                                style="white-space: nowrap; font-size: 0.85rem;">
-                                                                {{ $k2->nama_kriteria }}</th>
+                                                            <th>{{ $k2->nama_kriteria }}</th>
                                                         @endforeach
                                                     </tr>
                                                 </thead>
                                                 <tbody>
                                                     @foreach($kriterias as $k1)
                                                         <tr>
-                                                            <td class="text-left font-weight-bold border-right"
-                                                                style="min-width: 180px; background-color: #f8f9fc; color: #4e73df;">
-                                                                {{ $k1->nama_kriteria }}</td>
+                                                            <td class="ahp-matrix-row-head">{{ $k1->nama_kriteria }}</td>
                                                             @foreach($kriterias as $k2)
                                                                 @php
                                                                     $val = $hasilAhp['matrix'][$k1->id_kriteria][$k2->id_kriteria];
                                                                     $isDiagonal = $k1->id_kriteria == $k2->id_kriteria;
                                                                 @endphp
-                                                                <td class="{{ $isDiagonal ? 'font-weight-bold' : '' }}"
-                                                                    style="{{ $isDiagonal ? 'background-color: rgba(78, 115, 223, 0.05);' : '' }}">
+                                                                <td class="{{ $isDiagonal ? 'ahp-matrix-diagonal' : '' }}">
                                                                     {{ number_format($val, 4) }}
                                                                 </td>
                                                             @endforeach
                                                         </tr>
                                                     @endforeach
                                                 </tbody>
-                                                <tfoot class="font-weight-bold">
-                                                    <tr style="background-color: #f1f3f9;">
+                                                <tfoot>
+                                                    <tr>
                                                         <td class="text-left border-right text-dark">Jumlah Kolom</td>
                                                         @foreach($kriterias as $k2)
                                                             <td class="text-primary">
-                                                                {{ number_format($hasilAhp['colSum'][$k2->id_kriteria], 4) }}</td>
+                                                                {{ number_format($hasilAhp['colSum'][$k2->id_kriteria], 4) }}
+                                                            </td>
                                                         @endforeach
                                                     </tr>
                                                 </tfoot>
@@ -383,46 +381,38 @@
                                 </div>
 
                                 <!-- Normalisasi & Bobot -->
-                                <div class="card border-0 shadow-sm rounded-lg overflow-hidden mb-5">
-                                    <div class="card-header bg-white border-bottom py-3 d-flex align-items-center">
-                                        <div class="rounded-circle mr-3 d-flex align-items-center justify-content-center text-success"
-                                            style="width: 40px; height: 40px; background-color: rgba(28, 200, 138, 0.1);">
+                                <div class="card mb-4 overflow-hidden">
+                                    <div class="card-header d-flex align-items-center" style="gap: 12px;">
+                                        <div class="ahp-section-icon ahp-section-icon--success" aria-hidden="true">
                                             <i data-lucide="percent" style="width: 20px; height: 20px;"></i>
                                         </div>
-                                        <h6 class="m-0 font-weight-bold text-dark">Matriks Normalisasi & Bobot Prioritas</h6>
+                                        <div>
+                                            <h2 class="h6 m-0 font-weight-bold text-dark">Matriks Normalisasi &amp; Bobot Prioritas</h2>
+                                            <small class="text-muted">Normalisasi kolom dan rata-rata bobot prioritas tiap kriteria.</small>
+                                        </div>
                                     </div>
                                     <div class="card-body p-0">
                                         <div class="table-responsive">
-                                            <table class="table table-hover text-center align-middle mb-0"
-                                                style="min-width: 1100px;">
-                                                <thead class="bg-light">
+                                            <table class="table table-compact table-hover text-center align-middle mb-0 ahp-matrix-table">
+                                                <thead>
                                                     <tr>
-                                                        <th class="align-middle text-left border-0 text-uppercase text-muted"
-                                                            style="font-size: 0.8rem; letter-spacing: 0.5px;">Kriteria</th>
+                                                        <th class="text-left">Kriteria</th>
                                                         @foreach($kriterias as $k2)
-                                                            <th class="align-middle border-0 text-dark"
-                                                                style="white-space: nowrap; font-size: 0.85rem;">
-                                                                {{ $k2->nama_kriteria }}</th>
+                                                            <th>{{ $k2->nama_kriteria }}</th>
                                                         @endforeach
-                                                        <th class="align-middle border-0 text-white font-weight-bold"
-                                                            style="background-color: #1cc88a; font-size: 0.9rem; min-width: 120px;">
-                                                            Bobot (%)
-                                                        </th>
+                                                        <th class="ahp-matrix-weight-head">Bobot (%)</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
                                                     @foreach($kriterias as $k1)
                                                         <tr>
-                                                            <td class="text-left font-weight-bold border-right"
-                                                                style="min-width: 180px; background-color: #f8f9fc; color: #1cc88a;">
-                                                                {{ $k1->nama_kriteria }}</td>
+                                                            <td class="ahp-matrix-row-head">{{ $k1->nama_kriteria }}</td>
                                                             @foreach($kriterias as $k2)
                                                                 <td class="text-muted">
                                                                     {{ number_format($hasilAhp['normalized'][$k1->id_kriteria][$k2->id_kriteria], 4) }}
                                                                 </td>
                                                             @endforeach
-                                                            <td class="font-weight-bold"
-                                                                style="background-color: rgba(28, 200, 138, 0.05); color: #1cc88a; font-size: 1.05rem;">
+                                                            <td class="ahp-matrix-weight-cell">
                                                                 {{ number_format($hasilAhp['bobot'][$k1->id_kriteria] * 100, 2) }}%
                                                             </td>
                                                         </tr>
@@ -435,93 +425,82 @@
 
                                 <!-- Rasio Konsistensi -->
                                 <div class="row mb-4">
-                                    <div class="col-lg-6">
-                                        <div class="card border-0 shadow-sm rounded-lg overflow-hidden h-100">
-                                            <div class="card-header bg-white border-bottom py-3 d-flex align-items-center">
-                                                <div class="rounded-circle mr-3 d-flex align-items-center justify-content-center text-info"
-                                                    style="width: 40px; height: 40px; background-color: rgba(54, 185, 204, 0.1);">
+                                    <div class="col-lg-6 mb-4 mb-lg-0">
+                                        <div class="card overflow-hidden h-100">
+                                            <div class="card-header d-flex align-items-center" style="gap: 12px;">
+                                                <div class="ahp-section-icon ahp-section-icon--info" aria-hidden="true">
                                                     <i data-lucide="activity" style="width: 20px; height: 20px;"></i>
                                                 </div>
-                                                <h6 class="m-0 font-weight-bold text-dark">Parameter Konsistensi</h6>
+                                                <h2 class="h6 m-0 font-weight-bold text-dark">Parameter Konsistensi</h2>
                                             </div>
                                             <div class="card-body p-4">
-                                                <div
-                                                    class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+                                                <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
                                                     <div class="text-muted d-flex align-items-center">
-                                                        <i data-lucide="hash" class="mr-2" style="width: 16px;"></i> Lambda Max
-                                                        (λ max)
+                                                        <i data-lucide="hash" class="mr-2" style="width: 16px;" aria-hidden="true"></i> Lambda Max (&lambda; max)
                                                     </div>
-                                                    <div class="font-weight-bold text-dark h5 mb-0">
-                                                        {{ number_format($hasilAhp['sesi']->lambda_max, 4) }}</div>
+                                                    <div class="font-weight-bold text-dark h5 mb-0" style="font-variant-numeric: tabular-nums;">
+                                                        {{ number_format($hasilAhp['sesi']->lambda_max, 4) }}
+                                                    </div>
                                                 </div>
-                                                <div
-                                                    class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+                                                <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
                                                     <div class="text-muted d-flex align-items-center">
-                                                        <i data-lucide="bar-chart" class="mr-2" style="width: 16px;"></i>
-                                                        Consistency Index (CI)
+                                                        <i data-lucide="bar-chart" class="mr-2" style="width: 16px;" aria-hidden="true"></i> Consistency Index (CI)
                                                     </div>
-                                                    <div class="font-weight-bold text-dark h5 mb-0">
-                                                        {{ number_format($hasilAhp['sesi']->ci, 4) }}</div>
+                                                    <div class="font-weight-bold text-dark h5 mb-0" style="font-variant-numeric: tabular-nums;">
+                                                        {{ number_format($hasilAhp['sesi']->ci, 4) }}
+                                                    </div>
                                                 </div>
                                                 <div class="d-flex justify-content-between align-items-center">
                                                     <div class="text-muted d-flex align-items-center">
-                                                        <i data-lucide="check-square" class="mr-2" style="width: 16px;"></i>
-                                                        Consistency Ratio (CR)
+                                                        <i data-lucide="check-square" class="mr-2" style="width: 16px;" aria-hidden="true"></i> Consistency Ratio (CR)
                                                     </div>
-                                                    <div
-                                                        class="font-weight-bold {{ $hasilAhp['sesi']->cr > 0.1 ? 'text-danger' : 'text-success' }} h4 mb-0">
+                                                    <div class="font-weight-bold {{ $hasilAhp['sesi']->cr > 0.1 ? 'text-danger' : 'text-success' }} h4 mb-0" style="font-variant-numeric: tabular-nums;">
                                                         {{ number_format($hasilAhp['sesi']->cr, 4) }}
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div
-                                                class="card-footer py-3 {{ $hasilAhp['sesi']->cr > 0.1 ? 'bg-danger text-white' : 'bg-success text-white' }} border-0">
-                                                <div class="d-flex align-items-center justify-content-center font-weight-bold"
-                                                    style="font-size: 1.05rem;">
-                                                    @if($hasilAhp['sesi']->cr > 0.1)
-                                                        <i data-lucide="alert-triangle" class="mr-2"></i>
-                                                        TIDAK KONSISTEN (CR > 0.1)
-                                                    @else
-                                                        <i data-lucide="check-circle" class="mr-2"></i>
-                                                        KONSISTEN (CR ≤ 0.1) & Valid
-                                                    @endif
-                                                </div>
+                                            <div class="ahp-consistency-banner {{ $hasilAhp['sesi']->cr > 0.1 ? 'ahp-consistency-banner--invalid' : 'ahp-consistency-banner--valid' }}">
+                                                @if($hasilAhp['sesi']->cr > 0.1)
+                                                    <i data-lucide="alert-triangle" aria-hidden="true"></i>
+                                                    <span>Tidak Konsisten (CR &gt; 0,10)</span>
+                                                @else
+                                                    <i data-lucide="check-circle" aria-hidden="true"></i>
+                                                    <span>Konsisten (CR &le; 0,10) dan Valid</span>
+                                                @endif
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-lg-6 mt-4 mt-lg-0">
-                                        <div class="card border-0 shadow-sm rounded-lg overflow-hidden h-100 bg-light">
+                                    <div class="col-lg-6">
+                                        <div class="card overflow-hidden h-100">
                                             <div class="card-body p-4 d-flex flex-column justify-content-center">
-                                                <h6 class="font-weight-bold text-dark mb-3">
-                                                    <i data-lucide="info" class="mr-2 text-primary"></i>Penjelasan Hasil
-                                                </h6>
-                                                <p class="text-muted mb-3" style="line-height: 1.6; font-size: 0.9rem;">
-                                                    Bobot prioritas yang dihasilkan akan digunakan sebagai
+                                                <h2 class="h6 font-weight-bold text-dark mb-3 d-flex align-items-center">
+                                                    <i data-lucide="info" class="mr-2 text-primary" style="width: 18px;" aria-hidden="true"></i>Penjelasan Hasil
+                                                </h2>
+                                                <p class="text-muted mb-3" style="line-height: 1.6; font-size: var(--font-size-sm);">
+                                                    Bobot prioritas yang dihasilkan digunakan sebagai
                                                     <strong>pengali</strong> pada nilai kriteria masing-masing alternatif produk
                                                     untuk menentukan skor akhir.
                                                 </p>
-                                                <div class="text-dark font-weight-bold mb-2" style="font-size: 0.9rem;">Asal
-                                                    Usul Parameter:</div>
-                                                <ul class="text-muted pl-3 mb-0" style="line-height: 1.6; font-size: 0.85rem;">
-                                                    <li class="mb-2"><strong>Lambda Max (λ max)</strong>: Total jumlahan dari
+                                                <div class="text-dark font-weight-bold mb-2" style="font-size: var(--font-size-sm);">Asal Usul Parameter:</div>
+                                                <ul class="text-muted pl-3 mb-0" style="line-height: 1.6; font-size: var(--font-size-sm);">
+                                                    <li class="mb-2"><strong>Lambda Max (&lambda; max)</strong>: Total jumlahan dari
                                                         perkalian antara <em>Jumlah Kolom</em> dengan <em>Bobot (%)</em>.
                                                         Semakin dekat nilainya dengan jumlah kriteria
                                                         (n={{ count($kriterias) }}), semakin sempurna konsistensinya.</li>
                                                     <li class="mb-2"><strong>CI (Consistency Index)</strong>: Indeks
-                                                        penyimpangan pengisian. Rumusnya: <code>(λ max - n) / (n - 1)</code>.
+                                                        penyimpangan pengisian dengan rumus <code>(&lambda; max - n) / (n - 1)</code>.
                                                     </li>
                                                     <li class="mb-2"><strong>RI (Random Index)</strong>: Ketetapan indeks acak
                                                         standar Saaty. Untuk n={{ count($kriterias) }}, nilai RI baku adalah
                                                         <strong>1.45</strong>.</li>
-                                                    <li><strong>CR (Consistency Ratio)</strong>: Rasio konsistensi akhir.
-                                                        Rumusnya: <code>CI / RI</code>. Toleransi batas maksimal agar data
-                                                        dianggap valid adalah <strong>0.1 (10%)</strong>.</li>
+                                                    <li><strong>CR (Consistency Ratio)</strong>: Rasio konsistensi akhir
+                                                        dengan rumus <code>CI / RI</code>. Toleransi batas maksimal agar data
+                                                        dianggap valid adalah <strong>0,10 (10%)</strong>.</li>
                                                 </ul>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-
                             @endif
                         </div>
                     </div>
@@ -546,7 +525,8 @@
 
             // Live AHP
             let rawKriteriaData = @json($kriterias->map(function ($k) {
-            return ['id_kriteria' => $k->id_kriteria, 'nama_kriteria' => $k->nama_kriteria]; })->values());
+                return ['id_kriteria' => $k->id_kriteria, 'nama_kriteria' => $k->nama_kriteria];
+            })->values());
             const kriteriaData = Array.isArray(rawKriteriaData) ? rawKriteriaData : Object.values(rawKriteriaData);
 
             const riArray = [0, 0, 0, 0.58, 0.9, 1.12, 1.24, 1.32, 1.41, 1.45, 1.49, 1.51, 1.48, 1.56, 1.57];
@@ -565,7 +545,7 @@
                         });
                     });
 
-                    $('input[type="radio"]:checked').each(function () {
+                    $('#ahp-form input[type="radio"]:checked').each(function () {
                         const name = $(this).attr('name');
                         if (!name) return;
 
@@ -633,15 +613,21 @@
                     if (cr <= 0.1 && cr >= 0) {
                         $('#live-cr').removeClass('text-danger').addClass('text-success');
                         $('#live-status-badge').removeClass('badge-danger').addClass('badge-success').text('Konsisten');
-                        $('#live-cr-msg').removeClass('text-danger').addClass('text-success').html('CR ≤ 0.1 = Konsisten');
-                        $('#btn-simpan-ahp').prop('disabled', false).removeClass('btn-danger').addClass('btn-primary');
-                        $('#btn-content-simpan').html('<i data-lucide="save" class="mr-2"></i>Simpan Bobot AHP');
+                        $('#live-cr-msg').removeClass('text-danger').addClass('text-success').text('CR ≤ 0,10 (Konsisten)');
+                        $('#btn-simpan-ahp')
+                            .prop('disabled', false)
+                            .removeClass('btn-institutional--danger btn-danger')
+                            .addClass('btn-institutional--primary');
+                        $('#btn-content-simpan').html('<i data-lucide="save" aria-hidden="true"></i><span>Simpan Bobot AHP</span>');
                     } else {
                         $('#live-cr').removeClass('text-success').addClass('text-danger');
                         $('#live-status-badge').removeClass('badge-success').addClass('badge-danger').text('Tidak Konsisten');
-                        $('#live-cr-msg').removeClass('text-success').addClass('text-danger').html('CR > 0.1 = Tidak Konsisten');
-                        $('#btn-simpan-ahp').prop('disabled', true).removeClass('btn-primary').addClass('btn-danger');
-                        $('#btn-content-simpan').html('<i data-lucide="alert-circle" class="mr-2"></i>CR Tidak Konsisten');
+                        $('#live-cr-msg').removeClass('text-success').addClass('text-danger').text('CR > 0,10 (Tidak Konsisten)');
+                        $('#btn-simpan-ahp')
+                            .prop('disabled', true)
+                            .removeClass('btn-institutional--primary btn-primary')
+                            .addClass('btn-institutional--danger');
+                        $('#btn-content-simpan').html('<i data-lucide="alert-circle" aria-hidden="true"></i><span>CR Tidak Konsisten</span>');
                     }
 
                     if (window.lucide && window.lucide.icons) {
@@ -659,22 +645,20 @@
                 }
             }
 
-            $('input[type="radio"]').on('change', liveAHP);
+            $('#ahp-form input[type="radio"]').on('change', liveAHP);
             liveAHP();
 
-            // AJAX Form Submission
-            $('form').on('submit', function (e) {
+            // AJAX Form Submission (scoped to #ahp-form so modal forms remain unaffected)
+            $('#ahp-form').on('submit', function (e) {
                 e.preventDefault();
                 const form = $(this);
                 const btn = $('#btn-simpan-ahp');
                 const btnContent = $('#btn-content-simpan');
                 const originalHtml = btnContent.html();
 
-                // Show loading
                 btn.prop('disabled', true);
-                btnContent.html('<span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>Menyimpan...');
+                btnContent.html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span><span>Menyimpan...</span>');
 
-                // Remove existing dynamic alerts
                 $('.dynamic-alert').remove();
 
                 $.ajax({
@@ -692,13 +676,13 @@
                         const icon = response.status === 'success' ? 'check-circle' : 'alert-circle';
 
                         const alertHtml = `
-                                <div class="alert ${alertClass} alert-dismissible fade show shadow-sm dynamic-alert" role="alert">
-                                    <i data-lucide="${icon}" class="mr-2"></i>${response.message}
-                                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                        <span aria-hidden="true">&times;</span>
-                                    </button>
-                                </div>
-                            `;
+                            <div class="alert ${alertClass} alert-dismissible fade show dynamic-alert" role="alert">
+                                <i data-lucide="${icon}" class="mr-2" aria-hidden="true"></i>${response.message}
+                                <button type="button" class="close" data-dismiss="alert" aria-label="Tutup">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                        `;
 
                         form.prepend(alertHtml);
 
@@ -706,23 +690,22 @@
                             window.lucide.createIcons({ icons: window.lucide.icons });
                         }
 
-                        // Scroll to top of form smoothly
                         $('html, body').animate({
                             scrollTop: form.offset().top - 100
-                        }, 500);
+                        }, 400);
                     },
-                    error: function (xhr) {
+                    error: function () {
                         btn.prop('disabled', false);
                         btnContent.html(originalHtml);
 
                         const alertHtml = `
-                                <div class="alert alert-danger alert-dismissible fade show shadow-sm dynamic-alert" role="alert">
-                                    <i data-lucide="x-circle" class="mr-2"></i>Terjadi kesalahan saat menghubungi server.
-                                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                        <span aria-hidden="true">&times;</span>
-                                    </button>
-                                </div>
-                            `;
+                            <div class="alert alert-danger alert-dismissible fade show dynamic-alert" role="alert">
+                                <i data-lucide="x-circle" class="mr-2" aria-hidden="true"></i>Terjadi kesalahan saat menghubungi server.
+                                <button type="button" class="close" data-dismiss="alert" aria-label="Tutup">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                        `;
                         form.prepend(alertHtml);
 
                         if (window.lucide && window.lucide.icons) {

@@ -1,16 +1,80 @@
 // ============================================
-// Pembobotan Kriteria AHP (PNS 30-50)
+// Pembobotan Kriteria AHP (Floating Warm Bento)
 // ============================================
-.ahp-sticky-bar {
-    position: sticky;
-    top: 78px;
-    z-index: 40;
+.ahp-guide-banner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-4);
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow-xs);
     padding: var(--space-4) var(--space-5);
     margin-bottom: var(--space-5);
+
+    &__content {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-3);
+        flex: 1 1 360px;
+        min-width: 0;
+    }
+
+    &__title {
+        font-size: var(--font-size-md);
+        font-weight: 700;
+        color: var(--color-ink-primary);
+        margin-bottom: 4px;
+    }
+
+    &__desc {
+        font-size: var(--font-size-sm);
+        color: var(--color-ink-secondary);
+        line-height: 1.55;
+        margin: 0;
+    }
+
+    &__legend {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-3);
+        align-self: center;
+    }
+}
+
+.ahp-legend-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface-subtle);
+    border: 1px solid var(--color-border);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--color-ink-secondary);
+
+    &__dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex-shrink: 0;
+
+        &--left {
+            background-color: var(--color-primary);
+        }
+
+        &--center {
+            background-color: var(--color-surface-emphasis);
+        }
+
+        &--right {
+            background-color: var(--color-success);
+        }
+    }
 }
 
 .ahp-guide-icon {
@@ -26,19 +90,204 @@
     flex-shrink: 0;
 }
 
+// Single Sticky Right Rail (eliminates 3-way sticky overlap)
+.ahp-right-rail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+
+    @media (min-width: $big-tablet-bkp) {
+        position: sticky;
+        top: 20px;
+        max-height: calc(100vh - 40px);
+        overflow-y: auto;
+        padding-right: 4px;
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-border-strong) transparent;
+    }
+
+    @media (max-width: ($big-tablet-bkp - 0.02px)) {
+        margin-top: var(--space-4);
+    }
+}
+
+// Accordion Cards
+.ahp-accordion-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-xs);
+    margin-bottom: var(--space-3);
+    overflow: hidden;
+
+    .card-header {
+        background-color: var(--color-surface);
+        border-bottom: none;
+        padding: 0;
+    }
+
+    .card-body {
+        background-color: var(--color-surface-subtle);
+        border-top: 1px solid var(--color-border);
+        padding: var(--space-4);
+    }
+}
+
+.ahp-accordion-trigger {
+    width: 100%;
+    min-height: 58px;
+    padding: var(--space-4) var(--space-5);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    text-align: left;
+    text-decoration: none !important;
+    color: var(--color-ink-primary);
+    font-size: var(--font-size-md);
+    font-weight: 700;
+    background-color: transparent;
+    border: none;
+    transition: background-color var(--duration-fast) var(--ease-standard);
+
+    &:hover {
+        background-color: var(--color-surface-subtle);
+        color: var(--color-ink-primary);
+    }
+
+    &:focus-visible {
+        outline: none;
+        box-shadow: inset 0 0 0 2px var(--color-primary);
+    }
+
+    &__label {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        min-width: 0;
+    }
+
+    &__meta {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        flex-shrink: 0;
+    }
+
+    &__chevron {
+        width: 18px;
+        height: 18px;
+        color: var(--color-ink-secondary);
+        transition: transform var(--duration-fast) var(--ease-standard);
+    }
+
+    &[aria-expanded='true'] .ahp-accordion-trigger__chevron {
+        transform: rotate(180deg);
+    }
+}
+
+// Pairwise Comparison Rows
+.ahp-pair-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.ahp-pair-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4) var(--space-5);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-4);
+
+    @media (max-width: 1199.98px) {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: var(--space-3);
+        padding: var(--space-4);
+    }
+
+    &__side {
+        font-size: var(--font-size-sm);
+        font-weight: 700;
+        line-height: 1.4;
+        min-width: 0;
+        word-break: break-word;
+
+        &--left {
+            color: var(--color-primary);
+            text-align: right;
+        }
+
+        &--right {
+            color: var(--color-success);
+            text-align: left;
+        }
+    }
+
+    &__mobile-header {
+        display: none;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3);
+    }
+
+    @media (max-width: 1199.98px) {
+        > .ahp-pair-card__side {
+            display: none;
+        }
+
+        &__mobile-header {
+            display: flex;
+
+            .ahp-pair-card__side {
+                flex: 1 1 0;
+            }
+        }
+    }
+}
+
+.ahp-pair-vs {
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--color-ink-muted);
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface-subtle);
+    flex-shrink: 0;
+}
+
 .ahp-radio-group {
-    background-color: var(--color-surface-subtle) !important;
-    border: 1px solid var(--color-border) !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 5px;
+    background-color: var(--color-surface-subtle);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-pill);
     padding: 6px 10px;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 4px;
+
+    @media (max-width: ($mobile-bkp - 0.02px)) {
+        flex-wrap: wrap;
+        border-radius: var(--radius-md);
+    }
+
+    label {
+        margin: 0;
+        position: relative;
+        display: inline-flex;
+    }
 }
 
 .ahp-radio-btn {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -53,7 +302,7 @@
     transition: background-color var(--duration-fast) var(--ease-standard),
         border-color var(--duration-fast) var(--ease-standard),
         color var(--duration-fast) var(--ease-standard),
-        transform var(--duration-fast) var(--ease-standard);
+        box-shadow var(--duration-fast) var(--ease-standard);
 
     &:hover {
         background-color: var(--color-canvas);
@@ -62,23 +311,233 @@
     }
 }
 
+input[type='radio']:focus-visible + .ahp-radio-btn {
+    box-shadow: var(--focus-ring);
+}
+
 input[type='radio']:checked + .ahp-btn-left {
     background-color: var(--color-primary);
     color: #ffffff;
     border-color: var(--color-primary);
-    box-shadow: 0 2px 6px rgba(29, 95, 214, 0.35);
+    box-shadow: 0 2px 6px rgba(45, 91, 182, 0.32);
 }
 
 input[type='radio']:checked + .ahp-btn-center {
     background-color: var(--color-surface-emphasis);
     color: #ffffff;
     border-color: var(--color-surface-emphasis);
-    box-shadow: 0 2px 6px rgba(30, 36, 43, 0.25);
+    box-shadow: 0 2px 6px rgba(34, 36, 39, 0.25);
 }
 
 input[type='radio']:checked + .ahp-btn-right {
     background-color: var(--color-success);
     color: #ffffff;
     border-color: var(--color-success);
-    box-shadow: 0 2px 6px rgba(21, 115, 71, 0.3);
+    box-shadow: 0 2px 6px rgba(21, 102, 52, 0.3);
+}
+
+// Live AHP Result Panel (Right Rail)
+.ahp-live-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-xs);
+    overflow: hidden;
+
+    &__header {
+        padding: var(--space-5) var(--space-5) var(--space-3);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-2);
+    }
+
+    &__title {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        font-size: var(--font-size-md);
+        font-weight: 700;
+        color: var(--color-ink-primary);
+        margin: 0;
+    }
+
+    &__body {
+        padding: 0 var(--space-5) var(--space-5);
+    }
+}
+
+.ahp-cr-summary {
+    background-color: var(--color-surface-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    text-align: center;
+    margin-bottom: var(--space-4);
+
+    &__label {
+        display: block;
+        font-size: var(--font-size-xs);
+        font-weight: 600;
+        color: var(--color-ink-secondary);
+        margin-bottom: 4px;
+    }
+
+    &__value {
+        font-size: 1.75rem;
+        font-weight: 700;
+        line-height: 1.15;
+        font-variant-numeric: tabular-nums;
+        margin: 0 0 4px;
+    }
+
+    &__msg {
+        display: block;
+        font-size: var(--font-size-xs);
+        font-weight: 600;
+    }
+}
+
+.ahp-weights-title {
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    color: var(--color-ink-secondary);
+    margin: 0 0 var(--space-2);
+}
+
+.ahp-weights-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: var(--space-4);
+}
+
+.ahp-weight-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    font-size: var(--font-size-sm);
+    padding: 4px 0;
+    border-bottom: 1px dashed var(--color-border);
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    &__name {
+        flex: 1 1 auto;
+        min-width: 0;
+        color: var(--color-ink-primary);
+        font-weight: 500;
+        line-height: 1.35;
+    }
+
+    &__value {
+        flex-shrink: 0;
+        font-weight: 700;
+        color: var(--color-primary);
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.ahp-scale-num {
+    font-size: var(--font-size-md);
+    font-weight: 700;
+    color: var(--color-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+// Tab 2: AHP Matrix & Parameter Cards
+.ahp-section-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    &--primary {
+        background-color: var(--color-primary-soft);
+        color: var(--color-primary);
+    }
+
+    &--success {
+        background-color: var(--color-success-bg);
+        color: var(--color-success);
+    }
+
+    &--info {
+        background-color: var(--color-info-bg);
+        color: var(--color-info);
+    }
+}
+
+.ahp-matrix-table {
+    font-variant-numeric: tabular-nums;
+
+    th,
+    td {
+        white-space: nowrap;
+    }
+
+    .ahp-matrix-row-head {
+        min-width: 180px;
+        text-align: left;
+        font-weight: 700;
+        background-color: var(--color-surface-subtle);
+        border-right: 1px solid var(--color-border);
+        color: var(--color-ink-primary);
+    }
+
+    .ahp-matrix-diagonal {
+        font-weight: 700;
+        background-color: var(--color-primary-soft);
+        color: var(--color-primary);
+    }
+
+    .ahp-matrix-weight-head {
+        background-color: var(--color-success-bg) !important;
+        color: var(--color-success) !important;
+        min-width: 120px;
+    }
+
+    .ahp-matrix-weight-cell {
+        background-color: var(--color-success-bg);
+        color: var(--color-success);
+        font-weight: 700;
+        font-size: var(--font-size-md);
+    }
+
+    tfoot tr {
+        background-color: var(--color-surface-subtle);
+        font-weight: 700;
+
+        td {
+            border-top: 1.5px solid var(--color-border-strong);
+            padding: 12px 14px;
+        }
+    }
+}
+
+.ahp-consistency-banner {
+    padding: var(--space-4) var(--space-5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-md);
+    font-weight: 700;
+    border-top: 1px solid var(--color-border);
+
+    &--valid {
+        background-color: var(--color-success-bg);
+        color: var(--color-success);
+    }
+
+    &--invalid {
+        background-color: var(--color-danger-bg);
+        color: var(--color-danger);
+    }
 }

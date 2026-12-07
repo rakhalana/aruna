@@ -24,6 +24,11 @@
         justify-content: space-between;
         gap: var(--space-4);
         margin-bottom: var(--space-6);
+
+        > div:first-child {
+            flex: 1 1 320px;
+            min-width: 0;
+        }
     }
 
     .dashboard-title {
@@ -43,7 +48,7 @@
         font-size: var(--font-size-md);
         color: var(--color-ink-secondary);
         margin: 0;
-        max-width: 66ch;
+        width: 100%;
     }
 
     .dashboard-header-actions {
@@ -97,7 +102,7 @@
     .focal-cobalt-label {
         font-size: var(--font-size-sm);
         font-weight: 500;
-        color: rgba(255, 255, 255, 0.9);
+        color: rgba(255, 255, 255, 0.94);
     }
 
     .focal-cobalt-chip {
@@ -123,7 +128,7 @@
 
     .focal-cobalt-caption {
         font-size: var(--font-size-sm);
-        color: rgba(255, 255, 255, 0.88);
+        color: rgba(255, 255, 255, 0.94);
         margin-top: 6px;
     }
 
@@ -234,18 +239,18 @@
         color: var(--color-ink-secondary);
 
         &--1 {
-            background-color: #fef3c7;
-            color: #8a4b08;
+            background-color: var(--color-rank-gold-bg);
+            color: var(--color-rank-gold-ink);
         }
 
         &--2 {
-            background-color: #eaecef;
-            color: #2f3640;
+            background-color: var(--color-rank-silver-bg);
+            color: var(--color-rank-silver-ink);
         }
 
         &--3 {
-            background-color: #f6e7df;
-            color: #843d1d;
+            background-color: var(--color-rank-bronze-bg);
+            color: var(--color-rank-bronze-ink);
         }
     }
 
@@ -446,7 +451,7 @@
         color: var(--color-ink-inverse-muted);
         line-height: var(--line-height-base);
         margin: 0;
-        max-width: 54ch;
+        width: 100%;
     }
 
     // Semi-Donut Progress Gauge Card (Exact Fenco Analytics Silhouette)
