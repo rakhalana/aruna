@@ -22,3 +22,8 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 .env.neon.tmp
+.env.*.tmp
+.env.local
+/.vercel
+*.xlsx
+*.xls
