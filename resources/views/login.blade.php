@@ -27,21 +27,6 @@
                                 Layanan internal untuk mengelola kriteria penilaian, menentukan prioritas kriteria, menilai produk bersama kurator, dan menyusun peringkat kelayakan produk pangan menuju pasar retail.
                             </p>
                         </div>
-
-                        <ul class="auth-pillars">
-                            <li>
-                                <span class="auth-pillar-icon" aria-hidden="true"><i data-lucide="scale"></i></span>
-                                <span>Penentuan bobot prioritas kriteria yang konsisten</span>
-                            </li>
-                            <li>
-                                <span class="auth-pillar-icon" aria-hidden="true"><i data-lucide="clipboard-check"></i></span>
-                                <span>Pemeriksaan kelengkapan legalitas dan kesesuaian mutu produk</span>
-                            </li>
-                            <li>
-                                <span class="auth-pillar-icon" aria-hidden="true"><i data-lucide="printer"></i></span>
-                                <span>Laporan peringkat dan rekomendasi evaluasi siap cetak</span>
-                            </li>
-                        </ul>
                     </div>
                 </div>
 

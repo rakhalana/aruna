@@ -32,7 +32,7 @@
         <div class="report-header-brand">
             <img src="{{ asset('assets/images/aruna-mono.svg') }}" alt="Logo ARUNA" class="report-logo">
             <div class="report-header-copy">
-                <div class="report-system-name">ARUNA - Asesmen, Ranking UMKM, &amp; Nilai Akurat</div>
+                <div class="report-system-name">ARUNA</div>
                 <div class="report-title">Laporan Hasil Penilaian Kurasi Produk UMKM</div>
                 <div>Periode: {{ $periode->nama_periode }}</div>
             </div>
