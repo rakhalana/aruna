@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laporan Hasil Kurasi - {{ $periode->nama_periode }}</title>
+    <title>Laporan Hasil Kurasi ARUNA - {{ $periode->nama_periode }}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
 
     {{-- Google Fonts: Poppins --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,8 +29,14 @@
     </div>
 
     <div class="report-header">
-        <div class="report-title">Laporan Hasil Penilaian Kurasi Produk UMKM</div>
-        <div>Periode: {{ $periode->nama_periode }}</div>
+        <div class="report-header-brand">
+            <img src="{{ asset('assets/images/aruna-mono.svg') }}" alt="Logo ARUNA" class="report-logo">
+            <div class="report-header-copy">
+                <div class="report-system-name">ARUNA - Asesmen, Ranking UMKM, &amp; Nilai Akurat</div>
+                <div class="report-title">Laporan Hasil Penilaian Kurasi Produk UMKM</div>
+                <div>Periode: {{ $periode->nama_periode }}</div>
+            </div>
+        </div>
     </div>
 
     <div class="info-section">

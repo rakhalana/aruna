@@ -14,15 +14,11 @@
                         <div>
                             <div class="auth-brand-row">
                                 <span class="auth-brand-badge" aria-hidden="true">
-                                    @if(file_exists(public_path('assets/images/logo.png')))
-                                        <img src="{{ asset('assets/images/logo.png') }}" alt="">
-                                    @else
-                                        <i data-lucide="shield-check"></i>
-                                    @endif
+                                    <img src="{{ asset('assets/images/aruna-mark.svg') }}" alt="">
                                 </span>
                                 <div>
-                                    <div class="auth-brand-org">Kurasi Produk UMKM</div>
-                                    <div class="auth-brand-sub">Kabupaten Sidoarjo</div>
+                                    <div class="auth-brand-org">ARUNA</div>
+                                    <div class="auth-brand-sub">Kurasi Produk UMKM &middot; Kab. Sidoarjo</div>
                                 </div>
                             </div>
 
@@ -51,15 +47,11 @@
                         <div class="login-form-wrap">
                             <div class="auth-mobile-brand d-lg-none">
                                 <span class="auth-brand-badge" aria-hidden="true">
-                                    @if(file_exists(public_path('assets/images/logo.png')))
-                                        <img src="{{ asset('assets/images/logo.png') }}" alt="">
-                                    @else
-                                        <i data-lucide="shield-check"></i>
-                                    @endif
+                                    <img src="{{ asset('assets/images/aruna-mark.svg') }}" alt="">
                                 </span>
                                 <div>
-                                    <div class="auth-brand-org">SPK Kurasi Produk UMKM</div>
-                                    <div class="auth-brand-sub">Kabupaten Sidoarjo</div>
+                                    <div class="auth-brand-org">ARUNA</div>
+                                    <div class="auth-brand-sub">Kurasi Produk UMKM &middot; Kab. Sidoarjo</div>
                                 </div>
                             </div>
 
@@ -117,7 +109,7 @@
                             </form>
 
                             <div class="login-footer-text">
-                                &copy; {{ date('Y') }} SPK Kurasi Produk UMKM Kabupaten Sidoarjo
+                                &copy; {{ date('Y') }} ARUNA &middot; SPK Kurasi Produk UMKM Kabupaten Sidoarjo
                             </div>
                         </div>
                     </div>
