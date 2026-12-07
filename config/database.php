@@ -97,6 +97,12 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => env('DB_SSLMODE', 'prefer'),
+            'options' => (extension_loaded('pdo_pgsql') && defined('PDO::PGSQL_ATTR_DISABLE_PREPARES')) ? array_filter([
+                PDO::PGSQL_ATTR_DISABLE_PREPARES => filter_var(
+                    env('DB_DISABLE_PREPARES', str_contains((string) (env('DB_URL') ?: env('DB_HOST', '')), '-pooler')),
+                    FILTER_VALIDATE_BOOLEAN
+                ),
+            ]) : [],
         ],
 
         'sqlsrv' => [

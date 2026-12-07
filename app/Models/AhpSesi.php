@@ -20,6 +20,11 @@ class AhpSesi extends Model
         'dibuat_oleh'
     ];
 
+    protected $casts = [
+        'status_aktif' => 'boolean',
+        'tanggal_sesi' => 'date',
+    ];
+
     // Relasi balik ke pengguna pembuat sesi penilaian AHP
     public function pembuat()
     {

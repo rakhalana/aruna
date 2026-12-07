@@ -5,221 +5,285 @@
 @section('content')
     <div class="container-fluid p-0">
         <div class="row no-gutters">
-            <!-- Sidebar -->
             @include('layouts.sidebar')
 
-            <!-- Main Content -->
             <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-0 dashboard-main">
                 @include('layouts.navbar')
 
-                <div class="px-4 py-3 dashboard-content">
-
-                    <div class="card card-welcome">
-                        <div class="card-body">
-                            <h5 class="card-title"> Selamat datang di Dashboard Admin</h5>
-                            <p class="card-text ">Sebagai admin, Anda dapat mengelola data kriteria sistem AHP, data
-                                master Produk UMKM, pengguna sistem, hingga pengaturan periode kurasi.</p>
+                <div class="dashboard-content">
+                    {{-- Sapaan Editorial Langsung di Atas Kanvas --}}
+                    <div class="dashboard-header">
+                        <div>
+                            <h1 class="dashboard-title">Halo, {{ auth()->user()->name }}</h1>
+                            <p class="dashboard-subtitle">
+                                Ringkasan kelayakan produk UMKM, tren periode kurasi, dan bobot prioritas kriteria yang aktif.
+                            </p>
+                        </div>
+                        <div class="dashboard-header-actions">
+                            <a href="{{ route('admin.kurasi.index') }}" class="btn-institutional btn-institutional--primary">
+                                <i data-lucide="calendar-plus" aria-hidden="true"></i>
+                                <span>Kelola Periode</span>
+                            </a>
+                            <a href="{{ route('admin.produk') }}" class="btn-institutional btn-institutional--secondary">
+                                <i data-lucide="package" aria-hidden="true"></i>
+                                <span>Data Produk</span>
+                            </a>
                         </div>
                     </div>
 
-                    <!-- Baris 1: Summary Cards dan Bobot Kriteria -->
-                    <div class="row mb-4">
-                        <!-- Kolom Summary Cards-->
-                        <div class="col-12 col-md-8 col-custom-5-8">
-                            <div class="summary-grid">
-                                <!-- Card 1 -->
-                                <a href="{{ route('admin.kriteria') }}" class="text-decoration-none">
-                                    <div class="card card-stat h-100 shadow-sm border-0">
-                                        <div class="card-body d-flex flex-column justify-content-between">
-                                            <div class="d-flex justify-content-between align-items-start">
-                                                <div class="stat-label">Total Kriteria</div>
-                                                <div class="stat-icon text-muted"><i data-lucide="list"></i></div>
-                                            </div>
-                                            <div class="stat-value">{{ $totalKriteria }}</div>
-                                        </div>
-                                    </div>
-                                </a>
+                    {{-- Baris 1: Asymmetric Bento Hero (Focal Dusty-Cobalt + Stacked Master KPIs + Pill Bar Trend) --}}
+                    <section aria-label="Statistik utama dan tren kurasi" class="bento-hero-grid">
+                        {{-- Tile 1: Focal Dusty-Cobalt Hero Card --}}
+                        <div class="focal-cobalt-card">
+                            <div class="focal-cobalt-top">
+                                <span class="focal-cobalt-label">Produk Layak Retail</span>
+                                <span class="focal-cobalt-chip">
+                                    <i data-lucide="check-circle" class="lucide-xs" aria-hidden="true"></i>
+                                    <span>Terverifikasi</span>
+                                </span>
+                            </div>
 
-                                <!-- Card 2 -->
-                                <a href="{{ route('admin.kurasi.index') }}" class="text-decoration-none">
-                                    <div class="card card-stat h-100 shadow-sm border-0">
-                                        <div class="card-body d-flex flex-column justify-content-between">
-                                            <div class="d-flex justify-content-between align-items-start">
-                                                <div class="stat-label">Periode Kurasi</div>
-                                                <div class="stat-icon text-muted"><i data-lucide="calendar"></i></div>
-                                            </div>
-                                            <div class="stat-value">{{ $totalPeriodeKurasi }}</div>
-                                        </div>
-                                    </div>
-                                </a>
+                            <div>
+                                <div class="focal-cobalt-figure">{{ $totalLayakRetail }}</div>
+                                <div class="focal-cobalt-caption tabular-nums">
+                                    Akumulasi produk layak dari {{ $totalProduk }} produk UMKM terdaftar
+                                </div>
+                            </div>
 
-                                <!-- Card 3 -->
-                                <a href="{{ route('admin.produk') }}" class="text-decoration-none">
-                                    <div class="card card-stat h-100 shadow-sm border-0">
-                                        <div class="card-body d-flex flex-column justify-content-between">
-                                            <div class="d-flex justify-content-between align-items-start">
-                                                <div class="stat-label">Total Produk</div>
-                                                <div class="stat-icon text-muted"><i data-lucide="box"></i></div>
-                                            </div>
-                                            <div class="stat-value">{{ $totalProduk }}</div>
-                                        </div>
-                                    </div>
-                                </a>
-
-                                <!-- Card 4 -->
-                                <a href="#" class="text-decoration-none">
-                                    <div class="card card-stat h-100 shadow-sm border-0">
-                                        <div class="card-body d-flex flex-column justify-content-between">
-                                            <div class="d-flex justify-content-between align-items-start">
-                                                <div class="stat-label">Produk Layak Retail</div>
-                                                <div class="stat-icon text-muted"><i data-lucide="check-circle"></i></div>
-                                            </div>
-                                            <div>
-                                                <div class="stat-value text-success">{{ $totalLayakRetail }}</div>
-                                            </div>
-                                        </div>
-                                    </div>
+                            <div class="focal-cobalt-footer">
+                                <a href="{{ route('hasil.index') }}" class="btn-institutional btn-institutional--light-on-dark">
+                                    <span>Lihat Hasil Kurasi</span>
+                                    <i data-lucide="arrow-right" class="lucide-sm" aria-hidden="true"></i>
                                 </a>
                             </div>
                         </div>
 
-                        <!-- Kolom Bobot Kriteria -->
-                        <div class="col-12 col-md-4 col-custom-3-8 mt-4 mt-md-0">
-                            <div class="card h-100 shadow-sm border-0">
-                                <div class="card-header bg-white font-weight-bold">
-                                    <i data-lucide="pie-chart" class="text-info mr-2"></i> Bobot Kriteria Aktif
+                        {{-- Tile 2: Stacked Clean Master Metrics --}}
+                        <div class="bento-stack-col">
+                            <a href="{{ route('admin.produk') }}" class="kpi-card kpi-card--interactive">
+                                <div class="kpi-card-top">
+                                    <span class="kpi-card-label">Total Produk UMKM</span>
+                                    <span class="kpi-card-icon" aria-hidden="true">
+                                        <i data-lucide="package"></i>
+                                    </span>
                                 </div>
-                                <div class="card-body p-3 d-flex flex-column align-items-center justify-content-center">
-                                    @if(count($kriteriaBobots) > 0)
-                                        <div style="position: relative; height: 250px; width: 100%;">
-                                            <canvas id="kriteriaPieChart"></canvas>
-                                        </div>
-                                    @else
-                                        <div class="text-muted text-center py-5"
-                                            style="min-height: 250px; display:flex; flex-direction:column; justify-content:center;">
-                                            <div class="display-4 text-secondary mb-3 font-weight-bold" style="line-height:1;">0
+                                <div>
+                                    <div class="kpi-card-value">{{ $totalProduk }}</div>
+                                    <div class="kpi-card-meta">
+                                        <span>Produk terdaftar</span>
+                                        <span class="kpi-card-link-hint">Kelola <i data-lucide="chevron-right" class="lucide-xs" aria-hidden="true"></i></span>
+                                    </div>
+                                </div>
+                            </a>
+
+                            <a href="{{ route('admin.kurasi.index') }}" class="kpi-card kpi-card--interactive">
+                                <div class="kpi-card-top">
+                                    <span class="kpi-card-label">Periode Kurasi</span>
+                                    <span class="kpi-card-icon" aria-hidden="true">
+                                        <i data-lucide="calendar"></i>
+                                    </span>
+                                </div>
+                                <div>
+                                    <div class="kpi-card-value">{{ $totalPeriodeKurasi }}</div>
+                                    <div class="kpi-card-meta">
+                                        <span>Total periode terdaftar</span>
+                                        <span class="kpi-card-link-hint">Lihat <i data-lucide="chevron-right" class="lucide-xs" aria-hidden="true"></i></span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+
+                        {{-- Tile 3: Tren 5 Periode Terakhir (Fenco Capsule Pill Bar Chart) --}}
+                        <div class="bento-card bento-trend-hero">
+                            <div class="bento-card-header">
+                                <div>
+                                    <h2 class="bento-card-title">Tren Layak Retail</h2>
+                                    <p class="bento-card-subtitle">5 periode kurasi selesai terakhir</p>
+                                </div>
+                                <a href="{{ route('admin.kriteria') }}" class="bento-pill-tag tabular-nums" title="Lihat kriteria penilaian">
+                                    {{ $totalKriteria }} Kriteria
+                                </a>
+                            </div>
+
+                            <div class="bento-card-body">
+                                @if(count($trendData) > 0)
+                                    <div class="trend-chart-wrap">
+                                        <canvas id="trendBarChart" aria-label="Grafik tren produk layak retail 5 periode terakhir"></canvas>
+                                    </div>
+                                @else
+                                    <div class="empty-state-box" style="padding: 20px 12px;">
+                                        <span class="empty-state-icon" aria-hidden="true">
+                                            <i data-lucide="bar-chart-3"></i>
+                                        </span>
+                                        <p class="empty-state-desc">Grafik muncul setelah ada periode selesai.</p>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                    </section>
+
+                    {{-- Baris 2: Top 5 Produk Kurasi & Bobot Kriteria AHP --}}
+                    <section aria-label="Peringkat produk dan bobot kriteria" class="bento-analytics-grid">
+                        {{-- Kolom Kiri: Top 5 Produk Kurasi --}}
+                        <div class="bento-card">
+                            <div class="bento-card-header">
+                                <div>
+                                    <h2 class="bento-card-title">5 Produk Terbaik</h2>
+                                    <p class="bento-card-subtitle">Peringkat skor penilaian tertinggi</p>
+                                </div>
+                                @if(count($periodeSelesaiList) > 0)
+                                    <form method="GET" action="{{ route('dashboard') }}" id="formPeriodeDropdown" class="m-0">
+                                        <label for="periodeDropdown" class="sr-only">Pilih periode kurasi</label>
+                                        <select
+                                            name="periode"
+                                            id="periodeDropdown"
+                                            class="periode-select"
+                                            onchange="document.getElementById('formPeriodeDropdown').submit()">
+                                            @foreach($periodeSelesaiList as $p)
+                                                <option value="{{ $p->id_periode_kurasi }}" {{ ($latestPeriode && $latestPeriode->id_periode_kurasi == $p->id_periode_kurasi) ? 'selected' : '' }}>
+                                                    {{ $p->nama_periode }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </form>
+                                @endif
+                            </div>
+
+                            @if(count($periodeSelesaiList) > 0 && count($top5Produk) > 0)
+                                <ul class="top5-list" id="top5TableBody">
+                                    @foreach($top5Produk as $index => $item)
+                                        @php $rank = $index + 1; @endphp
+                                        <li class="top5-item">
+                                            <span class="top5-rank {{ $rank <= 3 ? 'top5-rank--' . $rank : '' }}" aria-label="Peringkat {{ $rank }}">
+                                                {{ $rank }}
+                                            </span>
+
+                                            <span class="top5-thumb">
+                                                @if($item->alternatif->foto_produk)
+                                                    <img src="{{ $item->alternatif->foto_url }}" alt="{{ $item->alternatif->nama_produk }}">
+                                                @else
+                                                    <i data-lucide="package" aria-hidden="true"></i>
+                                                @endif
+                                            </span>
+
+                                            <div class="top5-info">
+                                                <div class="top5-name" title="{{ $item->alternatif->nama_produk }}">
+                                                    {{ $item->alternatif->nama_produk }}
+                                                </div>
+                                                <div class="top5-brand" title="{{ $item->alternatif->nama_brand_umkm }}">
+                                                    {{ $item->alternatif->nama_brand_umkm }}
+                                                </div>
                                             </div>
-                                            Belum ada data kriteria.
-                                        </div>
-                                    @endif
-                                </div>
-                            </div>
-                        </div>
-                    </div>
 
-                    <!-- Baris 2: Top 5 Produk & Chart Tren -->
-                    <div class="row">
-                        <!-- Top 5 Produk -->
-                        <div class="col-md-6 mb-4">
-                            <div class="card h-100 shadow-sm border-0">
-                                <div class="card-header bg-white font-weight-bold d-flex justify-content-between align-items-center">
-                                    <span><i data-lucide="trophy" class="text-warning mr-2"></i> Top 5 Produk Kurasi</span>
-                                    @if(count($periodeSelesaiList) > 0)
-                                        <form method="GET" action="{{ route('dashboard') }}" id="formPeriodeDropdown" class="m-0 p-0">
-                                            <select name="periode" id="periodeDropdown" class="form-control form-control-sm" style="width: auto;" onchange="document.getElementById('formPeriodeDropdown').submit()">
-                                                @foreach($periodeSelesaiList as $p)
-                                                    <option value="{{ $p->id_periode_kurasi }}" {{ ($latestPeriode && $latestPeriode->id_periode_kurasi == $p->id_periode_kurasi) ? 'selected' : '' }}>{{ $p->nama_periode }}</option>
-                                                @endforeach
-                                            </select>
-                                        </form>
-                                    @endif
-                                </div>
-                                <div class="card-body p-0 position-relative" style="min-height: 300px;">
-                                    @if(count($periodeSelesaiList) > 0)
-                                        <div class="table-responsive h-100">
-                                            <table class="table table-hover align-middle mb-0" id="top5Table">
-                                                <thead class="bg-light text-muted small uppercase tracking-wider">
-                                                    <tr>
-                                                        <th class="pl-4 py-3 text-center" style="width: 50px;">Rank</th>
-                                                        <th class="py-3">Produk & Brand</th>
-                                                        <th class="py-3 text-center">Skor</th>
-                                                        <th class="py-3 pr-4 text-right">Status</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody id="top5TableBody">
-                                                    @forelse($top5Produk as $index => $item)
-                                                        <tr class="{{ $index < 3 ? 'bg-rank-' . ($index + 1) : '' }}">
-                                                            <td class="pl-4 py-3 text-center">
-                                                                @if($index === 0)
-                                                                    <div class="rank-badge gold mx-auto"><i data-lucide="trophy"></i></div>
-                                                                @elseif($index === 1)
-                                                                    <div class="rank-badge silver mx-auto">2</div>
-                                                                @elseif($index === 2)
-                                                                    <div class="rank-badge bronze mx-auto">3</div>
-                                                                @else
-                                                                    <span class="font-weight-bold text-muted">#{{ $index + 1 }}</span>
-                                                                @endif
-                                                            </td>
-                                                            <td class="py-3">
-                                                                <div class="d-flex align-items-center">
-                                                                    <div class="product-img-wrapper mr-3 shadow-sm border" style="width: 40px; height: 40px; border-radius: 6px; overflow: hidden; flex-shrink: 0;">
-                                                                        @if($item->alternatif->foto_produk)
-                                                                            <img src="{{ Storage::disk('supabase')->url($item->alternatif->foto_produk) }}" class="w-100 h-100" style="object-fit: cover;">
-                                                                        @else
-                                                                            <div class="w-100 h-100 d-flex align-items-center justify-content-center bg-light text-muted"><i data-lucide="image" style="width: 16px;"></i></div>
-                                                                        @endif
-                                                                    </div>
-                                                                    <div>
-                                                                        <div class="font-weight-bold text-dark text-truncate" style="max-width: 180px;" title="{{ $item->alternatif->nama_produk }}">{{ $item->alternatif->nama_produk }}</div>
-                                                                        <div class="small text-muted text-truncate" style="max-width: 180px;">{{ $item->alternatif->nama_brand_umkm }}</div>
-                                                                    </div>
-                                                                </div>
-                                                            </td>
-                                                            <td class="py-3 text-center">
-                                                                <span class="font-weight-bold text-primary">{{ number_format($item->total_score, 3) }}</span>
-                                                            </td>
-                                                            <td class="py-3 pr-4 text-right">
-                                                                @if($item->status_layak === 'layak_retail')
-                                                                    <span class="badge badge-pill badge-success px-3 py-1"><i data-lucide="check-circle" class="mr-1" style="width: 12px; height: 12px;"></i> Layak Retail</span>
-                                                                @elseif($item->status_layak === 'layak_retail_bersyarat')
-                                                                    <span class="badge badge-pill badge-warning px-3 py-1"><i data-lucide="alert-circle" class="mr-1" style="width: 12px; height: 12px;"></i> Layak Bersyarat</span>
-                                                                @else
-                                                                    <span class="badge badge-pill badge-danger px-3 py-1"><i data-lucide="x-circle" class="mr-1" style="width: 12px; height: 12px;"></i> Belum Layak</span>
-                                                                @endif
-                                                            </td>
-                                                        </tr>
-                                                    @empty
-                                                        <tr><td colspan="4" class="text-center text-muted py-4">Tidak ada produk yang dikurasi pada periode ini.</td></tr>
-                                                    @endforelse
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    @else
-                                        <div class="d-flex align-items-center justify-content-center h-100 py-5">
-                                            <div class="text-muted text-center py-4">
-                                                <i data-lucide="inbox" class="d-block mb-3 text-secondary"
-                                                    style="width: 48px; height: 48px; margin: 0 auto;"></i>
-                                                Belum ada kurasi yang berjalan sebelumnya.
+                                            <div class="top5-score-col">
+                                                <span class="top5-score" title="Skor akhir penilaian">
+                                                    {{ number_format($item->total_score, 3) }}
+                                                </span>
+
+                                                @if($item->status_layak === 'layak_retail')
+                                                    <span class="status-badge status-badge--success">
+                                                        <i data-lucide="check-circle" aria-hidden="true"></i>
+                                                        <span>Layak Retail</span>
+                                                    </span>
+                                                @elseif($item->status_layak === 'layak_retail_bersyarat')
+                                                    <span class="status-badge status-badge--warning">
+                                                        <i data-lucide="alert-circle" aria-hidden="true"></i>
+                                                        <span>Layak Bersyarat</span>
+                                                    </span>
+                                                @else
+                                                    <span class="status-badge status-badge--danger">
+                                                        <i data-lucide="x-circle" aria-hidden="true"></i>
+                                                        <span>Belum Layak</span>
+                                                    </span>
+                                                @endif
                                             </div>
-                                        </div>
-                                    @endif
+                                        </li>
+                                    @endforeach
+                                </ul>
+
+                                @if($latestPeriode)
+                                    <div class="bento-card-footer">
+                                        <span style="font-size: var(--font-size-xs); color: var(--color-ink-muted);">
+                                            Menampilkan 5 skor tertinggi
+                                        </span>
+                                        <a href="{{ route('hasil.detail', $latestPeriode->id_periode_kurasi) }}" class="bento-footer-link">
+                                            <span>Lihat Rincian Lengkap</span>
+                                            <i data-lucide="arrow-right" class="lucide-sm" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                @endif
+                            @else
+                                <div class="empty-state-box">
+                                    <span class="empty-state-icon" aria-hidden="true">
+                                        <i data-lucide="inbox"></i>
+                                    </span>
+                                    <h3 class="empty-state-title">Belum Ada Periode Selesai</h3>
+                                    <p class="empty-state-desc">
+                                        Peringkat produk terbaik akan tampil otomatis setelah kurator menyelesaikan penilaian pada suatu periode.
+                                    </p>
+                                    <a href="{{ route('admin.kurasi.index') }}" class="btn-institutional btn-institutional--secondary mt-1">
+                                        <span>Buka Periode Kurasi</span>
+                                    </a>
                                 </div>
-                            </div>
+                            @endif
                         </div>
 
-                        <!-- Chart Tren 5 Periode -->
-                        <div class="col-md-6 mb-4">
-                            <div class="card h-100 shadow-sm border-0">
-                                <div class="card-header bg-white font-weight-bold">
-                                    <i data-lucide="bar-chart-3" class="text-primary mr-2"></i> Tren 5 Periode Terakhir (Layak Retail)
+                        {{-- Kolom Kanan: Bobot Kriteria AHP Aktif --}}
+                        <div class="bento-card">
+                            <div class="bento-card-header">
+                                <div>
+                                    <h2 class="bento-card-title">Bobot Prioritas Kriteria</h2>
+                                    <p class="bento-card-subtitle">Prioritas tertinggi ke terendah</p>
                                 </div>
-                                <div class="card-body d-flex align-items-center justify-content-center">
-                                    @if(count($trendData) > 0)
-                                        <div style="position: relative; height: 300px; width: 100%;">
-                                            <canvas id="trendLineChart"></canvas>
-                                        </div>
-                                    @else
-                                        <div class="text-muted text-center py-5">
-                                            <i data-lucide="trending-down" class="text-secondary d-block mb-3"
-                                                style="width: 48px; height: 48px; margin: 0 auto;"></i>
-                                            Belum ada kurasi yang berjalan sebelumnya.
-                                        </div>
-                                    @endif
-                                </div>
+                                <a href="{{ route('admin.bobot.index') }}" class="bento-pill-tag">
+                                    Atur Bobot
+                                </a>
+                            </div>
+
+                            @php
+                                $sortedBobots = collect($kriteriaBobots)
+                                    ->map(function ($k) {
+                                        return (object) [
+                                            'nama' => $k->nama_kriteria,
+                                            'persen' => $k->bobot_prioritas ? round((float) $k->bobot_prioritas * 100, 1) : 0,
+                                        ];
+                                    })
+                                    ->sortByDesc('persen')
+                                    ->values();
+                                $maxPersen = max($sortedBobots->max('persen') ?? 0, 1);
+                                $hasBobotValue = ($sortedBobots->sum('persen') ?? 0) > 0;
+                            @endphp
+
+                            <div class="bento-card-body">
+                                @if($sortedBobots->count() > 0 && $hasBobotValue)
+                                    <ul class="ahp-bar-list">
+                                        @foreach($sortedBobots as $idx => $item)
+                                            @php $barWidth = min(100, round(($item->persen / $maxPersen) * 100, 1)); @endphp
+                                            <li class="ahp-bar-item">
+                                                <div class="ahp-bar-header">
+                                                    <span class="ahp-bar-name">{{ $item->nama }}</span>
+                                                    <span class="ahp-bar-pct">{{ number_format($item->persen, 1) }}%</span>
+                                                </div>
+                                                <div class="ahp-bar-track" role="progressbar" aria-label="Bobot {{ $item->nama }}" aria-valuenow="{{ $item->persen }}" aria-valuemin="0" aria-valuemax="100">
+                                                    <div class="ahp-bar-fill {{ $idx < 2 ? 'ahp-bar-fill--top' : '' }}" style="width: {{ $barWidth }}%;"></div>
+                                                </div>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                @else
+                                    <div class="empty-state-box">
+                                        <span class="empty-state-icon" aria-hidden="true">
+                                            <i data-lucide="scale"></i>
+                                        </span>
+                                        <h3 class="empty-state-title">Bobot Kriteria Belum Ditetapkan</h3>
+                                        <p class="empty-state-desc">
+                                            Bandingkan tingkat kepentingan antar kriteria hingga penilaian dinyatakan konsisten.
+                                        </p>
+                                    </div>
+                                @endif
                             </div>
                         </div>
-                    </div>
-
+                    </section>
                 </div>
             </main>
         </div>
@@ -229,103 +293,77 @@
 @push('scripts')
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            // 1. PIE CHART BOBOT KRITERIA
-            const kriteriaLabels = {!! json_encode($kriteriaBobots->pluck('nama_kriteria')) !!};
-            let kriteriaBobot = {!! json_encode($kriteriaBobots->map(function ($k) {
-                return $k->bobot_prioritas ? (float) $k->bobot_prioritas * 100 : 0; 
-            })) !!};
-
-            const totalBobot = kriteriaBobot.reduce((a, b) => a + b, 0);
-
-            let backgroundColors = [
-                '#0d6efd', '#6610f2', '#6f42c1', '#d63384', '#dc3545',
-                '#fd7e14', '#ffc107', '#198754', '#20c997', '#0dcaf0'
-            ];
-
-            if (totalBobot === 0 && kriteriaLabels.length > 0) {
-                kriteriaBobot = kriteriaBobot.map(() => 100 / kriteriaLabels.length);
-                backgroundColors = kriteriaLabels.map(() => '#e9ecef');
-            }
-
-            const ctxPie = document.getElementById('kriteriaPieChart');
-            if (ctxPie) {
-                new Chart(ctxPie, {
-                    type: 'doughnut',
-                    data: {
-                        labels: kriteriaLabels,
-                        datasets: [{
-                            data: kriteriaBobot,
-                            backgroundColor: backgroundColors,
-                            borderWidth: 1
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: {
-                                position: 'bottom',
-                                padding: 25,
-                                labels: { font: { size: 11 } }
-                            },
-                            tooltip: {
-                                callbacks: {
-                                    label: function (context) {
-                                        let label = context.label || '';
-                                        if (label) label += ': ';
-                                        if (totalBobot === 0) label += '0%';
-                                        else label += Math.round(context.raw * 100) / 100 + '%';
-                                        return label;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                });
-            }
-
-            // 2. LINE CHART TREN
             @if(count($trendData) > 0)
                 const trendLabels = {!! json_encode($trendData->pluck('nama_periode')) !!};
                 const trendValues = {!! json_encode($trendData->pluck('jumlah_layak')) !!};
 
-                const ctxLine = document.getElementById('trendLineChart');
-                if (ctxLine) {
-                    new Chart(ctxLine, {
-                        type: 'line',
+                const ctxTrend = document.getElementById('trendBarChart');
+                if (ctxTrend && typeof Chart !== 'undefined') {
+                    new Chart(ctxTrend, {
+                        type: 'bar',
                         data: {
                             labels: trendLabels,
                             datasets: [{
                                 label: 'Produk Layak Retail',
                                 data: trendValues,
-                                borderColor: '#198754',
-                                backgroundColor: 'rgba(25, 135, 84, 0.1)',
-                                borderWidth: 2,
-                                fill: true,
-                                tension: 0.4,
-                                pointBackgroundColor: '#198754',
-                                pointBorderColor: '#fff',
-                                pointHoverBackgroundColor: '#fff',
-                                pointHoverBorderColor: '#198754',
-                                pointRadius: 4,
-                                pointHoverRadius: 6
+                                backgroundColor: '#6E8EC9',
+                                hoverBackgroundColor: '#2E60C2',
+                                borderRadius: 999,
+                                borderSkipped: false,
+                                maxBarThickness: 28
                             }]
                         },
                         options: {
                             responsive: true,
                             maintainAspectRatio: false,
                             scales: {
+                                x: {
+                                    grid: { display: false },
+                                    border: { display: false },
+                                    ticks: {
+                                        color: '#4E535C',
+                                        font: {
+                                            family: "'Poppins', sans-serif",
+                                            size: 12,
+                                            weight: '500'
+                                        }
+                                    }
+                                },
                                 y: {
                                     beginAtZero: true,
-                                    ticks: { stepSize: 1 }
+                                    border: { display: false },
+                                    grid: {
+                                        color: 'rgba(28, 32, 38, 0.06)'
+                                    },
+                                    ticks: {
+                                        stepSize: 1,
+                                        precision: 0,
+                                        color: '#5D626B',
+                                        font: {
+                                            family: "'Poppins', sans-serif",
+                                            size: 12
+                                        }
+                                    }
                                 }
                             },
                             plugins: {
                                 legend: { display: false },
                                 tooltip: {
+                                    backgroundColor: '#222427',
+                                    titleFont: {
+                                        family: "'Poppins', sans-serif",
+                                        size: 13,
+                                        weight: '600'
+                                    },
+                                    bodyFont: {
+                                        family: "'Poppins', sans-serif",
+                                        size: 13
+                                    },
+                                    padding: 12,
+                                    cornerRadius: 12,
                                     callbacks: {
-                                        label: function(context) {
-                                            return context.raw + ' Produk Layak';
+                                        label: function (context) {
+                                            return context.raw + ' Produk Layak Retail';
                                         }
                                     }
                                 }
@@ -334,8 +372,6 @@
                     });
                 }
             @endif
-
-
         });
     </script>
 @endpush

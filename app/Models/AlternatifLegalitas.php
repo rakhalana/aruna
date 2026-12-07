@@ -28,6 +28,14 @@ class AlternatifLegalitas extends Model
         'updated_at'
     ];
 
+    protected $casts = [
+        'is_nib' => 'boolean',
+        'is_bpom' => 'boolean',
+        'is_sp_pirt' => 'boolean',
+        'is_sertifikat_halal' => 'boolean',
+        'lolos_filter' => 'boolean',
+    ];
+
     // Relasi balik ke produk alternatif pemilik berkas legalitas
     public function alternatif()
     {

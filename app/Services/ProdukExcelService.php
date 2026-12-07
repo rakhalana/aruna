@@ -4,13 +4,18 @@ namespace App\Services;
 
 use App\Models\Alternatif;
 use App\Models\AlternatifLegalitas;
-use Illuminate\Support\Facades\Storage;
+use App\Models\PeriodeAlternatif;
+use App\Models\PeriodeKurasi;
 use Illuminate\Support\Facades\DB;
-use PhpOffice\PhpSpreadsheet\Spreadsheet;
-use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use League\Flysystem\AwsS3V3\AwsS3V3Adapter;
 use PhpOffice\PhpSpreadsheet\IOFactory;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Worksheet\MemoryDrawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Table;
 use PhpOffice\PhpSpreadsheet\Worksheet\Table\TableStyle;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 /**
  * Class ProdukExcelService
@@ -99,199 +104,456 @@ class ProdukExcelService
 
     /**
      * Memproses file Excel dan mengimpor datanya.
+     *
+     * @return array{created: int, updated: int, total: int}
      */
-    public function importData($filePath)
+    public function importData($filePath): array
     {
         $spreadsheet = IOFactory::load($filePath);
 
-        DB::beginTransaction();
-        try {
-            // Memproses Sheet 1: Detail Produk
-            $sheet1 = $spreadsheet->getSheetByName('Detail Produk');
-            if (!$sheet1) {
-                throw new \Exception('Sheet "Detail Produk" tidak ditemukan.');
+        $sheet1 = $spreadsheet->getSheetByName('Detail Produk');
+        if (!$sheet1) {
+            throw new \Exception('Sheet "Detail Produk" tidak ditemukan.');
+        }
+
+        // Memetakan koordinat gambar pada kolom E di Sheet 1 berdasarkan nomor baris
+        $rowImages = [];
+        foreach ($sheet1->getDrawingCollection() as $drawing) {
+            $coordinate = $drawing->getCoordinates();
+            if (preg_match('/^E(\d+)$/', $coordinate, $matches)) {
+                $rowImages[(int) $matches[1]] = $drawing;
+            }
+        }
+
+        $rows1 = $sheet1->toArray();
+        array_shift($rows1);
+
+        $disk = Alternatif::mediaDisk();
+        $nowTimestamp = time();
+        $parsedProducts = [];
+        $pendingUploads = [];
+
+        $excelRowIndex = 2;
+        foreach ($rows1 as $row) {
+            if (empty($row[0]) || empty($row[1])) {
+                $excelRowIndex++;
+                continue;
             }
 
-            // Mengambil semua objek gambar/foto produk dari Sheet 1 (Memetakan cell koordinat ke baris)
-            $drawings = $sheet1->getDrawingCollection();
-            $rowImages = [];
-            foreach ($drawings as $drawing) {
-                $coordinate = $drawing->getCoordinates();
-                if (preg_match('/^E(\d+)$/', $coordinate, $matches)) {
-                    $rowImages[$matches[1]] = $drawing;
+            $namaProduk = trim((string) $row[0]);
+            $brand = trim((string) $row[1]);
+            $key = $this->productKey($namaProduk, $brand);
+
+            $itemData = [
+                'nama_produk' => $namaProduk,
+                'nama_brand_umkm' => $brand,
+                'nama_pemilik' => trim((string) ($row[2] ?? '')),
+                'deskripsi_produk' => $row[3] ?? null,
+                'foto_produk' => null,
+            ];
+
+            if (isset($rowImages[$excelRowIndex])) {
+                $extracted = $this->extractDrawingImage($rowImages[$excelRowIndex]);
+                if ($extracted !== null) {
+                    $path = 'produk/import_' . $nowTimestamp . '_' . Str::uuid()->toString() . '.' . $extracted['extension'];
+                    $itemData['foto_produk'] = $path;
+                    $pendingUploads[$key] = [
+                        'path' => $path,
+                        'contents' => $extracted['contents'],
+                    ];
                 }
             }
 
-            $rows1 = $sheet1->toArray();
-            $header1 = array_shift($rows1);
+            $parsedProducts[$key] = $itemData;
+            $excelRowIndex++;
+        }
 
-            $excelRowIndex = 2;
-            foreach ($rows1 as $row) {
+        // Memproses Sheet 2: Legalitas ke dalam peta memori sebelum menyentuh database
+        $legalitasByKey = [];
+        $sheet2 = $spreadsheet->getSheetByName('Legalitas');
+        if ($sheet2) {
+            $rows2 = $sheet2->toArray();
+            array_shift($rows2);
+
+            foreach ($rows2 as $row) {
                 if (empty($row[0]) || empty($row[1])) {
-                    $excelRowIndex++;
                     continue;
                 }
 
-                $nama_produk = trim($row[0]);
-                $brand = trim($row[1]);
-                $pemilik = $row[2] ?? '';
-                $deskripsi = $row[3] ?? null;
+                $hasLegalitasData = false;
+                for ($i = 2; $i <= 10; $i++) {
+                    if (isset($row[$i]) && trim((string) $row[$i]) !== '') {
+                        $hasLegalitasData = true;
+                        break;
+                    }
+                }
 
-                $produk = Alternatif::where('nama_produk', $nama_produk)
-                    ->where('nama_brand_umkm', $brand)
-                    ->first();
+                if (!$hasLegalitasData) {
+                    continue;
+                }
 
-                $updateData = [
-                    'nama_pemilik' => $pemilik,
-                    'deskripsi_produk' => $deskripsi,
+                $key = $this->productKey(trim((string) $row[0]), trim((string) $row[1]));
+                $legalitasByKey[$key] = $this->parseLegalitasRow($row);
+            }
+        }
+
+        // Bebaskan memori objek Spreadsheet sebelum mengunggah media dan menulis ke DB
+        $spreadsheet->disconnectWorksheets();
+        unset($spreadsheet, $sheet1, $sheet2, $rowImages, $rows1, $rows2);
+
+        $uploadsList = array_values($pendingUploads);
+        $uploadedPaths = array_column($uploadsList, 'path');
+
+        // Unggah foto produk sebelum membuka transaksi DB agar koneksi DB tidak tertahan lama
+        $this->uploadBatch($disk, $uploadsList);
+
+        $now = now();
+        $createdCount = 0;
+        $updatedCount = 0;
+        $oldPhotosToDelete = [];
+
+        DB::beginTransaction();
+        try {
+            $existingMap = Alternatif::with('legalitas')
+                ->get()
+                ->keyBy(fn ($item) => $this->productKey(trim((string) $item->nama_produk), trim((string) $item->nama_brand_umkm)));
+
+            $newProductRows = [];
+            $newProductKeys = [];
+            $syncedLegalitasById = [];
+
+            foreach ($parsedProducts as $key => $item) {
+                $existing = $existingMap->get($key);
+
+                if (!$existing) {
+                    $hasLegalitas = isset($legalitasByKey[$key]);
+                    $newProductRows[] = [
+                        'nama_produk' => $item['nama_produk'],
+                        'nama_brand_umkm' => $item['nama_brand_umkm'],
+                        'nama_pemilik' => $item['nama_pemilik'],
+                        'deskripsi_produk' => $item['deskripsi_produk'],
+                        'foto_produk' => $item['foto_produk'],
+                        'is_aktif' => $hasLegalitas,
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ];
+                    $newProductKeys[] = $key;
+                    $createdCount++;
+                    continue;
+                }
+
+                $updateFields = [
+                    'nama_pemilik' => $item['nama_pemilik'],
+                    'deskripsi_produk' => $item['deskripsi_produk'],
                 ];
 
-                // Memproses ekstraksi file gambar produk dari cell Excel jika ada
-                if (isset($rowImages[$excelRowIndex])) {
-                    $drawing = $rowImages[$excelRowIndex];
-                    $imageContents = '';
-                    $extension = '';
+                if ($item['foto_produk'] !== null) {
+                    if ($existing->foto_produk) {
+                        $oldPhotosToDelete[] = $existing->foto_produk;
+                    }
+                    $updateFields['foto_produk'] = $item['foto_produk'];
+                }
 
-                    // Ekstraksi gambar tipe MemoryDrawing
-                    if ($drawing instanceof \PhpOffice\PhpSpreadsheet\Worksheet\MemoryDrawing) {
-                        ob_start();
-                        call_user_func($drawing->getRenderingFunction(), $drawing->getImageResource());
-                        $imageContents = ob_get_contents();
-                        ob_end_clean();
-                        $extension = 'png';
+                if (isset($legalitasByKey[$key])) {
+                    $updateFields['is_aktif'] = true;
+                    $legalitasData = $legalitasByKey[$key];
+
+                    if ($existing->legalitas) {
+                        $existing->legalitas->update($legalitasData);
                     } else {
-                        // Ekstraksi gambar tipe file biasa di dalam struktur zip xlsx
-                        $zipReader = fopen($drawing->getPath(), 'r');
-                        while (!feof($zipReader)) {
-                            $imageContents .= fread($zipReader, 1024);
-                        }
-                        fclose($zipReader);
-                        $extension = $drawing->getExtension();
+                        AlternatifLegalitas::create(array_merge(
+                            ['id_alternatif' => $existing->id_alternatif],
+                            $legalitasData
+                        ));
                     }
 
-                    if ($imageContents) {
-                        $filename = 'import_' . time() . '_' . uniqid() . '.' . $extension;
-                        $path = 'produk/' . $filename;
-                        
-                        if ($produk && $produk->foto_produk) {
-                            Storage::disk('supabase')->delete($produk->foto_produk);
-                        }
-                        
-                        Storage::disk('supabase')->put($path, $imageContents);
-                        $updateData['foto_produk'] = $path;
-                    }
+                    $syncedLegalitasById[$existing->id_alternatif] = (bool) $legalitasData['lolos_filter'];
+                } elseif (!$existing->legalitas) {
+                    AlternatifLegalitas::create(['id_alternatif' => $existing->id_alternatif]);
                 }
 
-                if (!$produk) {
-                    $updateData['nama_produk'] = $nama_produk;
-                    $updateData['nama_brand_umkm'] = $brand;
-                    $updateData['is_aktif'] = false;
-                    $produk = Alternatif::create($updateData);
-                } else {
-                    $produk->update($updateData);
-                }
-
-                if (!$produk->legalitas) {
-                    AlternatifLegalitas::create([
-                        'id_alternatif' => $produk->id_alternatif,
-                    ]);
-                }
-                
-                $excelRowIndex++;
+                $existing->update($updateFields);
+                $updatedCount++;
             }
 
-            // Memproses Sheet 2: Legalitas
-            $sheet2 = $spreadsheet->getSheetByName('Legalitas');
-            if ($sheet1) {
-                if ($sheet2) {
-                    $rows2 = $sheet2->toArray();
-                    $header2 = array_shift($rows2);
+            // Sisipkan produk baru secara massal lalu ambil ID-nya untuk insert legalitas massal
+            if (!empty($newProductRows)) {
+                foreach (array_chunk($newProductRows, 200) as $chunk) {
+                    DB::table('alternatif')->insert($chunk);
+                }
 
-                    foreach ($rows2 as $row) {
-                        if (empty($row[0]) || empty($row[1])) continue;
+                $insertedNames = array_values(array_unique(array_column($newProductRows, 'nama_produk')));
+                $insertedProducts = Alternatif::whereIn('nama_produk', $insertedNames)
+                    ->orderBy('id_alternatif', 'desc')
+                    ->get();
 
-                        // Memeriksa apakah terdapat data legalitas yang diisi di kolom C sampai K
-                        $hasLegalitasData = false;
-                        for ($i = 2; $i <= 10; $i++) {
-                            if (isset($row[$i]) && trim($row[$i]) !== '') {
-                                $hasLegalitasData = true;
-                                break;
-                            }
-                        }
+                $insertedByKey = [];
+                foreach ($insertedProducts as $inserted) {
+                    $k = $this->productKey(trim((string) $inserted->nama_produk), trim((string) $inserted->nama_brand_umkm));
+                    if (!isset($insertedByKey[$k])) {
+                        $insertedByKey[$k] = $inserted;
+                    }
+                }
 
-                        if (!$hasLegalitasData) continue;
+                $newLegalitasRows = [];
+                foreach ($newProductKeys as $key) {
+                    $inserted = $insertedByKey[$key] ?? null;
+                    if (!$inserted) {
+                        continue;
+                    }
 
-                        $nama_produk = trim($row[0]);
-                        $brand = trim($row[1]);
+                    $legalitasData = $legalitasByKey[$key] ?? [
+                        'is_nib' => false,
+                        'no_nib' => null,
+                        'is_bpom' => false,
+                        'no_bpom' => null,
+                        'is_sp_pirt' => false,
+                        'no_sp_pirt' => null,
+                        'is_sertifikat_halal' => false,
+                        'no_sertifikat_halal' => null,
+                        'lolos_filter' => false,
+                        'keterangan' => null,
+                    ];
 
-                        $produk = Alternatif::where('nama_produk', $nama_produk)
-                            ->where('nama_brand_umkm', $brand)
-                            ->first();
+                    $newLegalitasRows[] = array_merge($legalitasData, [
+                        'id_alternatif' => $inserted->id_alternatif,
+                        'updated_at' => $now,
+                    ]);
+                }
 
-                        if ($produk) {
-                            $legalitas = $produk->legalitas;
-                            
-                            $is_nib = (strtolower(trim($row[2] ?? '')) === 'ya' || trim($row[2] ?? '') == '1');
-                            $no_nib = trim($row[3] ?? '') ?: null;
-                            
-                            $is_bpom = (strtolower(trim($row[4] ?? '')) === 'ya' || trim($row[4] ?? '') == '1');
-                            $no_bpom_raw = trim($row[5] ?? '');
-                            
-                            $is_pirt = (strtolower(trim($row[6] ?? '')) === 'ya' || trim($row[6] ?? '') == '1');
-                            $no_pirt_raw = trim($row[7] ?? '');
-                            
-                            $is_halal = (strtolower(trim($row[8] ?? '')) === 'ya' || trim($row[8] ?? '') == '1');
-                            $no_halal_raw = trim($row[9] ?? '');
-                            
-                            $keterangan = trim($row[10] ?? '') ?: null;
+                foreach (array_chunk($newLegalitasRows, 200) as $chunk) {
+                    DB::table('alternatif_legalitas')->insert($chunk);
+                }
+            }
 
-                            $updateData = [
-                                'is_nib' => $is_nib,
-                                'no_nib' => $no_nib,
-                                'is_bpom' => $is_bpom,
-                                'is_sp_pirt' => $is_pirt,
-                                'is_sertifikat_halal' => $is_halal,
-                                'keterangan' => $keterangan,
-                            ];
+            // Tangani baris Sheet 2 yang produknya sudah ada di DB tetapi tidak tercantum di Sheet 1
+            foreach ($legalitasByKey as $key => $legalitasData) {
+                if (isset($parsedProducts[$key])) {
+                    continue;
+                }
 
-                            // Formatting BPOM
-                            if ($is_bpom && $no_bpom_raw) {
-                                $updateData['no_bpom'] = $no_bpom_raw;
-                            } else {
-                                $updateData['no_bpom'] = null;
-                            }
+                $existing = $existingMap->get($key);
+                if (!$existing) {
+                    continue;
+                }
 
-                            // Formatting Halal (menambahkan prefiks ID)
-                            if ($is_halal && $no_halal_raw) {
-                                $updateData['no_sertifikat_halal'] = 'ID' . $no_halal_raw;
-                            } else {
-                                $updateData['no_sertifikat_halal'] = $no_halal_raw ?: null;
-                            }
+                if ($existing->legalitas) {
+                    $existing->legalitas->update($legalitasData);
+                } else {
+                    AlternatifLegalitas::create(array_merge(
+                        ['id_alternatif' => $existing->id_alternatif],
+                        $legalitasData
+                    ));
+                }
 
-                            // Formatting SP-PIRT (memisahkan digit ke format XXXXXXXXXXXXX-XX jika panjang input tepat 15 digit)
-                            if ($is_pirt && strlen($no_pirt_raw) === 15) {
-                                $updateData['no_sp_pirt'] = substr($no_pirt_raw, 0, 13) . '-' . substr($no_pirt_raw, 13, 2);
-                            } elseif ($is_pirt && $no_pirt_raw) {
-                                $updateData['no_sp_pirt'] = $no_pirt_raw;
-                            } else {
-                                $updateData['no_sp_pirt'] = null;
-                            }
+                $existing->update(['is_aktif' => true]);
+                $syncedLegalitasById[$existing->id_alternatif] = (bool) $legalitasData['lolos_filter'];
+                $updatedCount++;
+            }
 
-                            // Menghitung status kelolosan legalitas otomatis
-                            $lolos = $is_nib && $is_halal && ($is_bpom || $is_pirt);
-                            $updateData['lolos_filter'] = $lolos;
+            // Sinkronkan status kelolosan legalitas pada periode kurasi yang masih berstatus 'belum'
+            if (!empty($syncedLegalitasById)) {
+                $pendingPeriodeIds = PeriodeKurasi::where('status_kurasi', 'belum')->pluck('id_periode_kurasi');
+                if ($pendingPeriodeIds->isNotEmpty()) {
+                    $lolosIds = array_keys(array_filter($syncedLegalitasById, fn ($v) => $v === true));
+                    $gagalIds = array_keys(array_filter($syncedLegalitasById, fn ($v) => $v === false));
 
-                            $legalitas->update($updateData);
-                            $produk->update(['is_aktif' => true]);
-                        }
+                    if (!empty($lolosIds)) {
+                        PeriodeAlternatif::whereIn('id_periode_kurasi', $pendingPeriodeIds)
+                            ->whereIn('id_alternatif', $lolosIds)
+                            ->update(['status_lolos_legalitas' => true]);
+                    }
+                    if (!empty($gagalIds)) {
+                        PeriodeAlternatif::whereIn('id_periode_kurasi', $pendingPeriodeIds)
+                            ->whereIn('id_alternatif', $gagalIds)
+                            ->update(['status_lolos_legalitas' => false]);
                     }
                 }
             }
 
             DB::commit();
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             DB::rollback();
+            $this->deletePhotos($disk, $uploadedPaths);
             throw $e;
+        }
+
+        if (!empty($oldPhotosToDelete)) {
+            $this->deletePhotos($disk, $oldPhotosToDelete);
+        }
+
+        return [
+            'created' => $createdCount,
+            'updated' => $updatedCount,
+            'total' => $createdCount + $updatedCount,
+        ];
+    }
+
+    private function productKey(string $namaProduk, string $brand): string
+    {
+        return $namaProduk . "\0" . $brand;
+    }
+
+    /**
+     * Mengekstrak konten biner dan ekstensi aman dari objek gambar PhpSpreadsheet.
+     *
+     * @return array{contents: string, extension: string}|null
+     */
+    private function extractDrawingImage($drawing): ?array
+    {
+        $imageContents = '';
+        $extension = '';
+
+        if ($drawing instanceof MemoryDrawing) {
+            ob_start();
+            call_user_func($drawing->getRenderingFunction(), $drawing->getImageResource());
+            $imageContents = (string) ob_get_clean();
+            $extension = 'png';
+        } else {
+            $zipReader = @fopen($drawing->getPath(), 'r');
+            if (!$zipReader) {
+                return null;
+            }
+            while (!feof($zipReader)) {
+                $imageContents .= fread($zipReader, 8192);
+            }
+            fclose($zipReader);
+            $extension = (string) $drawing->getExtension();
+        }
+
+        if ($imageContents === '') {
+            return null;
+        }
+
+        $safeExtension = preg_replace('/[^a-z0-9]/', '', strtolower($extension)) ?: 'png';
+
+        return [
+            'contents' => $imageContents,
+            'extension' => $safeExtension,
+        ];
+    }
+
+    /**
+     * Memetakan baris Sheet 2 (Legalitas) menjadi atribut tabel alternatif_legalitas.
+     */
+    private function parseLegalitasRow(array $row): array
+    {
+        $isNib = $this->parseYesFlag($row[2] ?? null);
+        $noNib = trim((string) ($row[3] ?? '')) ?: null;
+
+        $isBpom = $this->parseYesFlag($row[4] ?? null);
+        $noBpomRaw = trim((string) ($row[5] ?? ''));
+
+        $isPirt = $this->parseYesFlag($row[6] ?? null);
+        $noPirtRaw = trim((string) ($row[7] ?? ''));
+
+        $isHalal = $this->parseYesFlag($row[8] ?? null);
+        $noHalalRaw = trim((string) ($row[9] ?? ''));
+
+        $keterangan = trim((string) ($row[10] ?? '')) ?: null;
+
+        $noBpom = ($isBpom && $noBpomRaw !== '') ? $noBpomRaw : null;
+
+        if ($isHalal && $noHalalRaw !== '') {
+            $cleanHalal = preg_replace('/^ID/i', '', $noHalalRaw);
+            $noHalal = 'ID' . $cleanHalal;
+        } else {
+            $noHalal = $noHalalRaw !== '' ? $noHalalRaw : null;
+        }
+
+        if ($isPirt && strlen($noPirtRaw) === 15) {
+            $noPirt = substr($noPirtRaw, 0, 13) . '-' . substr($noPirtRaw, 13, 2);
+        } elseif ($isPirt && $noPirtRaw !== '') {
+            $noPirt = $noPirtRaw;
+        } else {
+            $noPirt = null;
+        }
+
+        return [
+            'is_nib' => $isNib,
+            'no_nib' => $noNib,
+            'is_bpom' => $isBpom,
+            'no_bpom' => $noBpom,
+            'is_sp_pirt' => $isPirt,
+            'no_sp_pirt' => $noPirt,
+            'is_sertifikat_halal' => $isHalal,
+            'no_sertifikat_halal' => $noHalal,
+            'lolos_filter' => $isNib && $isHalal && ($isBpom || $isPirt),
+            'keterangan' => $keterangan,
+        ];
+    }
+
+    private function parseYesFlag($value): bool
+    {
+        $normalized = strtolower(trim((string) ($value ?? '')));
+
+        return $normalized === 'ya' || $normalized === '1';
+    }
+
+    /**
+     * Mengunggah daftar gambar secara paralel pada S3/Neon atau sekuensial pada disk lokal.
+     */
+    private function uploadBatch(string $diskName, array $uploads): void
+    {
+        if (empty($uploads)) {
+            return;
+        }
+
+        $storage = Storage::disk($diskName);
+        $adapter = method_exists($storage, 'getAdapter') ? $storage->getAdapter() : null;
+
+        if ($adapter instanceof AwsS3V3Adapter && method_exists($storage, 'getClient')) {
+            $client = $storage->getClient();
+            $bucket = (string) config("filesystems.disks.{$diskName}.bucket");
+            $aclOption = config("filesystems.disks.{$diskName}.options.ACL");
+            $finfo = new \finfo(FILEINFO_MIME_TYPE);
+
+            $commands = [];
+            foreach ($uploads as $item) {
+                $mime = $finfo->buffer($item['contents']) ?: 'application/octet-stream';
+                $params = [
+                    'Bucket' => $bucket,
+                    'Key' => $item['path'],
+                    'Body' => $item['contents'],
+                    'ContentType' => $mime,
+                ];
+                if (is_string($aclOption) && $aclOption !== '') {
+                    $params['ACL'] = $aclOption;
+                }
+                $commands[] = $client->getCommand('PutObject', $params);
+            }
+
+            $errors = [];
+            \Aws\CommandPool::batch($client, $commands, [
+                'concurrency' => 10,
+                'rejected' => function ($reason) use (&$errors) {
+                    $errors[] = $reason instanceof \Throwable ? $reason->getMessage() : (string) $reason;
+                },
+            ]);
+
+            if (!empty($errors)) {
+                throw new \RuntimeException('Gagal mengunggah foto produk ke penyimpanan: ' . $errors[0]);
+            }
+
+            return;
+        }
+
+        foreach ($uploads as $item) {
+            $storage->put($item['path'], $item['contents']);
+        }
+    }
+
+    private function deletePhotos(string $diskName, array $paths): void
+    {
+        $paths = array_values(array_filter(array_unique($paths)));
+        if (empty($paths)) {
+            return;
+        }
+
+        try {
+            Storage::disk($diskName)->delete($paths);
+        } catch (\Throwable $e) {
+            // Abaikan kegagalan hapus foto lama agar transaksi utama tidak terganggu
         }
     }
 }

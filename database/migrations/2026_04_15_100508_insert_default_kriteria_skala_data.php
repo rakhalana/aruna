@@ -81,9 +81,7 @@ return new class extends Migration {
 
     public function down(): void
     {
-        // Mengosongkan isi tabel kriteria_skala dengan mengabaikan foreign key constraints sementara
-        \Illuminate\Support\Facades\Schema::disableForeignKeyConstraints();
-        DB::table('kriteria_skala')->truncate();
-        \Illuminate\Support\Facades\Schema::enableForeignKeyConstraints();
+        // Menghapus data skala default secara aman untuk MySQL maupun PostgreSQL (Neon)
+        DB::table('kriteria_skala')->whereIn('id_kriteria', range(1, 9))->delete();
     }
 };

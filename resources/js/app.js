@@ -1,91 +1,126 @@
 import './bootstrap';
 import { createIcons, icons } from 'lucide';
 
+function refreshLucideIcons() {
+    createIcons({ icons });
+}
+
 document.addEventListener('DOMContentLoaded', function () {
     // Initialize Lucide Icons
-    createIcons({ icons });
-    window.lucide = { createIcons, icons };
+    refreshLucideIcons();
+    window.lucide = {
+        createIcons: (opts = {}) => createIcons({ icons, ...opts }),
+        icons,
+    };
 
-    // Sidebar Toggle Logic — Desktop only (lg: ≥992px)
-    // Tablet (md: 768–991px) is auto-minimized via CSS, no JS needed
+    // Desktop Sidebar Toggle (>= 992px only)
     const sidebarToggle = document.getElementById('sidebarToggle');
+    const syncDesktopToggleState = () => {
+        if (!sidebarToggle) return;
+        const isMinimized = document.documentElement.classList.contains('sidebar-minimized');
+        sidebarToggle.setAttribute('aria-expanded', String(!isMinimized));
+        sidebarToggle.setAttribute(
+            'aria-label',
+            isMinimized ? 'Perluas menu navigasi' : 'Kecilkan menu navigasi'
+        );
+
+        const icon = document.getElementById('toggleIcon');
+        if (icon) {
+            icon.setAttribute('data-lucide', isMinimized ? 'panel-left-open' : 'panel-left-close');
+        }
+
+        const label = sidebarToggle.querySelector('.toggle-label');
+        if (label) {
+            label.textContent = isMinimized ? 'Perluas' : 'Kecilkan';
+        }
+
+        refreshLucideIcons();
+    };
+
     if (sidebarToggle) {
+        if (window.innerWidth >= 992) {
+            syncDesktopToggleState();
+        }
+
         sidebarToggle.addEventListener('click', function () {
-            // Only allow manual toggle on desktop
             if (window.innerWidth < 992) return;
 
             const isMinimized = document.documentElement.classList.toggle('sidebar-minimized');
-            localStorage.setItem('sidebar-minimized', isMinimized);
-
-            const icon = document.getElementById('toggleIcon');
-            if (icon) {
-                icon.setAttribute('data-lucide', isMinimized ? 'chevron-right' : 'chevron-left');
-                createIcons({ icons });
-            }
+            localStorage.setItem('sidebar-minimized', String(isMinimized));
+            syncDesktopToggleState();
         });
-
-        // Restore icon on load for desktop
-        if (window.innerWidth >= 992) {
-            const icon = document.getElementById('toggleIcon');
-            if (icon && document.documentElement.classList.contains('sidebar-minimized')) {
-                icon.setAttribute('data-lucide', 'chevron-right');
-                createIcons({ icons });
-            }
-        }
     }
 
-    // Mobile: toggle sidebar via class (smooth CSS translateX, no Bootstrap collapse)
-    const sidebarMenu   = document.getElementById('sidebarMenu');
-    const sidebarClose  = document.getElementById('sidebarClose');
+    // Mobile & Tablet Drawer Sidebar (< 992px)
+    const sidebarMenu = document.getElementById('sidebarMenu');
+    const sidebarClose = document.getElementById('sidebarClose');
     const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+    const navbarToggler = document.querySelector('[data-sidebar-open]');
 
-    function openMobileSidebar() {
+    function openDrawerSidebar() {
         if (!sidebarMenu) return;
         sidebarMenu.classList.add('sidebar-open');
         document.body.style.overflow = 'hidden';
-        // Show backdrop: set display first, then opacity on next frame
+
+        if (navbarToggler) {
+            navbarToggler.setAttribute('aria-expanded', 'true');
+        }
+
         if (sidebarBackdrop) {
             sidebarBackdrop.style.display = 'block';
             requestAnimationFrame(() => sidebarBackdrop.classList.add('backdrop-visible'));
         }
     }
 
-    function closeMobileSidebar() {
-        if (!sidebarMenu) return;
+    function closeDrawerSidebar() {
+        if (!sidebarMenu || !sidebarMenu.classList.contains('sidebar-open')) return;
         sidebarMenu.classList.remove('sidebar-open');
         document.body.style.overflow = '';
+
+        if (navbarToggler) {
+            navbarToggler.setAttribute('aria-expanded', 'false');
+        }
+
         if (sidebarBackdrop) {
             sidebarBackdrop.classList.remove('backdrop-visible');
-            // Hide after transition ends
-            sidebarBackdrop.addEventListener('transitionend', () => {
-                if (!sidebarBackdrop.classList.contains('backdrop-visible')) {
-                    sidebarBackdrop.style.display = 'none';
-                }
-            }, { once: true });
+            sidebarBackdrop.addEventListener(
+                'transitionend',
+                () => {
+                    if (!sidebarBackdrop.classList.contains('backdrop-visible')) {
+                        sidebarBackdrop.style.display = 'none';
+                    }
+                },
+                { once: true }
+            );
         }
     }
 
-    // The navbar hamburger button opens the sidebar on mobile
-    const navbarToggler = document.querySelector('.navbar-toggler[data-target="#sidebarMenu"], [data-sidebar-open]');
     if (navbarToggler) {
-        navbarToggler.addEventListener('click', openMobileSidebar);
+        navbarToggler.addEventListener('click', openDrawerSidebar);
     }
 
-    // Close button inside sidebar
     if (sidebarClose) {
-        sidebarClose.addEventListener('click', closeMobileSidebar);
+        sidebarClose.addEventListener('click', closeDrawerSidebar);
     }
 
-    // Clicking the backdrop also closes
     if (sidebarBackdrop) {
-        sidebarBackdrop.addEventListener('click', closeMobileSidebar);
+        sidebarBackdrop.addEventListener('click', closeDrawerSidebar);
     }
 
-    if (typeof AOS !== 'undefined') {
-        AOS.init();
-    }
-    // ... rest of the code
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closeDrawerSidebar();
+        }
+    });
 
+    window.addEventListener('resize', function () {
+        if (window.innerWidth >= 992) {
+            closeDrawerSidebar();
+            syncDesktopToggleState();
+        }
+    });
+
+    // jQuery Plugins (Select2, DataTables, Mask)
     if (window.jQuery) {
         $('.select2').each(function () {
             $(this).select2({
@@ -103,32 +138,45 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    if (document.querySelector('.default-swiper') && typeof Swiper !== 'undefined') {
-        new Swiper('.default-swiper', {
-            slidesPerView: 1,
-            spaceBetween: 16,
-        });
-    }
-
-    // Password Toggle Logic
+    // Accessible Password Visibility Toggle
     document.addEventListener('click', function (e) {
-        if (e.target.closest('.btn-toggle-password')) {
-            const button = e.target.closest('.btn-toggle-password');
-            const inputGroup = button.closest('.input-group');
-            const input = inputGroup.querySelector('input');
-            const icon = button.querySelector('i');
+        const button = e.target.closest('.btn-toggle-password');
+        if (!button) return;
 
-            if (input.type === 'password') {
-                input.type = 'text';
-                icon.setAttribute('data-lucide', 'eye-off');
-            } else {
-                input.type = 'password';
-                icon.setAttribute('data-lucide', 'eye');
-            }
-            
-            if (window.lucide) {
-                window.lucide.createIcons();
-            }
+        const inputGroup = button.closest('.input-group');
+        const input = inputGroup ? inputGroup.querySelector('input') : null;
+        if (!input) return;
+
+        const isHidden = input.type === 'password';
+        input.type = isHidden ? 'text' : 'password';
+        button.setAttribute('aria-pressed', String(isHidden));
+        button.setAttribute('aria-label', isHidden ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+
+        const iconEl = button.querySelector('i, svg');
+        if (iconEl) {
+            const replacement = document.createElement('i');
+            replacement.setAttribute('data-lucide', isHidden ? 'eye-off' : 'eye');
+            replacement.setAttribute('aria-hidden', 'true');
+            iconEl.replaceWith(replacement);
+            refreshLucideIcons();
         }
+    });
+
+    // Prevent Double-Submit on Forms with [data-submit-loading]
+    document.addEventListener('submit', function (e) {
+        const form = e.target.closest('form[data-submit-loading]');
+        if (!form) return;
+
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (!submitBtn || submitBtn.disabled) return;
+
+        const loadingText = submitBtn.getAttribute('data-loading-text') || 'Memproses...';
+        submitBtn.disabled = true;
+        submitBtn.setAttribute('aria-busy', 'true');
+        submitBtn.innerHTML =
+            '<span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>' +
+            '<span>' +
+            loadingText +
+            '</span>';
     });
 });

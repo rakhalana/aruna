@@ -6,10 +6,10 @@
                 @csrf
                 <div class="modal-header">
                     <h5 class="modal-title">
-                        <i data-lucide="pencil"></i>
-                        Edit Kriteria {{ $item->kode_kriteria }}
+                        <i data-lucide="pencil" aria-hidden="true"></i>
+                        <span>Edit Kriteria {{ $item->kode_kriteria }}</span>
                     </h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
@@ -48,15 +48,18 @@
                                 @endif
                             @endforeach
                         </select>
-                        <small class="text-muted mt-1 d-block">
-                            <i data-lucide="info"></i>
-                            Target nilai adalah nilai "ideal" yang diharapkan untuk produk layak retail.
+                        <small class="text-muted mt-2 d-block">
+                            <i data-lucide="info" class="mr-1" style="width: 14px; vertical-align: middle;" aria-hidden="true"></i>
+                            Target nilai adalah nilai ideal yang diharapkan untuk produk layak retail.
                         </small>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-light" data-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i data-lucide="save" style="width: 16px;" aria-hidden="true"></i>
+                        <span>Simpan Perubahan</span>
+                    </button>
                 </div>
             </form>
         </div>

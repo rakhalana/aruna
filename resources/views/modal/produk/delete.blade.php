@@ -1,23 +1,36 @@
 <!-- Delete Confirmation Modal -->
 <div class="modal fade" id="modalDeleteProduk-{{ $item->id_alternatif }}" tabindex="-1" role="dialog" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content border-0 shadow-lg overflow-hidden">
-            <div class="modal-header bg-white border-bottom-0 pt-4 px-4 justify-content-center">
-                <h5 class="modal-title font-weight-bold text-danger">Konfirmasi Hapus</h5>
+    <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Konfirmasi Hapus</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
+                    <span aria-hidden="true">&times;</span>
+                </button>
             </div>
-            <div class="modal-body text-center px-5 pb-4">
-                <div class="rounded-circle bg-danger-light d-flex align-items-center justify-content-center mx-auto mb-4" style="width: 80px; height: 80px;">
-                    <i data-lucide="alert-triangle" class="text-danger" style="width: 40px; height: 40px;"></i>
+            <div class="modal-body">
+                <div class="d-flex align-items-start" style="gap: 16px;">
+                    <div class="modal-icon-badge modal-icon-badge--danger" aria-hidden="true">
+                        <i data-lucide="alert-triangle"></i>
+                    </div>
+                    <div>
+                        <p class="mb-2 text-dark font-weight-600">
+                            Hapus produk <strong>{{ $item->nama_produk }}</strong>?
+                        </p>
+                        <p class="mb-0 text-muted small">
+                            Tindakan ini akan menghapus permanen seluruh data terkait.
+                        </p>
+                    </div>
                 </div>
-                <h4 class="font-weight-bold text-dark mb-2">Hapus Produk?</h4>
-                <p class="text-muted mb-0">Anda akan menghapus produk <strong>{{ $item->nama_produk }}</strong>.</p>
-                <p class="text-muted small">Tindakan ini akan menghapus permanen seluruh data terkait.</p>
             </div>
-            <div class="modal-footer border-top-0 justify-content-center pb-4 px-4">
-                <button type="button" class="btn btn-light rounded-pill px-4 mr-2" data-dismiss="modal">Batal</button>
-                <form action="{{ route('admin.produk.delete', $item->id_alternatif) }}" method="POST">
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+                <form action="{{ route('admin.produk.delete', $item->id_alternatif) }}" method="POST" class="d-inline">
                     @csrf
-                    <button type="submit" class="btn btn-danger rounded-pill px-4 shadow-sm">Ya, Hapus Permanen</button>
+                    <button type="submit" class="btn btn-danger">
+                        <i data-lucide="trash-2" style="width: 16px;" aria-hidden="true"></i>
+                        <span>Ya, Hapus Permanen</span>
+                    </button>
                 </form>
             </div>
         </div>

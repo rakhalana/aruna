@@ -1,0 +1,410 @@
+// ============================================
+// Bootstrap 4 Token Bridge & Unified Design System
+// Eliminates raw Bootstrap colors (#007bff, #28a745, #ffc107, #f8f9fa)
+// and enforces consistent 4-level radius & >= 4.5:1 WCAG AA contrast
+// ============================================
+
+// 1. Unified Text & Surface Color Utilities
+.text-primary {
+    color: var(--color-primary) !important;
+}
+
+.text-success {
+    color: var(--color-success) !important;
+}
+
+.text-warning {
+    color: var(--color-warning) !important;
+}
+
+.text-danger {
+    color: var(--color-danger) !important;
+}
+
+.text-info {
+    color: var(--color-info) !important;
+}
+
+.text-dark {
+    color: var(--color-ink-primary) !important;
+}
+
+.text-muted,
+.text-secondary {
+    color: var(--color-ink-secondary) !important;
+}
+
+.bg-light {
+    background-color: var(--color-surface-subtle) !important;
+}
+
+.bg-white {
+    background-color: var(--color-surface) !important;
+}
+
+.bg-primary {
+    background-color: var(--color-primary) !important;
+}
+
+.bg-success {
+    background-color: var(--color-success) !important;
+}
+
+.bg-danger {
+    background-color: var(--color-danger) !important;
+}
+
+.bg-warning {
+    background-color: var(--color-warning-bg) !important;
+    color: var(--color-warning) !important;
+}
+
+.border,
+.border-top,
+.border-bottom,
+.border-left,
+.border-right,
+.border-light {
+    border-color: var(--color-border) !important;
+}
+
+.border-primary {
+    border-color: var(--color-primary-border) !important;
+}
+
+.border-success {
+    border-color: var(--color-success-border) !important;
+}
+
+.border-warning {
+    border-color: var(--color-warning-border) !important;
+}
+
+.border-danger {
+    border-color: var(--color-danger-border) !important;
+}
+
+.border-info {
+    border-color: var(--color-info-border) !important;
+}
+
+.progress {
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface-subtle);
+    overflow: hidden;
+
+    .progress-bar {
+        border-radius: var(--radius-pill);
+    }
+}
+
+.shadow-sm {
+    box-shadow: var(--shadow-xs) !important;
+}
+
+// 2. Unified 4-Level Radius Scale
+// Prevents Bootstrap 4 .rounded-lg (4.8px) from clipping 24px Bento cards
+.card,
+.card.rounded-lg,
+.card.rounded {
+    border-radius: var(--radius-lg) !important;
+}
+
+.modal-content,
+.modal-content.rounded-lg,
+.modal-content.rounded {
+    border-radius: var(--radius-lg) !important;
+}
+
+.rounded-lg {
+    border-radius: var(--radius-md) !important;
+}
+
+.rounded {
+    border-radius: var(--radius-sm) !important;
+}
+
+.rounded-pill {
+    border-radius: var(--radius-pill) !important;
+}
+
+// 3. Unified Semantic Badges (Zero Neon Bootstrap Squares)
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    line-height: 1.25;
+    border: 1px solid transparent;
+    vertical-align: middle;
+
+    .lucide {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+.badge-success {
+    background-color: var(--color-success-bg) !important;
+    color: var(--color-success) !important;
+    border-color: var(--color-success-border) !important;
+}
+
+.badge-warning {
+    background-color: var(--color-warning-bg) !important;
+    color: var(--color-warning) !important;
+    border-color: var(--color-warning-border) !important;
+}
+
+.badge-danger {
+    background-color: var(--color-danger-bg) !important;
+    color: var(--color-danger) !important;
+    border-color: var(--color-danger-border) !important;
+}
+
+.badge-primary,
+.badge-info {
+    background-color: var(--color-info-bg) !important;
+    color: var(--color-info) !important;
+    border-color: var(--color-info-border) !important;
+}
+
+.badge-secondary,
+.badge-light {
+    background-color: var(--color-surface-subtle) !important;
+    color: var(--color-ink-secondary) !important;
+    border-color: var(--color-border-strong) !important;
+}
+
+// 4. Unified Pill Buttons (Preserving .btn-link, .close, .btn-collapse-trigger, .btn-toggle-password)
+.btn:not(.btn-link):not(.btn-collapse-trigger):not(.btn-toggle-password) {
+    min-height: 40px;
+    padding: 8px 18px;
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background-color var(--duration-fast) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard),
+        color var(--duration-fast) var(--ease-standard),
+        box-shadow var(--duration-fast) var(--ease-standard);
+
+    &.btn-sm {
+        min-height: 36px;
+        padding: 6px 14px;
+        font-size: var(--font-size-xs);
+    }
+
+    &.btn-block {
+        display: flex;
+        width: 100%;
+    }
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+
+    &:hover,
+    &:focus,
+    &:active {
+        background-color: var(--color-primary-hover) !important;
+        border-color: var(--color-primary-hover) !important;
+        color: #ffffff !important;
+    }
+}
+
+.btn-success {
+    background-color: var(--color-success);
+    border-color: var(--color-success);
+    color: #ffffff;
+
+    &:hover,
+    &:focus,
+    &:active {
+        background-color: var(--color-success-hover) !important;
+        border-color: var(--color-success-hover) !important;
+        color: #ffffff !important;
+    }
+}
+
+.btn-danger {
+    background-color: var(--color-danger);
+    border-color: var(--color-danger);
+    color: #ffffff;
+
+    &:hover,
+    &:focus,
+    &:active {
+        background-color: var(--color-danger-hover) !important;
+        border-color: var(--color-danger-hover) !important;
+        color: #ffffff !important;
+    }
+}
+
+.btn-secondary,
+.btn-light,
+.btn-outline-secondary {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-ink-primary);
+
+    &:hover,
+    &:focus,
+    &:active {
+        background-color: var(--color-surface-subtle) !important;
+        border-color: var(--color-ink-muted) !important;
+        color: var(--color-ink-primary) !important;
+    }
+}
+
+.btn-outline-primary {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-primary-border);
+    color: var(--color-primary);
+
+    &:hover,
+    &:focus,
+    &:active {
+        background-color: var(--color-primary-soft) !important;
+        border-color: var(--color-primary) !important;
+        color: var(--color-primary-hover) !important;
+    }
+}
+
+.btn-outline-danger {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-danger-border);
+    color: var(--color-danger);
+
+    &:hover,
+    &:focus,
+    &:active {
+        background-color: var(--color-danger-bg) !important;
+        border-color: var(--color-danger) !important;
+        color: var(--color-danger) !important;
+    }
+}
+
+// 5. Unified Form Controls & Custom Checkboxes/Radios
+.form-control,
+.custom-select {
+    min-height: 44px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--color-border-strong);
+    background-color: var(--color-surface);
+    color: var(--color-ink-primary);
+    font-size: var(--font-size-sm);
+    padding: 8px 14px;
+    transition: border-color var(--duration-fast) var(--ease-standard),
+        box-shadow var(--duration-fast) var(--ease-standard);
+
+    &::placeholder {
+        color: var(--color-ink-muted);
+        opacity: 1;
+    }
+
+    &:focus {
+        border-color: var(--color-primary);
+        box-shadow: var(--focus-ring);
+        background-color: var(--color-surface);
+        color: var(--color-ink-primary);
+    }
+
+    &:disabled,
+    &[readonly] {
+        background-color: var(--color-surface-subtle);
+        color: var(--color-ink-secondary);
+    }
+}
+
+textarea.form-control {
+    height: auto;
+    min-height: 96px;
+    padding: 12px 14px;
+}
+
+.form-control-sm {
+    min-height: 38px;
+    padding: 6px 12px;
+    font-size: var(--font-size-sm);
+}
+
+.input-group-text {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--color-border-strong);
+    background-color: var(--color-surface-subtle);
+    color: var(--color-ink-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.input-group-sm > .input-group-prepend > .input-group-text,
+.input-group-sm > .input-group-append > .input-group-text {
+    min-height: 38px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+}
+
+.input-group > .input-group-prepend > .input-group-text {
+    border-right: none;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.input-group > .input-group-append > .input-group-text {
+    border-left: none;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.custom-control-input:checked ~ .custom-control-label::before {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.custom-control-input:focus ~ .custom-control-label::before {
+    box-shadow: var(--focus-ring);
+}
+
+// 6. Legacy Modal Gradient Header Override (Unified Calm Bento Header)
+.modal-header.modal-header--gradient,
+.modal-header.bg-primary,
+.modal-header.bg-danger,
+.modal-header.bg-success {
+    background: var(--color-surface) !important;
+    color: var(--color-ink-primary) !important;
+    border-bottom: 1px solid var(--color-border) !important;
+
+    .modal-title,
+    .lucide {
+        color: var(--color-ink-primary) !important;
+    }
+
+    .close {
+        color: var(--color-ink-secondary) !important;
+    }
+}
+
+// 7. Select2 Bootstrap 4 Alignment
+.select2-container--bootstrap4 .select2-selection {
+    min-height: 44px;
+    border-radius: var(--radius-sm) !important;
+    border: 1.5px solid var(--color-border-strong) !important;
+    padding-top: 4px;
+}
+
+.select2-container--bootstrap4.select2-container--focus .select2-selection {
+    border-color: var(--color-primary) !important;
+    box-shadow: var(--focus-ring) !important;
+}

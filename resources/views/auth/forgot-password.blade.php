@@ -1,56 +1,83 @@
 @extends('base.app')
 
-@section('title', 'Lupa Password')
-@section('class-body', 'bg-light')
+@section('title', 'Lupa Kata Sandi')
+@section('class-body', 'auth-body')
 
 @section('content')
-<div class="login-page">
+<main class="login-page">
     <div class="login-wrapper">
-        <div class="card login-card" data-aos="zoom-in" data-aos-duration="800">
+        <div class="login-card">
             <div class="row no-gutters">
-                <!-- Sisi Kiri: Branding & Welcome -->
-                <div class="col-md-5 d-none d-md-block">
+                {{-- Sisi Kiri: Konteks Pemulihan Akun --}}
+                <div class="col-lg-5 d-none d-lg-block">
                     <div class="login-left">
-                        <div data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000">
-                            <img src="{{ asset('assets/images/logo.png') }}" alt="Logo" class="brand-logo">
-                            <h2>Pemulihan Kata Sandi</h2>
-                            <p>
-                                Masukkan email Anda yang terdaftar untuk mendapatkan instruksi pengaturan ulang password.
+                        <div>
+                            <div class="auth-brand-row">
+                                <span class="auth-brand-badge" aria-hidden="true">
+                                    <img src="{{ asset('assets/images/aruna-mark.svg') }}" alt="">
+                                </span>
+                                <div>
+                                    <div class="auth-brand-org">ARUNA</div>
+                                    <div class="auth-brand-sub">Kurasi Produk UMKM - Kab. Sidoarjo</div>
+                                </div>
+                            </div>
+
+                            <h1 class="login-left-title">Pemulihan Akses Akun</h1>
+                            <p class="login-left-desc">
+                                Masukkan alamat email yang terdaftar pada sistem. Tautan pengaturan ulang kata sandi akan dikirim ke kotak masuk email Anda.
                             </p>
                         </div>
+
+                        <ul class="auth-pillars">
+                            <li>
+                                <span class="auth-pillar-icon" aria-hidden="true"><i data-lucide="mail-check"></i></span>
+                                <span>Tautan pengaturan ulang dikirim hanya ke email terdaftar</span>
+                            </li>
+                            <li>
+                                <span class="auth-pillar-icon" aria-hidden="true"><i data-lucide="lock"></i></span>
+                                <span>Tautan berlaku terbatas demi keamanan akun</span>
+                            </li>
+                        </ul>
                     </div>
                 </div>
 
-                <!-- Sisi Kanan: Form Forgot Password -->
-                <div class="col-md-7">
+                {{-- Sisi Kanan: Formulir Permintaan Reset --}}
+                <div class="col-lg-7">
                     <div class="login-right">
-                        <div class="login-form-wrap" data-aos="fade-left" data-aos-delay="400" data-aos-duration="1000">
-                            <a href="{{ route('login') }}" class="btn btn-link p-0 mb-4 text-decoration-none text-dark d-flex align-items-center">
-                                <i data-lucide="arrow-left" class="mr-2"></i> Kembali ke Login
+                        <div class="login-form-wrap">
+                            <div class="auth-mobile-brand d-lg-none">
+                                <span class="auth-brand-badge" aria-hidden="true">
+                                    <img src="{{ asset('assets/images/aruna-mark.svg') }}" alt="">
+                                </span>
+                                <div>
+                                    <div class="auth-brand-org">ARUNA</div>
+                                    <div class="auth-brand-sub">Kurasi Produk UMKM - Kab. Sidoarjo</div>
+                                </div>
+                            </div>
+
+                            <a href="{{ route('login') }}" class="auth-back-link">
+                                <i data-lucide="arrow-left" aria-hidden="true"></i>
+                                <span>Kembali ke Halaman Masuk</span>
                             </a>
-                            <h3>Lupa Password?</h3>
-                            <p class="subtitle">Kami akan mengirimkan link reset ke email Anda</p>
+
+                            <h2 class="auth-heading">Lupa Kata Sandi?</h2>
+                            <p class="auth-subtitle">Kami akan mengirimkan tautan pengaturan ulang ke email Anda.</p>
 
                             @if (session('status'))
-                                <div class="alert alert-success alert-dismissible fade show mb-4 border-0 shadow-sm" role="alert" style="border-radius: 12px;">
-                                    <div class="d-flex align-items-center">
-                                        <i data-lucide="check-circle" class="mr-2 lucide-sm"></i>
-                                        <span>{{ session('status') }}</span>
-                                    </div>
-                                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                        <span aria-hidden="true">&times;</span>
-                                    </button>
+                                <div class="alert-institutional alert-institutional--success mb-4" role="status">
+                                    <i data-lucide="check-circle" aria-hidden="true"></i>
+                                    <span>{{ session('status') }}</span>
                                 </div>
                             @endif
 
-                            <form action="{{ route('password.email') }}" method="POST">
+                            <form action="{{ route('password.email') }}" method="POST" data-submit-loading>
                                 @csrf
 
                                 <div class="form-group">
-                                    <label for="email">Email Terdaftar</label>
-                                    <div class="input-group">
+                                    <label for="email">Alamat Email Terdaftar</label>
+                                    <div class="input-group auth-input-group @error('email') is-invalid-group @enderror">
                                         <div class="input-group-prepend">
-                                            <span class="input-group-text">
+                                            <span class="input-group-text" aria-hidden="true">
                                                 <i data-lucide="mail"></i>
                                             </span>
                                         </div>
@@ -58,28 +85,31 @@
                                             type="email"
                                             name="email"
                                             id="email"
-                                            class="form-control @error('email') is-invalid @enderror"
+                                            class="form-control"
                                             value="{{ old('email') }}"
-                                            placeholder="Masukkan email"
+                                            placeholder="nama@instansi.go.id"
+                                            autocomplete="email"
+                                            @error('email') aria-invalid="true" aria-describedby="email-error" @enderror
                                             required
                                             autofocus
                                         >
                                     </div>
                                     @error('email')
-                                        <div class="text-danger small mt-1 pl-1">
-                                            <i data-lucide="alert-circle" class="lucide-xs mr-1"></i> {{ $message }}
+                                        <div id="email-error" class="auth-field-error" role="alert">
+                                            <i data-lucide="alert-circle" class="lucide-sm" aria-hidden="true"></i>
+                                            <span>{{ $message }}</span>
                                         </div>
                                     @enderror
                                 </div>
 
-                                <button type="submit" class="btn btn-dark btn-block btn-login mt-4">
-                                    <span>Kirim Link Reset Password</span>
-                                    <i data-lucide="send" class="ml-2"></i>
+                                <button type="submit" class="btn-login mt-2" data-loading-text="Mengirim tautan...">
+                                    <span>Kirim Tautan Atur Ulang Sandi</span>
+                                    <i data-lucide="send" aria-hidden="true"></i>
                                 </button>
                             </form>
 
                             <div class="login-footer-text">
-                                &copy; {{ date('Y') }} SPK Kurasi UMKM. All rights reserved.
+                                &copy; {{ date('Y') }} ARUNA - Kurasi Produk UMKM Kabupaten Sidoarjo
                             </div>
                         </div>
                     </div>
@@ -87,15 +117,5 @@
             </div>
         </div>
     </div>
-</div>
+</main>
 @endsection
-
-@push('scripts')
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        if (typeof AOS !== 'undefined') {
-            AOS.refresh();
-        }
-    });
-</script>
-@endpush

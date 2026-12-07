@@ -12,21 +12,24 @@
             <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-0 dashboard-main">
                 @include('layouts.navbar')
 
-                <div class="px-4 py-3 dashboard-content" data-aos="fade-up">
-                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
-                        <div class="mb-3 mb-md-0">
-                            <h4 class="font-weight-bold text-primary mb-1">Manajemen Produk UMKM</h4>
-                            <p class="text-muted small mb-0">Kelola data produk, brand, dan filter legalitas sebelum masuk ke tahap kurasi.</p>
+                <div class="dashboard-content">
+                    <div class="page-header-bar">
+                        <div>
+                            <h1 class="page-title">Manajemen Produk UMKM</h1>
+                            <p class="page-subtitle">Kelola data produk UMKM, identitas merek, dan pemeriksaan kelengkapan dokumen legalitas sebelum masuk periode kurasi.</p>
                         </div>
-                        <div class="d-flex flex-wrap gap-2">
-                            <a href="{{ route('admin.produk.template') }}" class="btn btn-outline-secondary rounded-pill px-3 shadow-sm mr-2 mb-2 mb-md-0">
-                                <i data-lucide="download" class="mr-2" style="width: 18px; height: 18px;"></i>Template
+                        <div class="page-actions">
+                            <a href="{{ route('admin.produk.template') }}" class="btn-institutional btn-institutional--secondary">
+                                <i data-lucide="download" aria-hidden="true"></i>
+                                <span>Unduh Template</span>
                             </a>
-                            <button class="btn btn-success rounded-pill px-3 shadow-sm mr-2 mb-2 mb-md-0" data-toggle="modal" data-target="#modalImport">
-                                <i data-lucide="file-up" class="mr-2" style="width: 18px; height: 18px;"></i>Import
+                            <button type="button" class="btn-institutional btn-institutional--secondary" data-toggle="modal" data-target="#modalImport">
+                                <i data-lucide="file-up" aria-hidden="true"></i>
+                                <span>Import Excel</span>
                             </button>
-                            <button class="btn btn-primary rounded-pill px-4 shadow-sm mb-2 mb-md-0" data-toggle="modal" data-target="#modalAddProduk">
-                                <i data-lucide="plus-circle" class="mr-2" style="width: 18px; height: 18px;"></i>Tambah Produk
+                            <button type="button" class="btn-institutional btn-institutional--primary" data-toggle="modal" data-target="#modalAddProduk">
+                                <i data-lucide="plus-circle" aria-hidden="true"></i>
+                                <span>Tambah Produk</span>
                             </button>
                         </div>
                     </div>
@@ -49,59 +52,59 @@
                         </div>
                     @endif
 
-                    <div class="card border-0 shadow-sm rounded-lg overflow-hidden">
+                    <div class="card overflow-hidden">
                         <div class="card-body p-0">
                             <div class="table-responsive">
                                 <table class="table table-hover align-middle mb-0" id="tableProduk">
-                                    <thead class="bg-light text-muted small uppercase tracking-wider">
+                                    <thead>
                                         <tr>
-                                            <th class="pl-4 py-3" style="width: 50px;">No</th>
-                                            <th class="py-3">Produk & Brand</th>
-                                            <th class="py-3">Pemilik</th>
-                                            <th class="py-3 text-center">Dokumen</th>
-                                            <th class="py-3 text-center">Data Legalitas</th>
-                                            <th class="py-3 text-center">Verifikasi Legalitas</th>
-                                            <th class="py-3 pr-4 text-right">Aksi</th>
+                                            <th style="width: 64px;">No</th>
+                                            <th>Produk &amp; Brand</th>
+                                            <th>Pemilik</th>
+                                            <th class="text-center">Dokumen</th>
+                                            <th class="text-center">Data Legalitas</th>
+                                            <th class="text-center">Verifikasi Legalitas</th>
+                                            <th class="text-right">Aksi</th>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        @forelse($produk as $index => $item)
+                                        @foreach($produk as $index => $item)
                                             <tr>
-                                                <td class="pl-4 text-muted small">{{ $index + 1 }}</td>
+                                                <td class="text-muted small tabular-nums">{{ $index + 1 }}</td>
                                                 <td class="cursor-pointer" data-toggle="modal" data-target="#modalDetailProduk-{{ $item->id_alternatif }}">
                                                     <div class="d-flex align-items-center">
-                                                        <div class="product-img-wrapper mr-3 rounded shadow-sm overflow-hidden" style="width: 48px; height: 48px; background: #f8f9fa;">
+                                                        <div class="table-img-wrapper mr-3">
                                                             @if($item->foto_produk)
-                                                                <img src="{{ Storage::disk('supabase')->url($item->foto_produk) }}" alt="{{ $item->nama_produk }}" class="w-100 h-100 object-fit-cover">
+                                                                <img src="{{ $item->foto_url }}" alt="{{ $item->nama_produk }}">
                                                             @else
                                                                 <div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted">
-                                                                    <i data-lucide="package" style="width: 20px;"></i>
+                                                                    <i data-lucide="package" style="width: 20px;" aria-hidden="true"></i>
                                                                 </div>
                                                             @endif
                                                         </div>
                                                         <div>
-                                                            <h6 class="mb-0 font-weight-bold text-dark">{{ $item->nama_produk }}</h6>
+                                                            <div class="font-weight-bold text-dark">{{ $item->nama_produk }}</div>
                                                             <small class="text-primary font-weight-500">{{ $item->nama_brand_umkm }}</small>
                                                         </div>
                                                     </div>
                                                 </td>
                                                 <td>
-                                                    <span class="text-sm font-weight-500 text-dark">{{ $item->nama_pemilik }}</span>
+                                                    <span class="font-weight-500 text-dark">{{ $item->nama_pemilik }}</span>
                                                 </td>
                                                 <td class="text-center">
-                                                    <div class="d-flex justify-content-center flex-wrap gap-1" style="gap: 4px;">
+                                                    <div class="d-flex justify-content-center flex-wrap" style="gap: 6px;">
                                                         @if($item->legalitas)
                                                             @if($item->legalitas->is_nib)
-                                                                <span class="badge badge-outline-secondary small px-2 py-1" style="font-size: 0.65rem; border: 1px solid #dee2e6;">NIB</span>
+                                                                <span class="doc-chip">NIB</span>
                                                             @endif
                                                             @if($item->legalitas->is_sertifikat_halal)
-                                                                <span class="badge badge-outline-secondary small px-2 py-1" style="font-size: 0.65rem; border: 1px solid #dee2e6;">HALAL</span>
+                                                                <span class="doc-chip">Halal</span>
                                                             @endif
                                                             @if($item->legalitas->is_bpom)
-                                                                <span class="badge badge-outline-secondary small px-2 py-1" style="font-size: 0.65rem; border: 1px solid #dee2e6;">BPOM</span>
+                                                                <span class="doc-chip">BPOM</span>
                                                             @endif
                                                             @if($item->legalitas->is_sp_pirt)
-                                                                <span class="badge badge-outline-secondary small px-2 py-1" style="font-size: 0.65rem; border: 1px solid #dee2e6;">PIRT</span>
+                                                                <span class="doc-chip">SP-PIRT</span>
                                                             @endif
                                                             @if(!$item->legalitas->is_nib && !$item->legalitas->is_sertifikat_halal && !$item->legalitas->is_bpom && !$item->legalitas->is_sp_pirt)
                                                                 <span class="text-muted small">-</span>
@@ -113,43 +116,43 @@
                                                 </td>
                                                 <td class="text-center">
                                                     @if($item->is_aktif)
-                                                        <span class="badge badge-pill badge-success px-3 py-2">Sudah Diisi</span>
+                                                        <span class="status-badge status-badge--success">
+                                                            <i data-lucide="check" aria-hidden="true"></i>
+                                                            <span>Sudah Diisi</span>
+                                                        </span>
                                                     @else
-                                                        <span class="badge badge-pill badge-warning px-3 py-2 text-white">Belum Diisi</span>
+                                                        <span class="status-badge status-badge--warning">
+                                                            <i data-lucide="clock" aria-hidden="true"></i>
+                                                            <span>Belum Diisi</span>
+                                                        </span>
                                                     @endif
                                                 </td>
                                                 <td class="text-center">
                                                     @if($item->legalitas && $item->legalitas->lolos_filter)
-                                                        <span class="badge badge-pill badge-success px-3 py-2">
-                                                            <i data-lucide="check-check" class="mr-1" style="width: 12px; height: 12px;"></i> Lolos
+                                                        <span class="status-badge status-badge--success">
+                                                            <i data-lucide="check-circle" aria-hidden="true"></i>
+                                                            <span>Lolos</span>
                                                         </span>
                                                     @else
-                                                        <span class="badge badge-pill badge-danger px-3 py-2">
-                                                            <i data-lucide="x-circle" class="mr-1" style="width: 12px; height: 12px;"></i> Tidak Lolos
+                                                        <span class="status-badge status-badge--danger">
+                                                            <i data-lucide="x-circle" aria-hidden="true"></i>
+                                                            <span>Tidak Lolos</span>
                                                         </span>
                                                     @endif
                                                 </td>
-                                                <td class="pr-4 text-right">
-                                                    <div class="btn-group shadow-sm rounded-pill overflow-hidden">
-                                                        <button class="btn btn-sm btn-white border-right" data-toggle="modal" data-target="#modalLegalitas-{{ $item->id_alternatif }}" title="Manage Legalitas">
-                                                            <i data-lucide="shield-check" class="text-info mr-1"></i> Legalitas
+                                                <td class="text-right">
+                                                    <div class="table-actions">
+                                                        <button type="button" class="btn-table-action" data-toggle="modal" data-target="#modalLegalitas-{{ $item->id_alternatif }}" title="Kelola Legalitas">
+                                                            <i data-lucide="shield-check" class="text-primary" aria-hidden="true"></i>
+                                                            <span>Legalitas</span>
                                                         </button>
-                                                        <button class="btn btn-sm btn-white" data-toggle="modal" data-target="#modalDetailProduk-{{ $item->id_alternatif }}" title="Detail Produk">
-                                                            <i data-lucide="eye" class="text-primary"></i>
+                                                        <button type="button" class="btn-table-action btn-table-action--icon" data-toggle="modal" data-target="#modalDetailProduk-{{ $item->id_alternatif }}" title="Detail Produk" aria-label="Detail {{ $item->nama_produk }}">
+                                                            <i data-lucide="eye" aria-hidden="true"></i>
                                                         </button>
                                                     </div>
                                                 </td>
                                             </tr>
-                                        @empty
-                                            <tr>
-                                                <td colspan="7" class="text-center py-5 text-muted">
-                                                    <div class="d-flex flex-column align-items-center">
-                                                        <i data-lucide="package" class="mb-2" style="width: 32px; height: 32px; opacity: 0.5;"></i>
-                                                        <p class="mb-0">Belum ada data produk di sistem.</p>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        @endforelse
+                                        @endforeach
                                     </tbody>
                                 </table>
                             </div>
@@ -178,17 +181,12 @@
 @push('scripts')
 <script>
     $(document).ready(function() {
-        AOS.init({
-            duration: 800,
-            once: true
-        });
-
         $('#tableProduk').DataTable({
             "language": {
                 "search": "Cari produk:",
                 "lengthMenu": "Tampilkan _MENU_ data",
                 "info": "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
-                "emptyTable": "Belum ada data produk di sistem.",
+                "emptyTable": '<div class="d-flex flex-column align-items-center py-4 text-muted"><i data-lucide="package" class="mb-2" style="width: 32px; height: 32px; opacity: 0.5;"></i><p class="mb-0">Belum ada data produk di sistem.</p></div>',
                 "paginate": {
                     "previous": "<i data-lucide='chevron-left'></i>",
                     "next": "<i data-lucide='chevron-right'></i>"
@@ -205,7 +203,9 @@
 
         // Re-initialize Lucide icons after modals are shown
         $(document).on('shown.bs.modal', function() {
-            lucide.createIcons();
+            if (window.lucide && window.lucide.icons) {
+                lucide.createIcons({ icons: lucide.icons });
+            }
         });
 
         // Auto-reopen legalitas modal if there's a validation error

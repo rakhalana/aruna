@@ -1,170 +1,259 @@
 // ============================================
-// Workspace Penilaian Kurator
+// Workspace Penilaian Kurator (PNS 30-50)
 // ============================================
-
-// Full-screen lock (no body scroll)
 body.workspace-page {
-  overflow: hidden;
-  height: 100%;
+    overflow: hidden;
+    height: 100%;
 }
 
-// Main flex container
 .workspace-main {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--color-canvas);
 
-  > .navbar {
-    flex-shrink: 0;
-  }
+    > .app-topbar,
+    > .navbar {
+        flex-shrink: 0;
+    }
 }
 
 .workspace-container {
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
 }
 
 // ============================================
 // Panel Kiri (Form Penilaian)
 // ============================================
 .panel-kiri {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--color-canvas);
 }
 
 .panel-kiri-content {
-  flex: 1;
-  overflow-y: auto;
-  min-height: 0;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    min-height: 0;
 }
 
 .panel-kiri-footer {
-  flex-shrink: 0;
-  background: #fff;
+    flex-shrink: 0;
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    padding: var(--space-4) var(--space-6);
+}
+
+.workspace-product-banner {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5);
+    margin-bottom: var(--space-5);
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.workspace-progress-bar {
+    height: 8px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-border);
+    overflow: hidden;
+
+    .progress-bar {
+        background-color: var(--color-primary);
+        border-radius: var(--radius-pill);
+    }
 }
 
 // ============================================
 // Panel Kanan (Antrean Produk)
 // ============================================
 .panel-kanan {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background-color: #f8f9fa;
-  border-left: 1px solid #e9ecef;
+    height: calc(100% - 24px);
+    margin: 12px 16px 12px 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xs);
 }
 
 .panel-kanan-header {
-  flex-shrink: 0;
+    flex-shrink: 0;
+    padding: var(--space-4) var(--space-4) var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+
+    h6 {
+        font-size: var(--font-size-sm);
+        font-weight: 700;
+        color: var(--color-ink-primary);
+        margin: 0;
+    }
 }
 
 .antrean-list {
-  flex: 1;
-  overflow-y: auto;
-  min-height: 0;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    min-height: 0;
+    padding: var(--space-3);
 }
 
 .panel-kanan-footer {
-  flex-shrink: 0;
-  background-color: #f8f9fa;
+    flex-shrink: 0;
+    padding: var(--space-4);
+    border-top: 1px solid var(--color-border);
+    background-color: var(--color-surface-subtle);
 }
 
-// ============================================
-// Produk List Item (Sidebar kanan)
-// ============================================
 .produk-list-item {
-  transition: all 0.2s ease;
-  border-radius: 8px;
-  margin-bottom: 8px;
-  border: 1px solid transparent;
-
-  &:hover {
-    background-color: #f1f3f5;
+    min-height: 52px;
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-2);
+    border: 1px solid transparent;
+    color: var(--color-ink-primary);
     text-decoration: none;
-  }
+    transition: background-color var(--duration-fast) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard);
 
-  &.active {
-    background-color: #e7f1ff;
-    border-color: #b8daff;
-  }
+    &:hover {
+        background-color: var(--color-surface-subtle);
+        border-color: var(--color-border);
+        text-decoration: none;
+        color: var(--color-ink-primary);
+    }
+
+    &.active {
+        background-color: var(--color-primary-soft);
+        border-color: var(--color-primary-border);
+    }
+}
+
+.queue-status-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
 // ============================================
-// Wizard Kriteria Card
+// Wizard Kriteria Card & Skala Rubrik Options
 // ============================================
 .kriteria-card {
-  display: none;
-  animation: fadeInKriteria 0.3s ease;
+    display: none;
 
-  &.active {
-    display: block;
-  }
+    &.active {
+        display: block;
+    }
 }
 
-@keyframes fadeInKriteria {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-// ============================================
-// Skala Penilaian Options
-// ============================================
 .skala-option {
-  cursor: pointer;
-  border: 2px solid #dee2e6;
-  border-radius: 12px;
-  transition: all 0.2s;
+    cursor: pointer;
+    min-height: 60px;
+    padding: var(--space-4) var(--space-5);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    position: relative;
+    transition: border-color var(--duration-fast) var(--ease-standard),
+        background-color var(--duration-fast) var(--ease-standard);
 
-  &:hover {
-    border-color: #adb5bd;
-    background-color: #f8f9fa;
-  }
+    &:hover {
+        border-color: var(--color-border-strong);
+        background-color: var(--color-surface-subtle);
+    }
 
-  &.selected {
-    border-color: #0d6efd;
-    background-color: #f0f7ff;
-  }
+    &:focus-within {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+        box-shadow: var(--focus-ring);
+    }
+
+    &.selected {
+        border-color: var(--color-primary);
+        background-color: var(--color-primary-soft);
+
+        .skala-num-circle {
+            background-color: var(--color-primary);
+            border-color: var(--color-primary);
+            color: #ffffff;
+        }
+    }
 }
 
+.skala-num-circle {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    background-color: var(--color-surface-subtle);
+    border: 1.5px solid var(--color-border-strong);
+    color: var(--color-ink-primary);
+    font-weight: 700;
+    font-size: var(--font-size-base);
+    font-variant-numeric: tabular-nums;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.skala-desc-text {
+    font-size: var(--font-size-md);
+    color: var(--color-ink-primary);
+    line-height: var(--line-height-base);
+}
+
+// Visually hidden but keyboard-accessible radio input
 .skala-radio {
-  display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 // ============================================
 // Halaman Selesai Kurasi
 // ============================================
 .kurasi-selesai-page {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: calc(100vh - 120px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 96px);
+    padding: var(--space-6) var(--space-4);
 
-  .selesai-card {
-    max-width: 560px;
-    border-radius: 16px;
-    border: none;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
-    overflow: hidden;
-  }
+    .selesai-card {
+        width: 100%;
+        max-width: 560px;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--color-border);
+        box-shadow: var(--shadow-sm);
+        background-color: var(--color-surface);
+        overflow: hidden;
+    }
+}
 
-  .selesai-icon-wrapper {
-    width: 96px;
-    height: 96px;
+.selesai-icon-wrapper {
+    width: 76px;
+    height: 76px;
     border-radius: 50%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #28a745, #20c997);
-  }
+    background-color: var(--color-success-bg);
+    border: 2px solid var(--color-success-border);
+    color: var(--color-success);
 }

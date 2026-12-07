@@ -1,14 +1,29 @@
-// Page-specific: Produk Admin
+// ============================================
+// Manajemen Produk UMKM
+// ============================================
 .bg-danger-light {
-  background-color: rgba(220, 53, 69, 0.1);
+    background-color: var(--color-danger-bg);
 }
 
 .btn-white {
-  background-color: #fff;
-  color: #6c757d;
+    background-color: var(--color-surface);
+    color: var(--color-ink-primary);
 
-  &:hover {
-    background-color: #f8f9fa;
-    color: #495057;
-  }
+    &:hover:not(:disabled) {
+        background-color: var(--color-surface-subtle);
+        color: var(--color-ink-primary);
+    }
+}
+
+.doc-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    line-height: 1.2;
+    background-color: var(--color-surface-subtle);
+    color: var(--color-ink-primary);
+    border: 1px solid var(--color-border-strong);
 }

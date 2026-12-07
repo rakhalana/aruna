@@ -1,0 +1,291 @@
+// ============================================
+// Halaman Informasi Tentang ARUNA
+// Floating Warm Bento + Panduan Non-Teknis
+// ============================================
+.tentang-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: var(--space-5);
+    margin-bottom: var(--space-6);
+
+    @media (max-width: 1180px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.tentang-hero-card {
+    justify-content: space-between;
+    gap: var(--space-5);
+}
+
+.tentang-hero-title {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: var(--line-height-tight);
+    margin: 0 0 var(--space-3);
+}
+
+.tentang-hero-copy {
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-relaxed);
+    color: rgba(255, 255, 255, 0.94);
+    margin: 0 0 var(--space-3);
+    max-width: 68ch;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.tentang-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.tentang-hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background-color: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+}
+
+.tentang-role-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.tentang-role-item {
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+
+    &:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+}
+
+.tentang-role-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+}
+
+.tentang-role-desc {
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-base);
+    color: var(--color-ink-secondary);
+    margin: 0;
+}
+
+.tentang-methods-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+    margin-bottom: var(--space-6);
+
+    @media (max-width: ($big-tablet-bkp - 0.02px)) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.tentang-method-header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    width: 100%;
+}
+
+.tentang-method-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-md);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    &--primary {
+        background-color: var(--color-primary-soft);
+        border: 1px solid var(--color-primary-border);
+        color: var(--color-primary);
+    }
+
+    &--success {
+        background-color: var(--color-success-bg);
+        border: 1px solid var(--color-success-border);
+        color: var(--color-success);
+    }
+}
+
+.tentang-method-lead {
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-ink-primary);
+    margin: 0 0 var(--space-4);
+}
+
+.tentang-point-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.tentang-point-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-base);
+    color: var(--color-ink-secondary);
+
+    .lucide {
+        width: 17px;
+        height: 17px;
+        margin-top: 2px;
+        color: var(--color-primary);
+        flex-shrink: 0;
+    }
+}
+
+.tentang-section-gap {
+    margin-bottom: var(--space-6);
+}
+
+.tentang-steps-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-4);
+
+    @media (max-width: 1179.98px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: ($tablet-bkp - 0.02px)) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.tentang-step-cell {
+    grid-column: span 2;
+    background-color: var(--color-surface-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+
+    &--wide {
+        grid-column: span 3;
+    }
+
+    @media (max-width: 1179.98px) {
+        grid-column: span 1;
+
+        &--wide:last-child {
+            grid-column: 1 / -1;
+        }
+    }
+
+    @media (max-width: ($tablet-bkp - 0.02px)) {
+        grid-column: span 1;
+        padding: var(--space-4);
+    }
+}
+
+.tentang-step-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+}
+
+.tentang-step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--color-primary-soft);
+    border: 1px solid var(--color-primary-border);
+    color: var(--color-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
+
+.tentang-step-title {
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    color: var(--color-ink-primary);
+    line-height: var(--line-height-tight);
+    margin: 0;
+}
+
+.tentang-step-actor {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-ink-secondary);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tentang-step-desc {
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-base);
+    color: var(--color-ink-secondary);
+    margin: 0;
+}
+
+.tentang-status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+
+    @media (max-width: ($big-tablet-bkp - 0.02px)) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.tentang-status-cell {
+    background-color: var(--color-surface-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+}
+
+.tentang-status-desc {
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-base);
+    color: var(--color-ink-secondary);
+    margin: 0;
+}

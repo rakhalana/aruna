@@ -1,20 +1,25 @@
-body {
-  font-family: 'Poppins', sans-serif;
-  font-weight: 400;
-}
+// ============================================
+// 1. Base & Tokens
+// ============================================
+@import 'base/tokens';
+@import 'base/globals';
+@import 'base/bootstrap-overrides';
 
 // ============================================
-// Layouts
+// 2. Layouts (App Shell)
 // ============================================
-@import 'layouts/breakpoints';
 @import 'layouts/sidebar';
 @import 'layouts/navbar';
-@import 'layouts/modal';
-@import 'layouts/card';
-@import 'layouts/table';
 
 // ============================================
-// Pages
+// 3. Components (Reusable UI Primitives)
+// ============================================
+@import 'components/card';
+@import 'components/modal';
+@import 'components/table';
+
+// ============================================
+// 4. Pages (Module-Specific Styles)
 // ============================================
 @import 'pages/login';
 @import 'pages/dashboard';
@@ -24,79 +29,4 @@ body {
 @import 'pages/penilaian-workspace';
 @import 'pages/hasil-kurasi';
 @import 'pages/hasil-kurasi-cetak';
-
-// ============================================
-// Global: Lucide Icons
-// ============================================
-.lucide {
-  width: 18px;
-  height: 18px;
-  stroke-width: 2;
-  vertical-align: middle;
-}
-
-.sidebar .lucide {
-  margin-right: 10px;
-}
-
-// ============================================
-// Global Utilities (shared across all pages)
-// ============================================
-
-// Product image thumbnail (used in tables & lists)
-.product-img-wrapper {
-  width: 48px;
-  height: 48px;
-  border-radius: 10px;
-  overflow: hidden;
-  background-color: #f8f9fa;
-  flex-shrink: 0;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  &--lg {
-    width: 80px;
-    height: 80px;
-  }
-}
-
-// Rounded button (for action buttons throughout the app)
-.btn-rounded {
-  border-radius: 8px;
-}
-
-// Width & Centering utilities
-.mx-auto-260 {
-  max-width: 260px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.mx-auto-420 {
-  max-width: 420px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-// Stat Card helper
-.stat-card-min {
-  min-width: 140px;
-}
-
-// Font weight helpers
-.font-weight-500 {
-  font-weight: 500;
-}
-
-.font-weight-600 {
-  font-weight: 600;
-}
-
-// Cursor
-.cursor-pointer {
-  cursor: pointer;
-}
+@import 'pages/tentang';

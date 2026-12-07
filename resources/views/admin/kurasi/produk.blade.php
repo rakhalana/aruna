@@ -17,21 +17,26 @@
         <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-0 dashboard-main">
             @include('layouts.navbar')
 
-            <div class="px-4 py-3 dashboard-content" data-aos="fade-up">
+            <div class="dashboard-content">
                 @php $isReadonly = $periode->status_kurasi !== 'belum'; @endphp
-                <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="page-header-bar">
                     <div>
-                        <h4 class="font-weight-bold text-primary mb-1">
+                        <h1 class="page-title">
                             {{ $isReadonly ? 'Daftar' : 'Kelola' }} Produk: {{ $periode->nama_periode }}
-                        </h4>
-                        <p class="text-muted small mb-0 mt-2">
+                        </h1>
+                        <p class="page-subtitle">
                             @if($isReadonly)
-                                Produk yang terdaftar pada periode kurasi: <strong class="text-dark">{{ $periode->nama_periode }}</strong>.
-                                <span class="badge badge-{{ $periode->status_kurasi == 'selesai' ? 'success' : 'warning' }} ml-1">{{ ucfirst($periode->status_kurasi) }}</span>
+                                Daftar produk peserta pada periode kurasi ini terkunci karena status periode sudah <strong>{{ ucfirst($periode->status_kurasi) }}</strong>.
                             @else
-                                Pilih produk-produk yang akan dinilai pada periode kurasi: <strong class="text-dark">{{ $periode->nama_periode }}</strong>.
+                                Centang produk UMKM yang akan diikutsertakan dalam penilaian periode kurasi <strong>{{ $periode->nama_periode }}</strong>.
                             @endif
                         </p>
+                    </div>
+                    <div class="page-actions">
+                        <a href="{{ route('admin.kurasi.index') }}" class="btn-institutional btn-institutional--secondary">
+                            <i data-lucide="arrow-left" aria-hidden="true"></i>
+                            <span>Kembali</span>
+                        </a>
                     </div>
                 </div>
 
@@ -53,39 +58,43 @@
                     </div>
                 @endif
 
-                <div class="card border-0 shadow-sm rounded-lg overflow-hidden">
+                <div class="card overflow-hidden">
                     <form action="{{ route('admin.kurasi.produk.store', $periode->id_periode_kurasi) }}" method="POST">
                         @csrf
-                        <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
-                            <h6 class="m-0 font-weight-bold text-dark"><i data-lucide="list-checks" class="mr-2 text-primary" style="width: 18px;"></i>Daftar Produk (Alternatif)</h6>
+                        <div class="card-header d-flex justify-content-between align-items-center flex-wrap" style="gap: 12px;">
+                            <h2 class="h6 m-0 font-weight-bold text-dark d-flex align-items-center">
+                                <i data-lucide="list-checks" class="mr-2 text-primary" style="width: 18px;" aria-hidden="true"></i>
+                                <span>Daftar Produk UMKM</span>
+                            </h2>
                             @if(!$isReadonly)
-                            <button type="submit" class="btn btn-primary btn-sm rounded-pill font-weight-bold px-4 shadow-sm">
-                                <i data-lucide="save" class="mr-2" style="width: 14px;"></i>Simpan Pilihan Produk
+                            <button type="submit" class="btn-institutional btn-institutional--primary" style="min-height: 42px;">
+                                <i data-lucide="save" aria-hidden="true"></i>
+                                <span>Simpan Pilihan Produk</span>
                             </button>
                             @endif
                         </div>
                         <div class="card-body p-0">
                             <div class="table-responsive" style="max-height: 600px; overflow-y: auto;">
                                 <table class="table table-hover align-middle mb-0" id="tableProdukKurasi">
-                                    <thead class="bg-light text-muted small uppercase tracking-wider sticky-top">
+                                    <thead class="table-sticky-head">
                                         <tr>
-                                            <th class="border-0 px-4 py-3" style="width: 50px;">
+                                            <th style="width: 64px;">
                                                 @if(!$isReadonly)
                                                 <div class="custom-control custom-checkbox">
                                                     <input type="checkbox" class="custom-control-input" id="checkAll">
-                                                    <label class="custom-control-label" for="checkAll"></label>
+                                                    <label class="custom-control-label" for="checkAll" aria-label="Pilih semua produk"></label>
                                                 </div>
                                                 @endif
                                             </th>
-                                            <th class="border-0 py-3">Produk & Brand</th>
-                                            <th class="border-0 py-3">Pemilik</th>
-                                            <th class="border-0 py-3">Keterangan</th>
+                                            <th>Produk &amp; Brand</th>
+                                            <th>Pemilik</th>
+                                            <th>Keterangan</th>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        @forelse($alternatifs as $alt)
+                                        @foreach($alternatifs as $alt)
                                             <tr>
-                                                <td class="px-4 py-3">
+                                                <td>
                                                     @if(!$isReadonly)
                                                     <div class="custom-control custom-checkbox">
                                                         <input type="checkbox" class="custom-control-input checkbox-item" 
@@ -93,52 +102,46 @@
                                                             name="alternatif_ids[]" 
                                                             value="{{ $alt->id_alternatif }}"
                                                             {{ in_array($alt->id_alternatif, $selectedAlternatifIds) ? 'checked' : '' }}>
-                                                        <label class="custom-control-label" for="check_{{ $alt->id_alternatif }}"></label>
+                                                        <label class="custom-control-label" for="check_{{ $alt->id_alternatif }}" aria-label="Pilih {{ $alt->nama_produk }}"></label>
                                                     </div>
                                                     @else
                                                         @if(in_array($alt->id_alternatif, $selectedAlternatifIds))
-                                                            <i data-lucide="check-circle-2" class="text-success" style="width: 18px; height: 18px;"></i>
+                                                            <i data-lucide="check-circle-2" class="text-success" style="width: 18px; height: 18px;" aria-hidden="true"></i>
                                                         @else
-                                                            <i data-lucide="circle" class="text-muted" style="width: 18px; height: 18px; opacity: 0.3;"></i>
+                                                            <i data-lucide="circle" class="text-muted" style="width: 18px; height: 18px; opacity: 0.35;" aria-hidden="true"></i>
                                                         @endif
                                                     @endif
                                                 </td>
-                                                <td class="py-3">
+                                                <td>
                                                     <div class="d-flex align-items-center">
-                                                        <div class="product-img-wrapper mr-3 shadow-sm">
+                                                        <div class="table-img-wrapper mr-3">
                                                             @if($alt->foto_produk)
-                                                                <img src="{{ Storage::disk('supabase')->url($alt->foto_produk) }}" alt="{{ $alt->nama_produk }}" class="w-100 h-100 object-fit-cover">
+                                                                <img src="{{ $alt->foto_url }}" alt="{{ $alt->nama_produk }}">
                                                             @else
                                                                 <div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted">
-                                                                    <i data-lucide="package" style="width: 20px;"></i>
+                                                                    <i data-lucide="package" style="width: 20px;" aria-hidden="true"></i>
                                                                 </div>
                                                             @endif
                                                         </div>
                                                         <div>
-                                                            <h6 class="mb-0 font-weight-bold text-dark">{{ $alt->nama_produk }}</h6>
+                                                            <div class="font-weight-bold text-dark">{{ $alt->nama_produk }}</div>
                                                             <small class="text-primary font-weight-500">{{ $alt->nama_brand_umkm }}</small>
                                                         </div>
                                                     </div>
                                                 </td>
-                                                <td class="py-3">{{ $alt->nama_pemilik ?? '-' }}</td>
-                                                <td class="py-3">
+                                                <td>{{ $alt->nama_pemilik ?? '-' }}</td>
+                                                <td>
                                                     @if(in_array($alt->id_alternatif, $selectedAlternatifIds))
-                                                        <span class="badge badge-success px-2 py-1"><i data-lucide="check" style="width: 12px; height: 12px; margin-right: 2px;"></i> Terpilih</span>
+                                                        <span class="status-badge status-badge--success">
+                                                            <i data-lucide="check" aria-hidden="true"></i>
+                                                            <span>Terpilih</span>
+                                                        </span>
                                                     @else
-                                                        <span class="badge badge-light px-2 py-1 text-muted border">Belum Terpilih</span>
+                                                        <span class="badge badge-secondary">Belum Terpilih</span>
                                                     @endif
                                                 </td>
                                             </tr>
-                                        @empty
-                                            <tr>
-                                                <td colspan="4" class="text-center py-5 text-muted">
-                                                    <div class="d-flex flex-column align-items-center">
-                                                        <i data-lucide="package" class="mb-2" style="width: 32px; height: 32px; opacity: 0.5;"></i>
-                                                        <p class="mb-0">Belum ada data produk di sistem.</p>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        @endforelse
+                                        @endforeach
                                     </tbody>
                                 </table>
                             </div>
@@ -161,11 +164,11 @@
             "ordering": false,
             "language": {
                 "search": "Cari produk:",
-                "emptyTable": "Belum ada data produk di sistem."
+                "emptyTable": '<div class="d-flex flex-column align-items-center py-4 text-muted"><i data-lucide="package" class="mb-2" style="width: 32px; height: 32px; opacity: 0.5;"></i><p class="mb-0">Belum ada data produk di sistem.</p></div>'
             },
             "drawCallback": function() {
-                if (window.lucide) {
-                    lucide.createIcons();
+                if (window.lucide && window.lucide.icons) {
+                    lucide.createIcons({ icons: lucide.icons });
                 }
             }
         });

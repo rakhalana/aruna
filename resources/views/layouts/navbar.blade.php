@@ -1,19 +1,25 @@
-<nav class="navbar navbar-expand navbar-light sticky-top py-3 px-0 mt-3">
-    <button class="btn border-0 ml-3 d-md-none" type="button" data-sidebar-open
-        aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-    </button>
+<header class="app-topbar">
+    <div class="app-topbar-left">
+        <button
+            class="topbar-menu-btn d-lg-none"
+            type="button"
+            data-sidebar-open
+            aria-controls="sidebarMenu"
+            aria-expanded="false"
+            aria-label="Buka menu navigasi">
+            <i data-lucide="menu" aria-hidden="true"></i>
+            <span>Menu</span>
+        </button>
 
-    <div class="w-100 px-4 d-none d-md-block">
-        <nav aria-label="breadcrumb" class="mb-0">
+        <nav aria-label="Breadcrumb" class="topbar-breadcrumb-nav">
             <ol class="breadcrumb mb-0 p-0 bg-transparent">
                 @if(trim(View::yieldContent('title', 'Dashboard')) === 'Dashboard')
                     <li class="breadcrumb-item active" aria-current="page">
-                        Dashboard
+                        Ringkasan Utama
                     </li>
                 @else
-                    <li class="breadcrumb-item">
-                        <a href="{{ route('dashboard') }}" style="color: inherit; text-decoration: none;">Dashboard</a>
+                    <li class="breadcrumb-item d-none d-sm-flex">
+                        <a href="{{ route('dashboard') }}">Dashboard</a>
                     </li>
                     @hasSection('breadcrumb')
                         @yield('breadcrumb')
@@ -27,30 +33,57 @@
         </nav>
     </div>
 
-    <ul class="navbar-nav px-3 ml-auto">
-        @auth
-            <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle text-nowrap d-flex align-items-center" href="#" id="navbarDropdown"
-                    role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                    <div class="d-flex flex-column text-right mr-2">
-                        <span class="font-weight-bold" style="line-height: 1;">{{ auth()->user()->name }}</span>
-                        <small style="font-size: 0.75rem;">{{ auth()->user()->email }}</small>
+    @auth
+        @php
+            $currentUser = auth()->user();
+            $roleLabel = $currentUser->role === 'admin' ? 'Admin Dinas' : 'Kurator';
+            $initials = collect(explode(' ', trim($currentUser->name)))
+                ->filter()
+                ->take(2)
+                ->map(fn ($part) => strtoupper(substr($part, 0, 1)))
+                ->implode('');
+        @endphp
+
+        <div class="app-topbar-right">
+            <div class="dropdown">
+                <button
+                    class="topbar-user-btn"
+                    type="button"
+                    id="navbarDropdown"
+                    data-toggle="dropdown"
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                    aria-label="Informasi akun pengguna">
+                    <span class="topbar-avatar" aria-hidden="true">{{ $initials ?: 'U' }}</span>
+                    <span class="topbar-user-meta d-none d-sm-flex">
+                        <span class="topbar-user-name">{{ $currentUser->name }}</span>
+                        <span class="topbar-user-role">{{ $roleLabel }}</span>
+                    </span>
+                    <i data-lucide="chevron-down" class="topbar-chevron" aria-hidden="true"></i>
+                </button>
+
+                <div class="dropdown-menu dropdown-menu-right topbar-dropdown" aria-labelledby="navbarDropdown">
+                    <div class="topbar-dropdown-header">
+                        <div class="topbar-dropdown-name">{{ $currentUser->name }}</div>
+                        <div class="topbar-dropdown-email">{{ $currentUser->email }}</div>
+                        <span class="status-badge {{ $currentUser->role === 'admin' ? 'status-badge--info' : 'status-badge--success' }} mt-2">
+                            {{ $roleLabel }}
+                        </span>
                     </div>
-                    <i data-lucide="user-circle" class="ml-2"></i>
-                </a>
-                <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
-                    <a class="dropdown-item" href="#">
-                        <i data-lucide="settings"></i> Pengaturan
-                    </a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item text-danger" href="#" data-toggle="modal" data-target="#logoutModal">
-                        <i data-lucide="log-out" class="text-danger"></i> Logout
-                    </a>
+                    <div class="dropdown-divider my-2"></div>
+                    <button
+                        type="button"
+                        class="dropdown-item topbar-logout-item"
+                        data-toggle="modal"
+                        data-target="#logoutModal">
+                        <i data-lucide="log-out" aria-hidden="true"></i>
+                        <span>Keluar</span>
+                    </button>
                 </div>
-            </li>
-        @endauth
-    </ul>
-</nav>
+            </div>
+        </div>
+    @endauth
+</header>
 
 @push('modal')
     @include('modal.auth.logout')

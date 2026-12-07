@@ -10,18 +10,20 @@
         <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-0 dashboard-main">
             @include('layouts.navbar')
 
-            <div class="px-4 py-3 dashboard-content" data-aos="fade-up">
-                <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="dashboard-content">
+                <div class="page-header-bar">
                     <div>
-                        <h4 class="font-weight-bold text-primary mb-1">Periode Kurasi</h4>
-                        <p class="text-muted small mb-0">Manajemen jadwal dan status kurasi produk UMKM.</p>
+                        <h1 class="page-title">Periode Kurasi</h1>
+                        <p class="page-subtitle">Manajemen jadwal, penugasan kurator, daftar produk peserta, dan status periode kurasi UMKM.</p>
                     </div>
-                    <button class="btn btn-primary shadow-sm rounded-pill font-weight-bold px-4" 
-                        data-toggle="modal" 
-                        data-target="{{ $activeAHP ? '#addPeriodeModal' : '#warningAHPModal' }}"
-                    >
-                        <i data-lucide="plus" class="mr-2" style="width: 18px; height: 18px;"></i>Tambah Periode
-                    </button>
+                    <div class="page-actions">
+                        <button type="button" class="btn-institutional btn-institutional--primary"
+                            data-toggle="modal"
+                            data-target="{{ $activeAHP ? '#addPeriodeModal' : '#warningAHPModal' }}">
+                            <i data-lucide="plus" aria-hidden="true"></i>
+                            <span>Tambah Periode</span>
+                        </button>
+                    </div>
                 </div>
 
                 @if(session('success'))
@@ -61,83 +63,84 @@
                     </div>
                 @endif
 
-                <div class="card border-0 shadow-sm rounded-lg overflow-hidden">
+                <div class="card overflow-hidden">
                     <div class="card-body p-0">
                         <div class="table-responsive">
                             <table class="table table-hover align-middle mb-0" id="tableKurasi">
-                                <thead class="bg-light text-muted small uppercase tracking-wider">
+                                <thead>
                                     <tr>
-                                        <th class="pl-4 py-3" style="width: 50px;">No</th>
-                                        <th class="py-3">Nama Periode</th>
-                                        <th class="py-3">Waktu Pelaksanaan</th>
-                                        <th class="py-3 text-center">Jumlah Produk</th>
-                                        <th class="py-3">Kurator</th>
-                                        <th class="py-3 text-center">Status</th>
-                                        <th class="py-3 pr-4 text-right">Aksi</th>
+                                        <th style="width: 64px;">No</th>
+                                        <th>Nama Periode</th>
+                                        <th>Waktu Pelaksanaan</th>
+                                        <th class="text-center">Jumlah Produk</th>
+                                        <th>Kurator</th>
+                                        <th class="text-center">Status</th>
+                                        <th class="text-right">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @forelse($periode as $index => $p)
+                                    @foreach($periode as $index => $p)
                                         <tr>
-                                            <td class="pl-4 text-muted small">{{ $index + 1 }}</td>
-                                            <td class="py-3">
+                                            <td class="text-muted small tabular-nums">{{ $index + 1 }}</td>
+                                            <td>
                                                 <div class="font-weight-bold text-dark">{{ $p->nama_periode }}</div>
                                                 <div class="small text-muted">{{ $p->penanggung_jawab }}</div>
                                             </td>
-                                            <td class="py-3">
+                                            <td>
                                                 <div>{{ \Carbon\Carbon::parse($p->tanggal_kurasi)->translatedFormat('d F Y') }}</div>
                                                 <div class="small text-muted">Bulan: {{ $p->bulan }}, Tahun: {{ $p->tahun }}</div>
                                             </td>
-                                            <td class="py-3">
-                                                <span>{{ $p->periode_alternatif_count }} Produk</span>
+                                            <td class="text-center tabular-nums">
+                                                <span class="font-weight-600">{{ $p->periode_alternatif_count }} Produk</span>
                                             </td>
-                                            <td class="py-3">
+                                            <td>
                                                 @if($p->kurator)
                                                     <div class="d-flex align-items-center">
-                                                        <div class="avatar-circle avatar-circle--sm bg-primary-light text-primary mr-2">
+                                                        <div class="avatar-circle avatar-circle--sm mr-2" aria-hidden="true">
                                                             {{ strtoupper(substr($p->kurator->name, 0, 2)) }}
                                                         </div>
                                                         <span>{{ $p->kurator->name }}</span>
                                                     </div>
                                                 @else
-                                                    <span class="text-muted italic">Belum ditentukan</span>
+                                                    <span class="text-muted font-italic">Belum ditentukan</span>
                                                 @endif
                                             </td>
-                                            <td class="py-3 text-center">
+                                            <td class="text-center">
                                                 @if($p->status_kurasi == 'belum')
-                                                    <span class="badge badge-pill badge-secondary px-3 py-2">Belum Mulai</span>
+                                                    <span class="status-badge status-badge--info">
+                                                        <i data-lucide="clock" aria-hidden="true"></i>
+                                                        <span>Belum Mulai</span>
+                                                    </span>
                                                 @elseif($p->status_kurasi == 'berlangsung')
-                                                    <span class="badge badge-pill badge-warning px-3 py-2 text-white">Berlangsung</span>
+                                                    <span class="status-badge status-badge--warning">
+                                                        <i data-lucide="activity" aria-hidden="true"></i>
+                                                        <span>Berlangsung</span>
+                                                    </span>
                                                 @else
-                                                    <span class="badge badge-pill badge-success px-3 py-2">Selesai</span>
+                                                    <span class="status-badge status-badge--success">
+                                                        <i data-lucide="check-circle" aria-hidden="true"></i>
+                                                        <span>Selesai</span>
+                                                    </span>
                                                 @endif
                                             </td>
-                                            <td class="py-3 pr-4 text-right">
-                                                <div class="btn-group shadow-sm rounded-pill overflow-hidden">
-                                                    <a href="{{ route('admin.kurasi.produk', $p->id_periode_kurasi) }}" class="btn btn-sm btn-white border-right" title="{{ $p->status_kurasi == 'belum' ? 'Kelola Produk' : 'Lihat Produk' }}">
-                                                        <i data-lucide="{{ $p->status_kurasi == 'belum' ? 'package' : 'eye' }}" class="text-info mr-1"></i> {{ $p->status_kurasi == 'belum' ? 'Kelola' : 'Lihat' }}
+                                            <td class="text-right">
+                                                <div class="table-actions">
+                                                    <a href="{{ route('admin.kurasi.produk', $p->id_periode_kurasi) }}" class="btn-table-action" title="{{ $p->status_kurasi == 'belum' ? 'Kelola Produk' : 'Lihat Produk' }}">
+                                                        <i data-lucide="{{ $p->status_kurasi == 'belum' ? 'package' : 'eye' }}" class="text-primary" aria-hidden="true"></i>
+                                                        <span>{{ $p->status_kurasi == 'belum' ? 'Kelola' : 'Lihat' }}</span>
                                                     </a>
                                                     @if($p->status_kurasi == 'belum')
-                                                    <button class="btn btn-sm btn-white border-right" data-toggle="modal" data-target="#editPeriodeModal{{ $p->id_periode_kurasi }}" title="Edit">
-                                                        <i data-lucide="edit-2" class="text-primary"></i>
-                                                    </button>
-                                                    <button class="btn btn-sm btn-white" data-toggle="modal" data-target="#deletePeriodeModal{{ $p->id_periode_kurasi }}" title="Hapus">
-                                                        <i data-lucide="trash-2" class="text-danger"></i>
-                                                    </button>
+                                                        <button type="button" class="btn-table-action btn-table-action--icon" data-toggle="modal" data-target="#editPeriodeModal{{ $p->id_periode_kurasi }}" title="Edit Periode" aria-label="Edit {{ $p->nama_periode }}">
+                                                            <i data-lucide="pencil" aria-hidden="true"></i>
+                                                        </button>
+                                                        <button type="button" class="btn-table-action btn-table-action--icon btn-table-action--danger" data-toggle="modal" data-target="#deletePeriodeModal{{ $p->id_periode_kurasi }}" title="Hapus Periode" aria-label="Hapus {{ $p->nama_periode }}">
+                                                            <i data-lucide="trash-2" aria-hidden="true"></i>
+                                                        </button>
                                                     @endif
                                                 </div>
                                             </td>
                                         </tr>
-                                    @empty
-                                        <tr>
-                                            <td colspan="7" class="text-center py-5 text-muted">
-                                                <div class="d-flex flex-column align-items-center">
-                                                    <i data-lucide="calendar" class="mb-2" style="width: 32px; height: 32px; opacity: 0.5;"></i>
-                                                    <p class="mb-0">Belum ada data periode kurasi.</p>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    @endforelse
+                                    @endforeach
                                 </tbody>
                             </table>
                         </div>
@@ -163,17 +166,12 @@
 @push('scripts')
 <script>
     $(document).ready(function() {
-        AOS.init({
-            duration: 800,
-            once: true
-        });
-
         $('#tableKurasi').DataTable({
             "language": {
                 "search": "Cari periode:",
                 "lengthMenu": "Tampilkan _MENU_ data",
                 "info": "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
-                "emptyTable": "Belum ada data periode kurasi.",
+                "emptyTable": '<div class="d-flex flex-column align-items-center py-4 text-muted"><i data-lucide="calendar" class="mb-2" style="width: 32px; height: 32px; opacity: 0.5;"></i><p class="mb-0">Belum ada data periode kurasi.</p></div>',
                 "paginate": {
                     "previous": "<i data-lucide='chevron-left'></i>",
                     "next": "<i data-lucide='chevron-right'></i>"
@@ -189,7 +187,9 @@
         });
 
         $(document).on('shown.bs.modal', function() {
-            lucide.createIcons();
+            if (window.lucide && window.lucide.icons) {
+                lucide.createIcons({ icons: lucide.icons });
+            }
         });
     });
 </script>

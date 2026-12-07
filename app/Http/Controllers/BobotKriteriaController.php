@@ -78,13 +78,13 @@ class BobotKriteriaController extends Controller
             $result = $this->ahpService->calculateAndSave($inputPairs, Auth::id());
 
             if ($result['is_consistent']) {
-                $msg = 'Bobot AHP berhasil dihitung dan disimpan secara permanen. Nilai CR konsisten ('.number_format($result['cr'], 3).').';
+                $msg = 'Bobot prioritas kriteria berhasil dihitung dan disimpan. Rasio konsistensi terpenuhi ('.number_format($result['cr'], 3).').';
                 if ($request->ajax()) {
                     return response()->json(['status' => 'success', 'message' => $msg]);
                 }
                 return redirect()->route('admin.bobot.index')->with('success', $msg);
             } else {
-                $msg = 'Peringatan: Nilai Consistency Ratio (CR) tidak konsisten ('.number_format($result['cr'], 3).'). Batas maksimal adalah 0.1. Bobot TIDAK TERSIMPAN, silakan sesuaikan ulang perbandingan kriteria.';
+                $msg = 'Peringatan: Penilaian perbandingan belum konsisten (rasio '.number_format($result['cr'], 3).', batas maksimal 0,10). Bobot belum disimpan; silakan sesuaikan kembali perbandingan kriteria.';
                 if ($request->ajax()) {
                     return response()->json(['status' => 'error', 'message' => $msg]);
                 }

@@ -26,7 +26,7 @@ class KriteriaController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $request->validate([
+        $validated = $request->validate([
             'nama_kriteria' => 'required|string|max:100',
             'aspek' => 'required|in:kualitas_produk,kemasan',
             'deskripsi_kriteria' => 'nullable|string',
@@ -34,7 +34,7 @@ class KriteriaController extends Controller
         ]);
 
         $kriteria = Kriteria::findOrFail($id);
-        $kriteria->update($request->all());
+        $kriteria->update($validated);
 
         return redirect()->back()->with('success', 'Kriteria berhasil diperbarui.');
     }
@@ -44,11 +44,13 @@ class KriteriaController extends Controller
      */
     public function toggleSkala(Request $request)
     {
-        $id_kriteria = $request->id_kriteria;
-        $nilai_skala = $request->nilai_skala;
+        $validated = $request->validate([
+            'id_kriteria' => 'required|integer',
+            'nilai_skala' => 'required|integer|between:1,5',
+        ]);
 
-        $skala = KriteriaSkala::where('id_kriteria', $id_kriteria)
-            ->where('nilai_skala', $nilai_skala)
+        $skala = KriteriaSkala::where('id_kriteria', $validated['id_kriteria'])
+            ->where('nilai_skala', $validated['nilai_skala'])
             ->firstOrFail();
 
         $skala->is_aktif = !$skala->is_aktif;

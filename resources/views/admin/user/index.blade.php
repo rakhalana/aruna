@@ -12,16 +12,19 @@
             <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-0 dashboard-main">
                 @include('layouts.navbar')
 
-                <div class="px-4 py-3 dashboard-content" data-aos="fade-up">
-                    <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="dashboard-content">
+                    <div class="page-header-bar">
                         <div>
-                            <h4 class="font-weight-bold text-primary mb-1">Manajemen Pengguna</h4>
-                            <p class="text-muted small mb-0">Kelola akun administrator dan kurator sistem.</p>
+                            <h1 class="page-title">Manajemen Pengguna</h1>
+                            <p class="page-subtitle">Kelola akun Admin Dinas dan Kurator yang memiliki akses ke sistem.</p>
                         </div>
-                        <button class="btn btn-primary rounded-pill px-4 shadow-sm" data-toggle="modal"
-                            data-target="#modalAddUser">
-                            <i data-lucide="plus-circle" class="mr-2"></i>Tambah Pengguna
-                        </button>
+                        <div class="page-actions">
+                            <button type="button" class="btn-institutional btn-institutional--primary" data-toggle="modal"
+                                data-target="#modalAddUser">
+                                <i data-lucide="plus-circle" aria-hidden="true"></i>
+                                <span>Tambah Pengguna</span>
+                            </button>
+                        </div>
                     </div>
 
                     @if(session('success'))
@@ -55,79 +58,68 @@
                         </div>
                     @endif
 
-                    <div class="card border-0 shadow-sm rounded-lg overflow-hidden">
+                    <div class="card overflow-hidden">
                         <div class="card-body p-0">
                             <div class="table-responsive">
                                 <table class="table table-hover align-middle mb-0" id="tableUser">
-                                    <thead class="bg-light text-muted small uppercase tracking-wider">
+                                    <thead>
                                         <tr>
-                                            <th class="pl-4 py-3" style="width: 50px;">No</th>
-                                            <th class="py-3">Nama & Email</th>
-                                            <th class="py-3">Role</th>
-                                            <th class="py-3">Terakhir Aktif</th>
-                                            <th class="py-3 pr-4 text-right">Aksi</th>
+                                            <th style="width: 64px;">No</th>
+                                            <th>Nama &amp; Email</th>
+                                            <th>Role</th>
+                                            <th>Terakhir Aktif</th>
+                                            <th class="text-right">Aksi</th>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        @forelse($users as $index => $user)
+                                        @foreach($users as $index => $user)
                                             <tr>
-                                                <td class="pl-4 text-muted small">{{ $index + 1 }}</td>
+                                                <td class="text-muted small tabular-nums">{{ $index + 1 }}</td>
                                                 <td>
                                                     <div class="d-flex align-items-center">
-                                                        <div class="avatar-circle mr-3"
-                                                            style="width: 40px; height: 40px; background: #e3f2fd; color: #0d6efd; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: bold;">
+                                                        <div class="avatar-circle mr-3" aria-hidden="true">
                                                             {{ strtoupper(substr($user->name, 0, 1)) }}
                                                         </div>
                                                         <div>
-                                                            <h6 class="mb-0 font-weight-bold text-dark">{{ $user->name }}</h6>
-                                                            <small class="text-muted">{{ $user->email }}</small>
+                                                            <div class="font-weight-bold text-dark">{{ $user->name }}</div>
+                                                            <small style="color: var(--color-ink-secondary);">{{ $user->email }}</small>
                                                         </div>
                                                     </div>
                                                 </td>
                                                 <td>
-                                                    <span
-                                                        class="badge badge-pill {{ $user->role === 'admin' ? 'badge-primary' : 'badge-info' }} px-3 py-2">
-                                                        {{ ucfirst($user->role) }}
+                                                    <span class="status-badge {{ $user->role === 'admin' ? 'status-badge--info' : 'status-badge--success' }}">
+                                                        {{ $user->role === 'admin' ? 'Admin Dinas' : 'Kurator' }}
                                                     </span>
                                                 </td>
                                                 <td>
-                                                    @if($user->last_activity)
+                                                    @if($user->last_login_at)
                                                         <span class="text-dark small">
                                                             <i data-lucide="clock" class="text-muted mr-1"
-                                                                style="width: 14px; height: 14px;"></i>
-                                                            {{ \Carbon\Carbon::createFromTimestamp($user->last_activity)->diffForHumans() }}
+                                                                style="width: 14px; height: 14px;" aria-hidden="true"></i>
+                                                            {{ $user->last_login_at->diffForHumans() }}
                                                         </span>
                                                     @else
-                                                        <span class="text-muted small italic">Tidak ada aktivitas</span>
+                                                        <span class="text-muted small font-italic">Belum pernah login</span>
                                                     @endif
                                                 </td>
-                                                <td class="pr-4 text-right">
-                                                    <div class="btn-group shadow-sm rounded-pill overflow-hidden">
-                                                        <button class="btn btn-sm btn-white border-right" data-toggle="modal"
-                                                            data-target="#modalEditUser-{{ $user->id }}" title="Edit User">
-                                                            <i data-lucide="edit-3" class="text-primary mr-1"
-                                                                style="width: 14px;"></i> Edit
+                                                <td class="text-right">
+                                                    <div class="table-actions">
+                                                        <button type="button" class="btn-table-action" data-toggle="modal"
+                                                            data-target="#modalEditUser-{{ $user->id }}" title="Edit Pengguna">
+                                                            <i data-lucide="pencil" class="text-primary" aria-hidden="true"></i>
+                                                            <span>Edit</span>
                                                         </button>
-                                                        <button class="btn btn-sm btn-white text-danger"
+                                                        <button type="button" class="btn-table-action btn-table-action--danger"
                                                             @if(auth()->id() == $user->id) disabled @else data-toggle="modal"
                                                             data-target="#modalDeleteUser-{{ $user->id }}" @endif
-                                                            title="Hapus User">
-                                                            <i data-lucide="trash-2" class="mr-1" style="width: 14px;"></i>
-                                                            Hapus
+                                                            title="Hapus Pengguna">
+                                                            <i data-lucide="trash-2" aria-hidden="true"></i>
+                                                            <span>Hapus</span>
                                                         </button>
                                                     </div>
                                                 </td>
                                             </tr>
-                                        @empty
-                                            <tr>
-                                                <td colspan="5" class="text-center py-5 text-muted">
-                                                    <div class="d-flex flex-column align-items-center">
-                                                        <i data-lucide="users" class="mb-2" style="width: 32px; height: 32px; opacity: 0.5;"></i>
-                                                        <p class="mb-0">Belum ada data pengguna di sistem.</p>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        @endforelse
+                                        @endforeach
                                     </tbody>
                                 </table>
                             </div>
@@ -156,19 +148,23 @@
                     "search": "Cari user:",
                     "lengthMenu": "Tampilkan _MENU_ data",
                     "info": "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
-                    "emptyTable": "Belum ada data pengguna di sistem.",
+                    "emptyTable": '<div class="d-flex flex-column align-items-center py-4 text-muted"><i data-lucide="users" class="mb-2" style="width: 32px; height: 32px; opacity: 0.5;"></i><p class="mb-0">Belum ada data pengguna di sistem.</p></div>',
                     "paginate": {
                         "previous": "<i data-lucide='chevron-left'></i>",
                         "next": "<i data-lucide='chevron-right'></i>"
                     }
                 },
                 "drawCallback": function () {
-                    lucide.createIcons();
+                    if (window.lucide && window.lucide.icons) {
+                        lucide.createIcons({ icons: lucide.icons });
+                    }
                 }
             });
 
             $(document).on('shown.bs.modal', function () {
-                lucide.createIcons();
+                if (window.lucide && window.lucide.icons) {
+                    lucide.createIcons({ icons: lucide.icons });
+                }
             });
         });
     </script>

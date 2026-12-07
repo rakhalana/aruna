@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class KriteriaSkala extends Model
 {
     protected $table = 'kriteria_skala';
+    protected $primaryKey = 'id_skala';
     
     // Pencatatan waktu di-handle secara otomatis oleh skema database
     public $timestamps = false;
@@ -17,6 +18,10 @@ class KriteriaSkala extends Model
         'nilai_skala',
         'deskripsi_skala',
         'is_aktif'
+    ];
+
+    protected $casts = [
+        'is_aktif' => 'boolean',
     ];
 
     // Relasi balik ke model data kriteria induk

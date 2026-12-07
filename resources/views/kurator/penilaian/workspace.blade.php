@@ -1,6 +1,6 @@
 @extends('base.app')
 
-@section('title', 'Workspace Penilaian - ' . $produkAktif->alternatif->nama_alternatif)
+@section('title', 'Penilaian Produk - ' . ($produkAktif->alternatif->nama_produk ?? $produkAktif->alternatif->nama_alternatif))
 
 @section('class-body', 'workspace-page')
 
@@ -32,9 +32,9 @@
                             <div class="text-center" style="max-width: 440px; width: 100%;">
                                 {{-- Icon --}}
                                 <div class="mb-3">
-                                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 72px; height: 72px; background: linear-gradient(135deg, #28a745, #20c997);">
-                                        <i data-lucide="check" class="text-white" style="width: 36px; height: 36px;"></i>
-                                    </div>
+                                    <span class="selesai-icon-wrapper" aria-hidden="true">
+                                        <i data-lucide="check" style="width: 36px; height: 36px;"></i>
+                                    </span>
                                 </div>
 
                                 {{-- Heading --}}
@@ -45,12 +45,14 @@
                                 </p>
 
                                 {{-- Buttons --}}
-                                <div class="mx-auto-260">
-                                    <a href="{{ route('kurator.penilaian.detail', $periode->id_periode_kurasi) }}" class="btn btn-primary btn-block btn-rounded font-weight-bold py-2 mb-2">
-                                        <i data-lucide="clipboard-check" class="mr-2" style="width: 16px; height: 16px;"></i> Lihat Ringkasan Kurasi
+                                <div class="mx-auto-260 d-flex flex-column" style="gap: 10px;">
+                                    <a href="{{ route('kurator.penilaian.detail', $periode->id_periode_kurasi) }}" class="btn-institutional btn-institutional--primary w-100">
+                                        <i data-lucide="clipboard-check" aria-hidden="true"></i>
+                                        <span>Lihat Ringkasan Kurasi</span>
                                     </a>
-                                    <a href="{{ route('kurator.penilaian.index') }}" class="btn btn-outline-secondary btn-block btn-rounded font-weight-bold py-2">
-                                        <i data-lucide="arrow-left" class="mr-2" style="width: 16px; height: 16px;"></i> Kembali ke Daftar
+                                    <a href="{{ route('kurator.penilaian.index') }}" class="btn-institutional btn-institutional--secondary w-100">
+                                        <i data-lucide="arrow-left" aria-hidden="true"></i>
+                                        <span>Kembali ke Daftar</span>
                                     </a>
                                 </div>
                             </div>
@@ -59,30 +61,30 @@
                         <!-- Scrollable Content -->
                         <div class="panel-kiri-content p-4">
                             <!-- Header Produk -->
-                            <div class="d-flex align-items-center mb-4 pb-4 border-bottom">
-                                <div class="product-img-wrapper product-img-wrapper--lg mr-3 border d-flex align-items-center justify-content-center">
+                            <div class="workspace-product-banner">
+                                <div class="product-img-wrapper product-img-wrapper--lg d-flex align-items-center justify-content-center">
                                     @if($produkAktif->alternatif->foto_produk)
-                                        <img src="{{ Storage::disk('supabase')->url($produkAktif->alternatif->foto_produk) }}" alt="Foto" style="width: 100%; height: 100%; object-fit: cover;">
+                                        <img src="{{ $produkAktif->alternatif->foto_url }}" alt="Foto" style="width: 100%; height: 100%; object-fit: cover;">
                                     @else
-                                        <i data-lucide="image" class="text-muted" style="width: 32px; height: 32px;"></i>
+                                        <i data-lucide="image" class="text-muted" style="width: 32px; height: 32px;" aria-hidden="true"></i>
                                     @endif
                                 </div>
-                                <div>
-                                    <h3 class="font-weight-bold mb-1">{{ $produkAktif->alternatif->nama_produk }}</h3>
-                                    <div class="text-muted d-flex align-items-center">
-                                        <span class="mr-3"><i data-lucide="tag" style="width: 14px; height: 14px; margin-right: 4px;"></i> {{ $produkAktif->alternatif->nama_brand_umkm }}</span>
-                                        <span><i data-lucide="user" style="width: 14px; height: 14px; margin-right: 4px;"></i> {{ $produkAktif->alternatif->nama_pemilik ?? '-' }}</span>
+                                <div style="min-width: 0;">
+                                    <h3 class="font-weight-bold mb-1" style="font-size: var(--font-size-xl); color: var(--color-ink-primary);">{{ $produkAktif->alternatif->nama_produk }}</h3>
+                                    <div class="d-flex flex-wrap align-items-center" style="gap: 16px; color: var(--color-ink-secondary); font-size: var(--font-size-sm);">
+                                        <span class="d-inline-flex align-items-center"><i data-lucide="tag" class="lucide-sm mr-1" aria-hidden="true"></i> {{ $produkAktif->alternatif->nama_brand_umkm }}</span>
+                                        <span class="d-inline-flex align-items-center"><i data-lucide="user" class="lucide-sm mr-1" aria-hidden="true"></i> {{ $produkAktif->alternatif->nama_pemilik ?? '-' }}</span>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Progress Kriteria -->
                             <div class="d-flex justify-content-between align-items-center mb-2">
-                                <h6 class="font-weight-bold mb-0 text-primary">Kriteria Penilaian</h6>
-                                <span class="badge badge-primary px-3 py-2" style="border-radius: 20px;" id="kriteriaProgressText">1 / {{ count($kriteriaList) }}</span>
+                                <h6 class="font-weight-bold mb-0" style="color: var(--color-ink-primary); font-size: var(--font-size-md);">Langkah Penilaian Kriteria</h6>
+                                <span class="status-badge status-badge--info tabular-nums" id="kriteriaProgressText">1 / {{ count($kriteriaList) + 1 }}</span>
                             </div>
-                            <div class="progress mb-4" style="height: 6px; border-radius: 3px;">
-                                <div class="progress-bar bg-primary transition-all" id="kriteriaProgressBar" role="progressbar" style="width: {{ 100 / count($kriteriaList) }}%;"></div>
+                            <div class="progress workspace-progress-bar mb-4">
+                                <div class="progress-bar" id="kriteriaProgressBar" role="progressbar" style="width: {{ 100 / (count($kriteriaList) + 1) }}%;"></div>
                             </div>
 
                             <!-- Form Wizard -->
@@ -92,7 +94,7 @@
                                         $existingValue = isset($penilaianExisting[$kriteria->id_kriteria]) ? $penilaianExisting[$kriteria->id_kriteria]->nilai_input : null;
                                     @endphp
                                     <div class="kriteria-card {{ $index == 0 ? 'active' : '' }}" data-step="{{ $index + 1 }}" data-kriteria-id="{{ $kriteria->id_kriteria }}">
-                                        <div class="card border-0 shadow-sm mb-4" style="border-radius: 12px;">
+                                        <div class="card mb-4">
                                             <div class="card-header bg-white border-bottom-0 pt-4 pb-0">
                                                 <h4 class="font-weight-bold mb-2">{{ $kriteria->nama_kriteria }}</h4>
                                                 <p class="text-muted">{{ $kriteria->deskripsi ?? 'Pilih salah satu skala penilaian yang paling sesuai dengan kondisi aktual produk.' }}</p>
@@ -102,16 +104,16 @@
                                                     @foreach($kriteria->scales as $skala)
                                                         <div class="col-12 mb-3">
                                                             <label class="w-100 m-0">
-                                                                <div class="skala-option p-3 d-flex align-items-center {{ $existingValue == $skala->nilai_skala ? 'selected' : '' }}">
+                                                                <div class="skala-option d-flex align-items-center {{ $existingValue == $skala->nilai_skala ? 'selected' : '' }}">
                                                                     <input type="radio" class="skala-radio" name="kriteria_{{ $kriteria->id_kriteria }}" value="{{ $skala->nilai_skala }}" {{ $existingValue == $skala->nilai_skala ? 'checked' : '' }}>
-                                                                    <div class="d-flex align-items-center justify-content-center bg-light rounded-circle mr-3 border" style="width: 40px; height: 40px; min-width: 40px;">
-                                                                        <span class="font-weight-bold {{ $existingValue == $skala->nilai_skala ? 'text-primary' : 'text-dark' }}">{{ $skala->nilai_skala }}</span>
+                                                                    <div class="skala-num-circle mr-3">
+                                                                        <span>{{ $skala->nilai_skala }}</span>
                                                                     </div>
                                                                     <div class="flex-grow-1">
-                                                                        <span class="d-block text-dark">{{ $skala->deskripsi_skala }}</span>
+                                                                        <span class="d-block skala-desc-text">{{ $skala->deskripsi_skala }}</span>
                                                                     </div>
-                                                                    <div class="check-icon text-primary ml-2" style="display: {{ $existingValue == $skala->nilai_skala ? 'block' : 'none' }};">
-                                                                        <i data-lucide="check-circle" style="width: 24px; height: 24px;"></i>
+                                                                    <div class="check-icon ml-3" style="color: var(--color-primary); display: {{ $existingValue == $skala->nilai_skala ? 'block' : 'none' }};">
+                                                                        <i data-lucide="check-circle" style="width: 24px; height: 24px;" aria-hidden="true"></i>
                                                                     </div>
                                                                 </div>
                                                             </label>
@@ -124,7 +126,7 @@
                                 @endforeach
                                 <!-- Step Catatan -->
                                 <div class="kriteria-card" data-step="{{ count($kriteriaList) + 1 }}" data-kriteria-id="komentar">
-                                    <div class="card border-0 shadow-sm mb-4" style="border-radius: 12px;">
+                                    <div class="card mb-4">
                                         <div class="card-header bg-white border-bottom-0 pt-4 pb-0">
                                             <h4 class="font-weight-bold mb-2">Catatan / Komentar Kurator</h4>
                                             <p class="text-muted">Berikan catatan atau komentar keseluruhan terhadap produk ini (Opsional).</p>
@@ -140,51 +142,55 @@
                         </div>
 
                         <!-- Sticky Footer Buttons -->
-                        <div class="panel-kiri-footer d-flex justify-content-between px-4 py-3 border-top" id="wizardButtons">
-                            <button type="button" class="btn btn-outline-secondary btn-rounded font-weight-bold px-4 py-2" id="btnPrev" style="display: none;">
-                                <i data-lucide="chevron-left" class="mr-1"></i> Sebelumnya
+                        <div class="panel-kiri-footer d-flex justify-content-between align-items-center" id="wizardButtons">
+                            <button type="button" class="btn-institutional btn-institutional--secondary" id="btnPrev" style="display: none;">
+                                <i data-lucide="chevron-left" aria-hidden="true"></i>
+                                <span>Sebelumnya</span>
                             </button>
-                            <button type="button" class="btn btn-primary btn-rounded font-weight-bold px-4 py-2 ml-auto" id="btnNext" disabled>
-                                Selanjutnya <i data-lucide="chevron-right" class="ml-1"></i>
+                            <button type="button" class="btn-institutional btn-institutional--primary ml-auto" id="btnNext" disabled>
+                                <span>Selanjutnya</span>
+                                <i data-lucide="chevron-right" aria-hidden="true"></i>
                             </button>
-                            <button type="button" class="btn btn-success btn-rounded font-weight-bold px-4 py-2 ml-auto" id="btnSimpan" style="display: none;" disabled>
-                                <i data-lucide="save" class="mr-1"></i> Simpan & Lanjut
+                            <button type="button" class="btn-institutional btn-institutional--success ml-auto" id="btnSimpan" style="display: none;" disabled>
+                                <i data-lucide="save" aria-hidden="true"></i>
+                                <span>Simpan & Lanjut</span>
                             </button>
                         </div>
                         @endif
                     </div>
 
                     <!-- Panel Kanan: Daftar Antrean -->
-                    <div class="col-lg-3 panel-kanan d-none d-lg-flex border-left">
-                        <div class="panel-kanan-header px-3 pt-4 pb-2">
-                            <h6 class="font-weight-bold mb-0 text-muted text-uppercase" style="font-size: 12px; letter-spacing: 0.5px;">Antrean Produk</h6>
+                    <div class="col-lg-3 panel-kanan d-none d-lg-flex">
+                        <div class="panel-kanan-header">
+                            <h6>Antrean Produk ({{ count($antreanProduk) }})</h6>
                         </div>
                         
-                        <div class="antrean-list px-3 py-2">
+                        <div class="antrean-list">
                             @foreach($antreanProduk as $index => $item)
                                 <a href="{{ route('kurator.penilaian.workspace', ['id_periode' => $periode->id_periode_kurasi, 'id_alternatif' => $item->id_alternatif]) }}" 
-                                   class="produk-list-item d-flex align-items-center p-2 text-dark {{ $item->id_alternatif == $produkAktif->id_alternatif ? 'active' : '' }}" id="nav-item-{{$item->id_alternatif}}">
-                                    <div class="mr-2 font-weight-bold text-muted" style="min-width: 18px; font-size: 12px;">
+                                   class="produk-list-item d-flex align-items-center {{ $item->id_alternatif == $produkAktif->id_alternatif ? 'active' : '' }}" id="nav-item-{{$item->id_alternatif}}">
+                                    <div class="mr-2 font-weight-bold tabular-nums" style="min-width: 22px; font-size: var(--font-size-xs); color: var(--color-ink-muted);">
                                         {{ $index + 1 }}
                                     </div>
                                     <div class="flex-grow-1 overflow-hidden">
-                                        <h6 class="mb-0 text-truncate font-weight-bold" style="font-size: 13px;">{{ $item->alternatif->nama_produk }}</h6>
-                                        <span class="text-muted text-truncate d-block" style="font-size: 11px;">{{ $item->alternatif->nama_brand_umkm }}</span>
+                                        <div class="text-truncate font-weight-bold" style="font-size: var(--font-size-sm); color: var(--color-ink-primary);">{{ $item->alternatif->nama_produk }}</div>
+                                        <span class="text-truncate d-block" style="font-size: var(--font-size-xs); color: var(--color-ink-secondary);">{{ $item->alternatif->nama_brand_umkm }}</span>
                                     </div>
-                                    <div class="ml-1 status-badge">
+                                    <div class="ml-2 queue-status-icon">
                                         @if($item->is_dinilai)
-                                            <i data-lucide="check-circle-2" class="text-success" style="width: 16px; height: 16px;"></i>
+                                            <i data-lucide="check-circle-2" style="width: 18px; height: 18px; color: var(--color-success);" aria-label="Sudah dinilai"></i>
                                         @else
-                                            <i data-lucide="circle" class="text-muted" style="opacity: 0.3; width: 16px; height: 16px;"></i>
+                                            <i data-lucide="circle" style="width: 18px; height: 18px; color: var(--color-border-strong);" aria-label="Belum dinilai"></i>
                                         @endif
                                     </div>
                                 </a>
                             @endforeach
                         </div>
 
-                        <div class="panel-kanan-footer px-3 py-3 border-top">
-                            <button type="button" class="btn btn-outline-primary btn-block btn-rounded font-weight-bold py-2" style="font-size: 13px;" data-toggle="modal" data-target="#modalSelesaikanKurasi">
-                                Selesaikan Kurasi <i data-lucide="check-square" class="ml-1"></i>
+                        <div class="panel-kanan-footer">
+                            <button type="button" class="btn-institutional btn-institutional--secondary w-100" data-toggle="modal" data-target="#modalSelesaikanKurasi">
+                                <i data-lucide="check-square" aria-hidden="true"></i>
+                                <span>Selesaikan Kurasi</span>
                             </button>
                         </div>
                     </div>
@@ -197,6 +203,7 @@
 
 @push('modal')
     @include('modal.penilaian.selesaikan')
+    @include('modal.penilaian.konfirmasi_simpan')
 @endpush
 
 @push('scripts')
@@ -226,18 +233,24 @@
         // Initialize UI
         updateWizardUI();
 
-        // Handle Skala Option Click
-        $('.skala-option').on('click', function() {
-            $(this).closest('.row').find('.skala-option').removeClass('selected');
-            $(this).closest('.row').find('.check-icon').hide();
-            $(this).closest('.row').find('span.font-weight-bold').removeClass('text-primary').addClass('text-dark');
-            
-            $(this).addClass('selected');
-            $(this).find('.check-icon').show();
-            $(this).find('span.font-weight-bold').removeClass('text-dark').addClass('text-primary');
-            $(this).find('input[type="radio"]').prop('checked', true);
-            
+        // Handle Skala Option Selection (click & keyboard change)
+        function selectSkalaOption($option) {
+            $option.closest('.row').find('.skala-option').removeClass('selected');
+            $option.closest('.row').find('.check-icon').hide();
+
+            $option.addClass('selected');
+            $option.find('.check-icon').show();
+            $option.find('input[type="radio"]').prop('checked', true);
+
             checkStepValidity();
+        }
+
+        $('.skala-option').on('click', function() {
+            selectSkalaOption($(this));
+        });
+
+        $('.skala-radio').on('change', function() {
+            selectSkalaOption($(this).closest('.skala-option'));
         });
 
         // Next Button Click
@@ -261,12 +274,24 @@
             }
         });
 
-        // Simpan & Lanjut Click (Last Step)
+        // Simpan & Lanjut Click (Last Step) - Show confirmation modal
         $('#btnSimpan').on('click', function() {
+            $('#modalKonfirmasiSimpan').modal('show');
+        });
+
+        // Confirm save in modal
+        $('#btnKonfirmasiSimpan').on('click', function() {
             if (isSaving) return;
             
             const $btn = $(this);
+            const $btnSimpan = $('#btnSimpan');
+            
+            // Disable buttons and show spinner
             $btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm mr-2"></span> Menyimpan...');
+            $btnSimpan.prop('disabled', true).html('<span class="spinner-border spinner-border-sm mr-2"></span> Menyimpan...');
+            
+            // Disable modal close buttons to prevent user actions during save
+            $('#modalKonfirmasiSimpan [data-dismiss="modal"]').prop('disabled', true);
             
             saveCurrentStep().then(() => {
                 try {
@@ -290,7 +315,15 @@
                 }
             }).catch((err) => {
                 console.error('[Workspace] Save failed:', err);
-                $btn.prop('disabled', false).html('<i data-lucide="save" class="mr-1"></i> Simpan & Lanjut');
+                
+                // Re-enable and reset buttons
+                $btn.prop('disabled', false).html('<i data-lucide="check" class="mr-1" style="width: 16px; height: 16px;"></i> Ya, Simpan');
+                $btnSimpan.prop('disabled', false).html('<i data-lucide="save" class="mr-1"></i> Simpan & Lanjut');
+                $('#modalKonfirmasiSimpan [data-dismiss="modal"]').prop('disabled', false);
+                
+                // Hide modal on error so user can correct or retry
+                $('#modalKonfirmasiSimpan').modal('hide');
+                
                 if (typeof lucide !== 'undefined') { lucide.createIcons(); }
                 alert('Gagal menyimpan. Silakan coba lagi.');
             });

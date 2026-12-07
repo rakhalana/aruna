@@ -1,0 +1,613 @@
+// ============================================
+// DataTables, Operational Tables & Shared Page Controls
+// Calm Institutional Bento for PNS 30-50
+// ============================================
+.page-header-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+
+    > div:first-child {
+        flex: 1 1 320px;
+        min-width: 0;
+    }
+
+    .page-title {
+        font-size: var(--font-size-xl);
+        font-weight: 700;
+        color: var(--color-ink-primary);
+        line-height: var(--line-height-tight);
+        margin: 0 0 4px;
+    }
+
+    .page-subtitle {
+        font-size: var(--font-size-sm);
+        color: var(--color-ink-secondary);
+        margin: 0;
+    }
+
+    .page-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-3);
+    }
+}
+
+// High-Contrast Bootstrap Alert Alignment (for static & AJAX dynamic alerts)
+.alert {
+    border-radius: var(--radius-md);
+    padding: var(--space-4) var(--space-5);
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+    border-width: 1px;
+    border-style: solid;
+
+    &.alert-success {
+        background-color: var(--color-success-bg);
+        border-color: var(--color-success-border);
+        color: var(--color-success);
+    }
+
+    &.alert-danger {
+        background-color: var(--color-danger-bg);
+        border-color: var(--color-danger-border);
+        color: var(--color-danger);
+    }
+
+    &.alert-warning {
+        background-color: var(--color-warning-bg);
+        border-color: var(--color-warning-border);
+        color: var(--color-warning);
+    }
+
+    &.alert-info {
+        background-color: var(--color-info-bg);
+        border-color: var(--color-info-border);
+        color: var(--color-info);
+    }
+}
+
+// Accessible Nav Tabs (e.g., Bobot AHP)
+.nav-tabs {
+    border-bottom: 1.5px solid var(--color-border);
+    gap: var(--space-2);
+
+    .nav-link {
+        min-height: var(--touch-target-min);
+        padding: 10px var(--space-5);
+        border: 1px solid transparent;
+        border-bottom: 2.5px solid transparent;
+        border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+        font-size: var(--font-size-md);
+        font-weight: 600;
+        color: var(--color-ink-secondary);
+        display: inline-flex;
+        align-items: center;
+        transition: color var(--duration-fast) var(--ease-standard),
+            background-color var(--duration-fast) var(--ease-standard),
+            border-color var(--duration-fast) var(--ease-standard);
+
+        &:hover {
+            color: var(--color-ink-primary);
+            background-color: var(--color-surface-subtle);
+            border-color: transparent;
+        }
+
+        &.active {
+            color: var(--color-primary);
+            background-color: var(--color-surface);
+            border-color: var(--color-border) var(--color-border) transparent;
+            border-bottom: 2.5px solid var(--color-primary);
+        }
+    }
+}
+
+// ============================================
+// Core Operational Table
+// ============================================
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100% !important;
+    color: var(--color-ink-primary);
+
+    thead th {
+        border-top: none;
+        border-bottom: 1px solid var(--color-border);
+        font-weight: 600;
+        text-transform: none;
+        font-size: var(--font-size-xs);
+        letter-spacing: 0;
+        color: var(--color-ink-secondary);
+        padding: 14px var(--space-4);
+        background-color: var(--color-surface-subtle);
+        white-space: nowrap;
+
+        &:first-child {
+            padding-left: var(--space-6);
+            border-top-left-radius: var(--radius-md);
+        }
+
+        &:last-child {
+            padding-right: var(--space-6);
+            border-top-right-radius: var(--radius-md);
+        }
+    }
+
+    tbody {
+        td {
+            padding: 14px var(--space-4);
+            vertical-align: middle;
+            border-top: 1px solid var(--color-border);
+            font-size: var(--font-size-sm);
+            color: var(--color-ink-primary);
+            line-height: 1.45;
+
+            &:first-child {
+                padding-left: var(--space-6);
+            }
+
+            &:last-child {
+                padding-right: var(--space-6);
+            }
+        }
+
+        tr {
+            transition: background-color var(--duration-fast) var(--ease-standard);
+
+            &:hover {
+                background-color: var(--color-surface-subtle);
+
+                td {
+                    background-color: transparent;
+                }
+            }
+
+            &.table-row-muted {
+                background-color: var(--color-surface-subtle);
+                opacity: 0.7;
+            }
+        }
+    }
+
+    // Compact / Nested / Mini Tables (Keterangan Skala, Rubrik Kriteria, Breakdown PM, Matriks AHP)
+    &.table-compact {
+        thead th {
+            padding: 10px 14px;
+            border-radius: 0 !important;
+
+            &:first-child {
+                padding-left: 16px;
+            }
+
+            &:last-child {
+                padding-right: 16px;
+            }
+        }
+
+        tbody td {
+            padding: 10px 14px;
+
+            &:first-child {
+                padding-left: 16px;
+            }
+
+            &:last-child {
+                padding-right: 16px;
+            }
+        }
+    }
+
+    // Safe Sticky Table Header (stays below navbar dropdown z-index 40/1000)
+    .table-sticky-head {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+
+        th {
+            background-color: var(--color-surface-subtle);
+            box-shadow: inset 0 -1px 0 var(--color-border);
+        }
+    }
+
+    // Action Button Group inside Tables
+    .btn-group {
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border-strong);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        box-shadow: none !important;
+
+        .btn {
+            min-height: 38px;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 0 !important;
+            font-size: var(--font-size-xs);
+            font-weight: 600;
+            color: var(--color-ink-primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color var(--duration-fast) var(--ease-standard),
+                color var(--duration-fast) var(--ease-standard);
+
+            &.border-right {
+                border-right: 1px solid var(--color-border) !important;
+            }
+
+            &:hover:not(:disabled) {
+                background-color: var(--color-surface-subtle);
+            }
+
+            &:disabled {
+                opacity: 0.45;
+                cursor: not-allowed;
+            }
+        }
+    }
+}
+
+// ============================================
+// Pill Action Buttons inside Tables (Replaces Cramped .btn-group)
+// ============================================
+.table-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+.btn-table-action {
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border-strong);
+    background-color: var(--color-surface);
+    color: var(--color-ink-primary);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color var(--duration-fast) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard),
+        color var(--duration-fast) var(--ease-standard);
+
+    .lucide {
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+        transition: transform var(--duration-fast) var(--ease-standard);
+    }
+
+    &:hover:not(:disabled) {
+        background-color: var(--color-surface-subtle);
+        border-color: var(--color-ink-muted);
+        color: var(--color-ink-primary);
+        text-decoration: none;
+    }
+
+    &:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+
+    &--icon {
+        min-width: 36px;
+        padding: 0 10px;
+    }
+
+    &--primary {
+        color: var(--color-primary);
+        border-color: var(--color-primary-border);
+
+        &:hover:not(:disabled) {
+            background-color: var(--color-primary-soft);
+            border-color: var(--color-primary);
+            color: var(--color-primary-hover);
+        }
+    }
+
+    &--success {
+        color: var(--color-success);
+        border-color: var(--color-success-border);
+
+        &:hover:not(:disabled) {
+            background-color: var(--color-success-bg);
+            border-color: var(--color-success);
+            color: var(--color-success);
+        }
+    }
+
+    &--danger {
+        color: var(--color-danger);
+        border-color: var(--color-danger-border);
+
+        &:hover:not(:disabled) {
+            background-color: var(--color-danger-bg);
+            border-color: var(--color-danger);
+            color: var(--color-danger);
+        }
+    }
+}
+
+.rotate-180 {
+    transform: rotate(180deg);
+}
+
+.table-validation-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    color: var(--color-ink-secondary);
+
+    .lucide {
+        width: 13px;
+        height: 13px;
+    }
+}
+
+// ============================================
+// DataTables Controls (Search, Length, Pagination)
+// ============================================
+.dataTables_wrapper {
+    > .row {
+        margin-left: 0;
+        margin-right: 0;
+        align-items: center;
+
+        &:last-child {
+            align-items: stretch;
+        }
+
+        > [class*='col-'] {
+            padding-left: 0;
+            padding-right: 0;
+        }
+    }
+
+    .table thead th:first-child,
+    .table thead th:last-child {
+        border-radius: 0;
+    }
+    .dataTables_length,
+    .dataTables_filter {
+        padding: var(--space-4) var(--space-6);
+        display: flex;
+        align-items: center;
+
+        @media (max-width: ($tablet-bkp - 0.02px)) {
+            padding: var(--space-3) var(--space-4);
+            flex-direction: column;
+            align-items: flex-start;
+            gap: var(--space-3);
+            text-align: left;
+        }
+
+        label {
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            color: var(--color-ink-secondary);
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+        }
+
+        select,
+        input {
+            min-height: 42px;
+            border: 1.5px solid var(--color-border-strong);
+            border-radius: var(--radius-pill);
+            padding: 6px 16px;
+            font-size: var(--font-size-sm);
+            color: var(--color-ink-primary);
+            background-color: var(--color-surface-subtle);
+            transition: border-color var(--duration-fast) var(--ease-standard),
+                background-color var(--duration-fast) var(--ease-standard),
+                box-shadow var(--duration-fast) var(--ease-standard);
+
+            &:focus {
+                background-color: var(--color-surface);
+                border-color: var(--color-primary);
+                box-shadow: var(--focus-ring);
+                outline: none;
+            }
+        }
+
+        select {
+            cursor: pointer;
+            display: inline-block !important;
+            width: auto !important;
+            min-width: 72px !important;
+            padding: 6px 30px 6px 12px !important;
+            font-size: var(--font-size-sm) !important;
+            line-height: 1.4 !important;
+            color: var(--color-ink-primary) !important;
+            background: var(--color-surface-subtle) url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5' viewBox='0 0 4 5'%3e%3cpath fill='%234e535c' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e") no-repeat right 12px center/8px 10px !important;
+            border: 1.5px solid var(--color-border-strong) !important;
+            border-radius: var(--radius-pill) !important;
+            appearance: none !important;
+            -webkit-appearance: none !important;
+
+            &:focus {
+                border-color: var(--color-primary) !important;
+                box-shadow: var(--focus-ring) !important;
+                outline: none !important;
+            }
+        }
+    }
+
+    .dataTables_filter {
+        justify-content: flex-end;
+
+        @media (max-width: ($tablet-bkp - 0.02px)) {
+            justify-content: flex-start;
+        }
+
+        input {
+            width: 260px;
+            margin-left: 0;
+
+            @media (max-width: ($mobile-bkp - 0.02px)) {
+                width: 100%;
+                margin-top: var(--space-2);
+            }
+        }
+    }
+
+    .dataTables_info,
+    .dataTables_paginate {
+        height: 100%;
+        padding: var(--space-4) var(--space-6);
+        border-top: 1px solid var(--color-border);
+        display: flex;
+        align-items: center;
+
+        @media (max-width: ($tablet-bkp - 0.02px)) {
+            height: auto;
+            padding: var(--space-3) var(--space-4);
+        }
+    }
+
+    .dataTables_paginate {
+        @media (max-width: ($tablet-bkp - 0.02px)) {
+            border-top: none;
+            padding-top: 0;
+        }
+    }
+
+    .dataTables_info {
+        font-size: var(--font-size-sm);
+        color: var(--color-ink-secondary);
+    }
+
+    .dataTables_paginate {
+        display: flex;
+        justify-content: flex-end;
+
+        @media (max-width: ($tablet-bkp - 0.02px)) {
+            justify-content: flex-start;
+        }
+
+        .pagination {
+            margin-bottom: 0;
+            gap: 6px;
+        }
+
+        .page-item {
+            .page-link {
+                min-width: 40px;
+                min-height: 40px;
+                padding: 0 12px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid var(--color-border);
+                border-radius: var(--radius-pill) !important;
+                color: var(--color-ink-secondary);
+                background-color: var(--color-surface);
+                font-weight: 600;
+                font-size: var(--font-size-sm);
+                font-variant-numeric: tabular-nums;
+                transition: background-color var(--duration-fast) var(--ease-standard),
+                    color var(--duration-fast) var(--ease-standard),
+                    border-color var(--duration-fast) var(--ease-standard);
+
+                &:hover {
+                    background-color: var(--color-surface-subtle);
+                    border-color: var(--color-border-strong);
+                    color: var(--color-primary);
+                }
+
+                .lucide {
+                    width: 16px;
+                    height: 16px;
+                }
+            }
+
+            &.active .page-link {
+                background-color: var(--color-primary);
+                border-color: var(--color-primary);
+                color: #ffffff;
+            }
+
+            &.disabled .page-link {
+                background-color: var(--color-surface-subtle);
+                color: var(--color-ink-muted);
+                opacity: 0.6;
+            }
+        }
+    }
+}
+
+// ============================================
+// Shared Table Utility Classes
+// ============================================
+.bg-primary-light {
+    background-color: var(--color-primary-soft);
+}
+
+// Keep utility class names non-breaking but calm (no forced all-caps tracking)
+.uppercase {
+    text-transform: none;
+}
+
+.tracking-wider {
+    letter-spacing: 0;
+}
+
+.align-middle {
+    vertical-align: middle !important;
+}
+
+.table-img-wrapper {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background-color: var(--color-surface-subtle);
+    border: 1px solid var(--color-border);
+    flex-shrink: 0;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.avatar-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--color-primary-soft);
+    border: 1px solid var(--color-primary-border);
+    color: var(--color-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: var(--font-size-sm);
+    flex-shrink: 0;
+
+    &--sm {
+        width: 34px;
+        height: 34px;
+        font-size: var(--font-size-xs);
+    }
+}

@@ -44,7 +44,7 @@ class PeriodeKurasiController extends Controller
         // Memastikan ada sesi AHP yang aktif sebelum membuat periode kurasi baru
         $activeAHP = AhpSesi::where('status_aktif', true)->first();
         if (!$activeAHP) {
-            return redirect()->back()->with('error', 'Gagal membuat periode: Tidak ada Sesi AHP yang aktif saat ini.');
+            return redirect()->back()->with('error', 'Gagal membuat periode: Bobot prioritas kriteria belum ditetapkan atau belum aktif.');
         }
 
         $tanggal = \Carbon\Carbon::parse($request->tanggal_kurasi);
