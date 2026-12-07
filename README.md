@@ -1,59 +1,41 @@
-# Kurasidss Project
+# SPK Kurasi Produk UMKM Kabupaten Sidoarjo
 
-Sistem Pendukung Keputusan (DSS) untuk Kurasi Produk.
+Sistem Pendukung Keputusan (DSS) berbasis web untuk digitalisasi, pembobotan kriteria, penilaian kurasi, dan pemeringkatan kelayakan produk pangan UMKM Kabupaten Sidoarjo menggunakan metode hybrid **Analytical Hierarchy Process (AHP)** dan **Profile Matching**.
 
-## 🚀 Tahapan Testing & Sharing (Public Access)
+## Ringkasan Fitur Utama
 
-Gunakan langkah-langkah ini untuk membagikan project lokal agar bisa diakses oleh user lain melalui internet untuk keperluan testing.
+- **Manajemen Kriteria & Rubrik (1-5):** Pengelolaan 9 kriteria penilaian (aspek Kualitas Produk dan Kemasan), profil target nilai ideal, serta rubrik skala aktif.
+- **Pembobotan AHP:** Perbandingan berpasangan Skala Saaty, perhitungan eigenvector, dan validasi Consistency Ratio (`CR <= 0.1`) per sesi aktif.
+- **Data Master Produk & Filter Legalitas:** CRUD produk UMKM, import/export Excel (`PhpSpreadsheet`), unggah foto produk, serta verifikasi legalitas wajib (NIB, Sertifikat Halal, dan BPOM atau SP-PIRT).
+- **Periode Kurasi & Workspace Kurator:** Pengelompokan batch kurasi, mekanisme penguncian periode, dan antarmuka penilaian kurator langkah-demi-langkah dengan pelacakan progres real-time.
+- **Hasil Kurasi, Validasi Rekomendasi & Laporan Cetak:** Analisis gap Profile Matching, peringkat kelayakan retail, validasi override bersyarat, dan format laporan cetak dinas.
 
-### 1. Persiapan Environment (Laragon)
-*   **Virtual Host**: Pastikan project bisa diakses di browser lokal melalui `http://kurasidss-raw.test`.
+## Tech Stack (Target v2)
 
-### 2. Instalasi Expose
-Expose digunakan untuk membuat tunnel dari localhost ke internet publik.
+- **Backend:** Laravel 12 (PHP 8.2+)
+- **Frontend & Styling:** Blade Templates, Modular SCSS (`sass-embedded`), Vite 7, Poppins, Lucide Icons, Chart.js
+- **Database:** Neon PostgreSQL (`pdo_pgsql`)
+- **Object Storage:** Neon Object Storage (S3-compatible via `league/flysystem-aws-s3-v3`)
+- **Deployment:** Vercel Serverless (`vercel-php@0.7.4`)
+
+## Dokumentasi Proyek
+
+Seluruh spesifikasi proyek tersimpan di folder `docs/`:
+
+- [Product Requirements Document (PRD)](docs/prd.md)
+- [Design System & UX Guidelines](docs/design.md)
+- [System Architecture](docs/architecture.md)
+- [Panduan Instalasi & Setup Lokal](docs/installation.md)
+
+## Quick Start Lokal
+
 ```bash
-composer global require beyondcode/expose
-```
-`   
-### 3. Konfigurasi Token
-Daftar akun di [sharedwithexpose.com](https://sharedwithexpose.com/) dan masukkan tokennya:
-```bash
-expose token a4f53814-9afe-47fb-a6f6-6221bc59dc40
-```
-
-### 4. Build Assets (Penting)
-Sebelum menjalankan sharing, pastikan asset sudah di-build untuk versi produksi agar CSS/JS bisa terload dengan benar di link publik:
-```bash
-npm run build
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+composer run dev
 ```
 
-### 5. Menjalankan Sharing (Tunneling)
-Jalankan perintah berikut di terminal:
-```bash
-expose share kurasidss-raw.test
-```
-
-### 6. Mengakses Link Publik
-*   Salin **Public URL** yang muncul di terminal (contoh: `https://xxxxxx.sharedwithexpose.com`).
-*   Bagikan link tersebut ke user testing.
-
----
-
-## 🛠 Troubleshooting Tampilan (Layar Putih)
-Jika link sudah bisa diakses tapi tampilan berantakan atau hanya layar putih:
-1. Pastikan sudah menjalankan `npm run build`.
-2. Jangan menggunakan `npm run dev` saat melakukan sharing via Expose.
-3. Pastikan `APP_URL` di file `.env` sudah sesuai (atau biarkan sistem mendeteksi otomatis via Proxy yang sudah dikonfigurasi).
-
----
-
-## 🛠 Tech Stack
-- **Framework**: Laravel 11
-- **Database**: MySQL
-- **Environment**: Laragon (Windows)
-- **Sharing Tool**: Expose by Beyond Code
-
-## 📝 Catatan Penting
-- Pastikan laptop tetap menyala dan terminal tetap terbuka selama proses testing.
-- Database yang digunakan adalah database lokal di laptop Anda.
-- Kecepatan akses tergantung pada koneksi upload internet Anda.
+Lihat [docs/installation.md](docs/installation.md) untuk konfigurasi Neon PostgreSQL, Neon Object Storage, dan troubleshooting lengkap.
