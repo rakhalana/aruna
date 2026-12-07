@@ -70,15 +70,6 @@
                             {{ $roleLabel }}
                         </span>
                     </div>
-                    <div class="dropdown-divider my-2"></div>
-                    <button
-                        type="button"
-                        class="dropdown-item topbar-logout-item"
-                        data-toggle="modal"
-                        data-target="#logoutModal">
-                        <i data-lucide="log-out" aria-hidden="true"></i>
-                        <span>Keluar</span>
-                    </button>
                 </div>
             </div>
         </div>
