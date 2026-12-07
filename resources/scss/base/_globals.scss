@@ -93,7 +93,9 @@ textarea:focus-visible,
 }
 
 .dashboard-content {
-    max-width: 1440px;
+    width: 100%;
+    max-width: 1760px;
+    margin-inline: auto;
 }
 
 // Semantic Alert Banners (Calm Tonal Pills)

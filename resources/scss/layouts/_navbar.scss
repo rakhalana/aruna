@@ -3,8 +3,10 @@
 // Sits directly on Warm Stone canvas (#F1F0EC)
 // ============================================
 .app-topbar {
+    width: 100%;
     padding: 20px var(--space-8) var(--space-2);
-    max-width: 1440px;
+    max-width: 1760px;
+    margin-inline: auto;
     background-color: transparent;
     border-bottom: none;
     display: flex;
