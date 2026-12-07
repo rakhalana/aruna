@@ -170,14 +170,16 @@ class ProdukExcelService
                     }
 
                     if ($imageContents) {
-                        $filename = 'import_' . time() . '_' . uniqid() . '.' . $extension;
+                        $disk = Alternatif::mediaDisk();
+                        $safeExtension = preg_replace('/[^a-z0-9]/', '', strtolower((string) $extension)) ?: 'png';
+                        $filename = 'import_' . time() . '_' . uniqid() . '.' . $safeExtension;
                         $path = 'produk/' . $filename;
                         
                         if ($produk && $produk->foto_produk) {
-                            Storage::disk('supabase')->delete($produk->foto_produk);
+                            Storage::disk($disk)->delete($produk->foto_produk);
                         }
                         
-                        Storage::disk('supabase')->put($path, $imageContents);
+                        Storage::disk($disk)->put($path, $imageContents);
                         $updateData['foto_produk'] = $path;
                     }
                 }

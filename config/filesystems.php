@@ -17,6 +17,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Product Media Disk
+    |--------------------------------------------------------------------------
+    |
+    | Disk used for storing product photos (Neon Object Storage S3 in v2, or
+    | "public" for purely local development without S3 credentials).
+    |
+    */
+
+    'media_disk' => env('MEDIA_DISK', env('FILESYSTEM_DISK', 'neon')),
+
+    /*
+    |--------------------------------------------------------------------------
     | Filesystem Disks
     |--------------------------------------------------------------------------
     |
@@ -60,15 +72,16 @@ return [
             'report' => false,
         ],
 
-        'supabase' => [
+        'neon' => [
             'driver' => 's3',
-            'key' => env('SUPABASE_STORAGE_ACCESS_KEY_ID'),
-            'secret' => env('SUPABASE_STORAGE_SECRET_ACCESS_KEY'),
-            'region' => env('SUPABASE_STORAGE_REGION', 'ap-southeast-1'),
-            'bucket' => env('SUPABASE_STORAGE_BUCKET'),
-            'url' => env('SUPABASE_STORAGE_URL'),
-            'endpoint' => env('SUPABASE_STORAGE_ENDPOINT'),
-            'use_path_style_endpoint' => true,
+            'key' => env('NEON_STORAGE_ACCESS_KEY_ID'),
+            'secret' => env('NEON_STORAGE_SECRET_ACCESS_KEY'),
+            'region' => env('NEON_STORAGE_REGION', 'auto'),
+            'bucket' => env('NEON_STORAGE_BUCKET'),
+            'url' => env('NEON_STORAGE_URL'),
+            'endpoint' => env('NEON_STORAGE_ENDPOINT'),
+            'use_path_style_endpoint' => env('NEON_STORAGE_USE_PATH_STYLE_ENDPOINT', true),
+            'visibility' => 'public',
             'throw' => false,
             'report' => false,
         ],

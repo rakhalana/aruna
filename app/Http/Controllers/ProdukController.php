@@ -9,6 +9,7 @@ use App\Models\PeriodeKurasi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class ProdukController extends Controller
 {
@@ -61,8 +62,9 @@ class ProdukController extends Controller
             
             if ($request->hasFile('foto_produk')) {
                 $file = $request->file('foto_produk');
-                $filename = time() . '_' . $file->getClientOriginalName();
-                $path = $file->storeAs('produk', $filename, 'supabase');
+                $extension = strtolower($file->getClientOriginalExtension() ?: 'jpg');
+                $filename = time() . '_' . Str::uuid()->toString() . '.' . $extension;
+                $path = $file->storeAs('produk', $filename, Alternatif::mediaDisk());
                 $productData['foto_produk'] = $path;
             }
 
@@ -127,16 +129,18 @@ class ProdukController extends Controller
         ]);
 
         $produk = Alternatif::findOrFail($id);
-        $data = $request->except('foto_produk');
+        $data = $request->only(['nama_pemilik', 'deskripsi_produk']);
 
         if ($request->hasFile('foto_produk')) {
+            $disk = Alternatif::mediaDisk();
             if ($produk->foto_produk) {
-                Storage::disk('supabase')->delete($produk->foto_produk);
+                Storage::disk($disk)->delete($produk->foto_produk);
             }
 
             $file = $request->file('foto_produk');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $path = $file->storeAs('produk', $filename, 'supabase');
+            $extension = strtolower($file->getClientOriginalExtension() ?: 'jpg');
+            $filename = time() . '_' . Str::uuid()->toString() . '.' . $extension;
+            $path = $file->storeAs('produk', $filename, $disk);
             $data['foto_produk'] = $path;
         }
 
@@ -150,7 +154,7 @@ class ProdukController extends Controller
         $produk = Alternatif::findOrFail($id);
         
         if ($produk->foto_produk) {
-            Storage::disk('supabase')->delete($produk->foto_produk);
+            Storage::disk(Alternatif::mediaDisk())->delete($produk->foto_produk);
         }
 
         $produk->delete();
