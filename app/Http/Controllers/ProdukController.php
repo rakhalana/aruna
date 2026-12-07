@@ -268,17 +268,57 @@ class ProdukController extends Controller
      */
     public function import(Request $request)
     {
-        $request->validate([
-            'file_excel' => 'required|mimes:xlsx,xls',
+        $maxUpload = ini_get('upload_max_filesize') ?: '2M';
+
+        $validator = \Illuminate\Support\Facades\Validator::make($request->all(), [
+            'file_excel' => 'required|file|mimes:xlsx,xls|max:20480',
+        ], [
+            'file_excel.required' => 'Pilih file Excel (.xlsx atau .xls) terlebih dahulu.',
+            'file_excel.file' => 'File Excel gagal diunggah. Pastikan ukurannya tidak melebihi batas server (' . $maxUpload . ').',
+            'file_excel.uploaded' => 'File Excel gagal diunggah ke server. Pastikan ukurannya tidak melebihi batas server (' . $maxUpload . ').',
+            'file_excel.mimes' => 'Format file harus berupa Excel (.xlsx atau .xls).',
+            'file_excel.max' => 'Ukuran file Excel maksimal 20 MB.',
         ]);
 
+        if ($validator->fails()) {
+            $firstError = $validator->errors()->first('file_excel');
+
+            if ($request->ajax() || $request->expectsJson()) {
+                return response()->json([
+                    'message' => $firstError,
+                    'errors' => $validator->errors(),
+                ], 422);
+            }
+
+            return redirect()->back()->withErrors($validator)->with('error', $firstError);
+        }
+
         $file = $request->file('file_excel');
-        
+
         try {
-            $this->excelService->importData($file->getRealPath());
-            return redirect()->back()->with('success', 'Data produk berhasil diimport.');
-        } catch (\Exception $e) {
-            return redirect()->back()->with('error', 'Gagal mengimport data: ' . $e->getMessage());
+            $summary = $this->excelService->importData($file->getRealPath());
+            $successMsg = 'Data produk berhasil diimport (' . ($summary['total'] ?? 0) . ' produk diproses).';
+
+            if ($request->ajax() || $request->expectsJson()) {
+                session()->flash('success', $successMsg);
+
+                return response()->json([
+                    'message' => $successMsg,
+                    'summary' => $summary,
+                ]);
+            }
+
+            return redirect()->back()->with('success', $successMsg);
+        } catch (\Throwable $e) {
+            $errorMsg = 'Gagal mengimport data: ' . $e->getMessage();
+
+            if ($request->ajax() || $request->expectsJson()) {
+                return response()->json([
+                    'message' => $errorMsg,
+                ], 422);
+            }
+
+            return redirect()->back()->with('error', $errorMsg);
         }
     }
 }

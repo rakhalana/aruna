@@ -37,6 +37,8 @@
                             </div>
                         </div>
 
+                        <div id="importErrorAlert" class="alert alert-danger mt-3 mb-0 d-none" role="alert"></div>
+
                         <div class="modal-legalitas-card modal-legalitas-card--featured mt-3 mb-0">
                             <div class="modal-legalitas-card__title mb-2">Instruksi Import</div>
                             <ul class="small text-muted mb-0 pl-3">
@@ -71,7 +73,9 @@
             let $progressBar = $('#importProgressBar');
             let $progressContainer = $('#importProgressContainer');
             let $progressText = $('#importProgressText');
+            let $errorAlert = $('#importErrorAlert');
 
+            $errorAlert.addClass('d-none').text('');
             $progressBar.css('width', '0%');
             $progressText.text('0% (0 / 0 MB)');
             $progressContainer.fadeIn();
@@ -83,6 +87,7 @@
                 data: formData,
                 contentType: false,
                 processData: false,
+                timeout: 180000,
                 xhr: function () {
                     var xhr = new window.XMLHttpRequest();
                     xhr.upload.addEventListener("progress", function (evt) {
@@ -107,9 +112,17 @@
                 error: function (xhr) {
                     let errorMsg = "Terjadi kesalahan saat import.";
                     if (xhr.status === 413) {
-                        errorMsg = "File terlalu besar untuk diupload.";
+                        errorMsg = "Ukuran file terlalu besar untuk diupload ke server.";
+                    } else if (xhr.status === 419) {
+                        errorMsg = "Sesi halaman sudah kedaluwarsa. Muat ulang halaman lalu coba lagi.";
+                    } else if (xhr.responseJSON) {
+                        if (xhr.responseJSON.errors && xhr.responseJSON.errors.file_excel && xhr.responseJSON.errors.file_excel.length) {
+                            errorMsg = xhr.responseJSON.errors.file_excel[0];
+                        } else if (xhr.responseJSON.message) {
+                            errorMsg = xhr.responseJSON.message;
+                        }
                     }
-                    alert(errorMsg);
+                    $errorAlert.text(errorMsg).removeClass('d-none');
                     $btn.prop('disabled', false).html('<i data-lucide="upload" style="width: 16px;" aria-hidden="true"></i><span>Mulai Import</span>');
                     if (window.lucide && window.lucide.icons) {
                         lucide.createIcons({ icons: lucide.icons });
@@ -117,6 +130,11 @@
                     $progressContainer.hide();
                 }
             });
+        });
+
+        $('#modalImport').on('hidden.bs.modal', function () {
+            $('#importErrorAlert').addClass('d-none').text('');
+            $('#importProgressContainer').hide();
         });
     });
 </script>
