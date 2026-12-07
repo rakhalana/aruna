@@ -72,7 +72,7 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        @forelse($users as $index => $user)
+                                        @foreach($users as $index => $user)
                                             <tr>
                                                 <td class="text-muted small tabular-nums">{{ $index + 1 }}</td>
                                                 <td>
@@ -119,16 +119,7 @@
                                                     </div>
                                                 </td>
                                             </tr>
-                                        @empty
-                                            <tr>
-                                                <td colspan="5" class="text-center py-5 text-muted">
-                                                    <div class="d-flex flex-column align-items-center">
-                                                        <i data-lucide="users" class="mb-2" style="width: 32px; height: 32px; opacity: 0.5;"></i>
-                                                        <p class="mb-0">Belum ada data pengguna di sistem.</p>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        @endforelse
+                                        @endforeach
                                     </tbody>
                                 </table>
                             </div>
@@ -157,7 +148,7 @@
                     "search": "Cari user:",
                     "lengthMenu": "Tampilkan _MENU_ data",
                     "info": "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
-                    "emptyTable": "Belum ada data pengguna di sistem.",
+                    "emptyTable": '<div class="d-flex flex-column align-items-center py-4 text-muted"><i data-lucide="users" class="mb-2" style="width: 32px; height: 32px; opacity: 0.5;"></i><p class="mb-0">Belum ada data pengguna di sistem.</p></div>',
                     "paginate": {
                         "previous": "<i data-lucide='chevron-left'></i>",
                         "next": "<i data-lucide='chevron-right'></i>"

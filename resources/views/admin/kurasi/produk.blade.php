@@ -92,7 +92,7 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        @forelse($alternatifs as $alt)
+                                        @foreach($alternatifs as $alt)
                                             <tr>
                                                 <td>
                                                     @if(!$isReadonly)
@@ -141,16 +141,7 @@
                                                     @endif
                                                 </td>
                                             </tr>
-                                        @empty
-                                            <tr>
-                                                <td colspan="4" class="text-center py-5 text-muted">
-                                                    <div class="d-flex flex-column align-items-center">
-                                                        <i data-lucide="package" class="mb-2" style="width: 32px; height: 32px; opacity: 0.5;"></i>
-                                                        <p class="mb-0">Belum ada data produk di sistem.</p>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        @endforelse
+                                        @endforeach
                                     </tbody>
                                 </table>
                             </div>
@@ -173,7 +164,7 @@
             "ordering": false,
             "language": {
                 "search": "Cari produk:",
-                "emptyTable": "Belum ada data produk di sistem."
+                "emptyTable": '<div class="d-flex flex-column align-items-center py-4 text-muted"><i data-lucide="package" class="mb-2" style="width: 32px; height: 32px; opacity: 0.5;"></i><p class="mb-0">Belum ada data produk di sistem.</p></div>'
             },
             "drawCallback": function() {
                 if (window.lucide && window.lucide.icons) {

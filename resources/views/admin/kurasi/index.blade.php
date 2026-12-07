@@ -79,7 +79,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @forelse($periode as $index => $p)
+                                    @foreach($periode as $index => $p)
                                         <tr>
                                             <td class="text-muted small tabular-nums">{{ $index + 1 }}</td>
                                             <td>
@@ -140,16 +140,7 @@
                                                 </div>
                                             </td>
                                         </tr>
-                                    @empty
-                                        <tr>
-                                            <td colspan="7" class="text-center py-5 text-muted">
-                                                <div class="d-flex flex-column align-items-center">
-                                                    <i data-lucide="calendar" class="mb-2" style="width: 32px; height: 32px; opacity: 0.5;"></i>
-                                                    <p class="mb-0">Belum ada data periode kurasi.</p>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    @endforelse
+                                    @endforeach
                                 </tbody>
                             </table>
                         </div>
@@ -180,7 +171,7 @@
                 "search": "Cari periode:",
                 "lengthMenu": "Tampilkan _MENU_ data",
                 "info": "Menampilkan _START_ sampai _END_ dari _TOTAL_ data",
-                "emptyTable": "Belum ada data periode kurasi.",
+                "emptyTable": '<div class="d-flex flex-column align-items-center py-4 text-muted"><i data-lucide="calendar" class="mb-2" style="width: 32px; height: 32px; opacity: 0.5;"></i><p class="mb-0">Belum ada data periode kurasi.</p></div>',
                 "paginate": {
                     "previous": "<i data-lucide='chevron-left'></i>",
                     "next": "<i data-lucide='chevron-right'></i>"
