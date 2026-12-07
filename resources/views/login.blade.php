@@ -12,7 +12,7 @@
                 <div class="col-lg-5 d-none d-lg-block">
                     <div class="login-left login-left--centered">
                         <div class="login-left-content">
-                            <div class="auth-brand-row auth-brand-row--centered">
+                            <div class="auth-brand-row">
                                 <span class="auth-brand-badge" aria-hidden="true">
                                     <img src="{{ asset('assets/images/aruna-mark.svg') }}" alt="">
                                 </span>
@@ -153,7 +153,6 @@
                                         @csrf
                                         <input type="hidden" name="role" value="admin">
                                         <button type="submit" class="btn-demo-role" data-loading-text="Masuk...">
-                                            <i data-lucide="shield" aria-hidden="true"></i>
                                             <span>Admin Dinas</span>
                                         </button>
                                     </form>
@@ -161,7 +160,6 @@
                                         @csrf
                                         <input type="hidden" name="role" value="kurator">
                                         <button type="submit" class="btn-demo-role" data-loading-text="Masuk...">
-                                            <i data-lucide="clipboard-check" aria-hidden="true"></i>
                                             <span>Kurator</span>
                                         </button>
                                     </form>

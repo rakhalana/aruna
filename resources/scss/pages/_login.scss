@@ -41,27 +41,22 @@
 
         &--centered {
             justify-content: center;
-            align-items: center;
-            text-align: center;
+            align-items: flex-start;
+            text-align: left;
 
             .login-left-content {
                 width: 100%;
-                max-width: 320px;
-                margin: 0 auto;
             }
 
-            .auth-brand-badge {
-                width: 56px;
-                height: 56px;
+            .auth-brand-row {
+                margin-bottom: var(--space-6);
             }
 
             .login-left-title {
-                text-align: center;
                 margin-bottom: var(--space-3);
             }
 
             .login-left-desc {
-                text-align: center;
                 margin-bottom: 0;
             }
         }
@@ -72,14 +67,6 @@
         align-items: center;
         gap: var(--space-3);
         margin-bottom: var(--space-8);
-
-        &--centered {
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            gap: var(--space-3);
-            margin-bottom: var(--space-6);
-        }
     }
 
     .auth-brand-badge {
@@ -466,17 +453,10 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 6px;
         cursor: pointer;
         transition: background-color var(--duration-fast) var(--ease-standard),
             border-color var(--duration-fast) var(--ease-standard),
             color var(--duration-fast) var(--ease-standard);
-
-        .lucide {
-            width: 14px;
-            height: 14px;
-            flex-shrink: 0;
-        }
 
         &:hover:not(:disabled) {
             background-color: var(--color-surface);
