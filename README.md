@@ -54,7 +54,7 @@ Setiap nilai aktual kurator dibandingkan terhadap nilai target kriteria (`Gap = 
 - **Hosting:** Vercel Serverless (`api/index.php` dan `vercel.json`)
 
 ```text
-dss-kurasi-demo/
+aruna/
 ├── api/                 # Entrypoint Vercel Serverless (setup /tmp/storage & error guard)
 ├── app/
 │   ├── Http/

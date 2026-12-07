@@ -32,7 +32,7 @@ flowchart LR
 Struktur direktori proyek telah dirapikan untuk memisahkan dokumentasi, logika domain backend, lapisan styling SCSS 4-lapis, serta arsip dump lama.
 
 ```text
-dss-kurasi-demo/
+aruna/
 ├── api/
 │   └── index.php                  # Entrypoint serverless Vercel (setup /tmp/storage & error guard)
 ├── app/
@@ -184,7 +184,7 @@ Aplikasi tidak membuka public REST API eksternal. Seluruh endpoint didefinisikan
 | :--- | :--- | :--- |
 | **Neon PostgreSQL** | Database relasional utama dengan TLS dan branching (`preview` vs `production`). | Target v2 (menggantikan MySQL / Supabase DB). |
 | **Neon Object Storage** | Penyimpanan berkas foto produk (`produk/*`) melalui protokol S3-compatible (`league/flysystem-aws-s3-v3`). | Target v2 (menggantikan disk `supabase` di [config/filesystems.php](../config/filesystems.php)). |
-| **Vercel Platform** | Hosting serverless PHP (`vercel-php@0.7.4`) dan distribusi aset statis `public/build`. | Aktif pada repository `origin` (`dss-kurasi-demo`). |
+| **Vercel Platform** | Hosting serverless PHP (`vercel-php@0.7.4`) dan distribusi aset statis `public/build`. | Aktif pada repository `origin` (`aruna`). |
 | **Google Fonts (`Poppins`)** | Penyedia berkas font web `Poppins` (bobot 400, 500, 600, 700). | Aktif di [base/app.blade.php](../resources/views/base/app.blade.php). |
 | **SMTP / Mail Provider** | Pengiriman tautan reset kata sandi. | Opsional via konfigurasi `MAIL_*` di `.env` (lokal memakai driver `log`). |
 | **CDN Frontend Libraries** | Bootstrap 4.6, jQuery, DataTables, Select2, Chart.js (pada baseline saat ini). | Aktif; pada v2 library tidak terpakai (seperti AOS dan Swiper) direncanakan dipangkas. |
@@ -193,7 +193,7 @@ Aplikasi tidak membuka public REST API eksternal. Seluruh endpoint didefinisikan
 
 ## 9. Deployment architecture
 
-Deployment berjalan otomatis melalui integrasi Git repository `origin` (`dss-kurasi-demo`) ke **Vercel** berdasarkan [vercel.json](../vercel.json):
+Deployment berjalan otomatis melalui integrasi Git repository `origin` (`aruna`) ke **Vercel** berdasarkan [vercel.json](../vercel.json):
 
 1. **Routing Statis vs Dinamis:**
    - `/build/(.*)` -> dilayani langsung dari `/public/build/$1` melalui `@vercel/static`.

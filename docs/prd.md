@@ -173,7 +173,7 @@ flowchart TD
 - Migrasi database ke **Neon PostgreSQL** dan penyimpanan foto produk ke **Neon Object Storage (S3-compatible)**.
 - Penegakan middleware RBAC penuh untuk seluruh rute Admin dan Kurator.
 - Revamp UI/UX seluruh modul berbasis **Calm Institutional Bento** dengan tipografi **Poppins** untuk persona PNS 30-50 tahun.
-- Verifikasi dan deployment ke Vercel menggunakan repo `dss-kurasi-demo`.
+- Verifikasi dan deployment ke Vercel menggunakan repo `aruna`.
 
 ### Out of Scope (Tidak Termasuk Fase v2)
 
