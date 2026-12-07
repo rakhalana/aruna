@@ -1,42 +1,80 @@
 @extends('base.app')
 
-@section('title', 'Reset Password')
-@section('class-body', 'bg-light')
+@section('title', 'Atur Ulang Kata Sandi')
+@section('class-body', 'auth-body')
 
 @section('content')
-<div class="login-page">
+<main class="login-page">
     <div class="login-wrapper">
-        <div class="card login-card" data-aos="zoom-in" data-aos-duration="800">
+        <div class="login-card">
             <div class="row no-gutters">
-                <!-- Sisi Kiri: Branding & Welcome -->
-                <div class="col-md-5 d-none d-md-block">
+                {{-- Sisi Kiri: Konteks Atur Ulang Kata Sandi --}}
+                <div class="col-lg-5 d-none d-lg-block">
                     <div class="login-left">
-                        <div data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000">
-                            <img src="{{ asset('assets/images/logo.png') }}" alt="Logo" class="brand-logo">
-                            <h2>Atur Ulang Password</h2>
-                            <p>
-                                Masukkan password baru Anda untuk memulihkan akses ke akun dashboard Kurasi UMKM.
+                        <div>
+                            <div class="auth-brand-row">
+                                <span class="auth-brand-badge" aria-hidden="true">
+                                    @if(file_exists(public_path('assets/images/logo.png')))
+                                        <img src="{{ asset('assets/images/logo.png') }}" alt="">
+                                    @else
+                                        <i data-lucide="shield-check"></i>
+                                    @endif
+                                </span>
+                                <div>
+                                    <div class="auth-brand-org">Kurasi Produk UMKM</div>
+                                    <div class="auth-brand-sub">Kabupaten Sidoarjo</div>
+                                </div>
+                            </div>
+
+                            <h1 class="login-left-title">Atur Ulang Kata Sandi</h1>
+                            <p class="login-left-desc">
+                                Buat kata sandi baru untuk memulihkan akses Anda ke portal SPK Kurasi Produk UMKM Kabupaten Sidoarjo.
                             </p>
                         </div>
+
+                        <ul class="auth-pillars">
+                            <li>
+                                <span class="auth-pillar-icon" aria-hidden="true"><i data-lucide="key-round"></i></span>
+                                <span>Minimal 8 karakter dengan kombinasi huruf dan angka</span>
+                            </li>
+                            <li>
+                                <span class="auth-pillar-icon" aria-hidden="true"><i data-lucide="shield-check"></i></span>
+                                <span>Setelah disimpan, masuk kembali menggunakan kata sandi baru</span>
+                            </li>
+                        </ul>
                     </div>
                 </div>
 
-                <!-- Sisi Kanan: Form Reset Password -->
-                <div class="col-md-7">
+                {{-- Sisi Kanan: Formulir Kata Sandi Baru --}}
+                <div class="col-lg-7">
                     <div class="login-right">
-                        <div class="login-form-wrap" data-aos="fade-left" data-aos-delay="400" data-aos-duration="1000">
-                            <h3>Password Baru</h3>
-                            <p class="subtitle">Buat password yang kuat dan mudah diingat</p>
+                        <div class="login-form-wrap">
+                            <div class="auth-mobile-brand d-lg-none">
+                                <span class="auth-brand-badge" aria-hidden="true">
+                                    @if(file_exists(public_path('assets/images/logo.png')))
+                                        <img src="{{ asset('assets/images/logo.png') }}" alt="">
+                                    @else
+                                        <i data-lucide="shield-check"></i>
+                                    @endif
+                                </span>
+                                <div>
+                                    <div class="auth-brand-org">SPK Kurasi Produk UMKM</div>
+                                    <div class="auth-brand-sub">Kabupaten Sidoarjo</div>
+                                </div>
+                            </div>
 
-                            <form action="{{ route('password.update') }}" method="POST">
+                            <h2 class="auth-heading">Buat Kata Sandi Baru</h2>
+                            <p class="auth-subtitle">Pastikan kata sandi mudah diingat namun aman digunakan.</p>
+
+                            <form action="{{ route('password.update') }}" method="POST" data-submit-loading>
                                 @csrf
                                 <input type="hidden" name="token" value="{{ $token }}">
 
                                 <div class="form-group">
-                                    <label for="email">Email</label>
-                                    <div class="input-group">
+                                    <label for="email">Alamat Email</label>
+                                    <div class="input-group auth-input-group @error('email') is-invalid-group @enderror">
                                         <div class="input-group-prepend">
-                                            <span class="input-group-text">
+                                            <span class="input-group-text" aria-hidden="true">
                                                 <i data-lucide="mail"></i>
                                             </span>
                                         </div>
@@ -44,25 +82,27 @@
                                             type="email"
                                             name="email"
                                             id="email"
-                                            class="form-control @error('email') is-invalid @enderror"
+                                            class="form-control"
                                             value="{{ old('email', $email) }}"
-                                            placeholder="Masukkan email"
+                                            autocomplete="email"
+                                            @error('email') aria-invalid="true" aria-describedby="email-error" @enderror
                                             required
                                             readonly
                                         >
                                     </div>
                                     @error('email')
-                                        <div class="text-danger small mt-1 pl-1">
-                                            <i data-lucide="alert-circle" class="lucide-xs mr-1"></i> {{ $message }}
+                                        <div id="email-error" class="auth-field-error" role="alert">
+                                            <i data-lucide="alert-circle" class="lucide-sm" aria-hidden="true"></i>
+                                            <span>{{ $message }}</span>
                                         </div>
                                     @enderror
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="password">Password Baru</label>
-                                    <div class="input-group">
+                                    <label for="password">Kata Sandi Baru</label>
+                                    <div class="input-group auth-input-group @error('password') is-invalid-group @enderror">
                                         <div class="input-group-prepend">
-                                            <span class="input-group-text">
+                                            <span class="input-group-text" aria-hidden="true">
                                                 <i data-lucide="lock"></i>
                                             </span>
                                         </div>
@@ -70,29 +110,35 @@
                                             type="password"
                                             name="password"
                                             id="password"
-                                            class="form-control @error('password') is-invalid @enderror"
-                                            placeholder="Masukkan password baru"
+                                            class="form-control"
+                                            placeholder="Minimal 8 karakter"
+                                            autocomplete="new-password"
+                                            @error('password') aria-invalid="true" aria-describedby="password-error" @enderror
                                             required
                                             autofocus
                                         >
-                                        <div class="input-group-append">
-                                            <button class="btn btn-outline-light border-left-0 btn-toggle-password" type="button" style="border: 1px solid #ced4da; border-left: none; background: white;">
-                                                <i data-lucide="eye" class="text-muted"></i>
-                                            </button>
-                                        </div>
+                                        <button
+                                            class="btn-toggle-password"
+                                            type="button"
+                                            aria-label="Tampilkan kata sandi"
+                                            aria-pressed="false">
+                                            <i data-lucide="eye" aria-hidden="true"></i>
+                                        </button>
                                     </div>
+                                    <div class="auth-field-help">Minimal 8 karakter, kombinasikan huruf dan angka.</div>
                                     @error('password')
-                                        <div class="text-danger small mt-1 pl-1">
-                                            <i data-lucide="alert-circle" class="lucide-xs mr-1"></i> {{ $message }}
+                                        <div id="password-error" class="auth-field-error" role="alert">
+                                            <i data-lucide="alert-circle" class="lucide-sm" aria-hidden="true"></i>
+                                            <span>{{ $message }}</span>
                                         </div>
                                     @enderror
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="password_confirmation">Konfirmasi Password Baru</label>
-                                    <div class="input-group">
+                                    <label for="password_confirmation">Konfirmasi Kata Sandi Baru</label>
+                                    <div class="input-group auth-input-group">
                                         <div class="input-group-prepend">
-                                            <span class="input-group-text">
+                                            <span class="input-group-text" aria-hidden="true">
                                                 <i data-lucide="check-square"></i>
                                             </span>
                                         </div>
@@ -101,25 +147,28 @@
                                             name="password_confirmation"
                                             id="password_confirmation"
                                             class="form-control"
-                                            placeholder="Ulangi password baru"
+                                            placeholder="Ulangi kata sandi baru"
+                                            autocomplete="new-password"
                                             required
                                         >
-                                        <div class="input-group-append">
-                                            <button class="btn btn-outline-light border-left-0 btn-toggle-password" type="button" style="border: 1px solid #ced4da; border-left: none; background: white;">
-                                                <i data-lucide="eye" class="text-muted"></i>
-                                            </button>
-                                        </div>
+                                        <button
+                                            class="btn-toggle-password"
+                                            type="button"
+                                            aria-label="Tampilkan konfirmasi kata sandi"
+                                            aria-pressed="false">
+                                            <i data-lucide="eye" aria-hidden="true"></i>
+                                        </button>
                                     </div>
                                 </div>
 
-                                <button type="submit" class="btn btn-dark btn-block btn-login mt-4">
-                                    <span>Simpan Perubahan Password</span>
-                                    <i data-lucide="save" class="ml-2"></i>
+                                <button type="submit" class="btn-login mt-2" data-loading-text="Menyimpan kata sandi...">
+                                    <span>Simpan Kata Sandi Baru</span>
+                                    <i data-lucide="save" aria-hidden="true"></i>
                                 </button>
                             </form>
 
                             <div class="login-footer-text">
-                                &copy; {{ date('Y') }} SPK Kurasi UMKM. All rights reserved.
+                                &copy; {{ date('Y') }} SPK Kurasi Produk UMKM Kabupaten Sidoarjo
                             </div>
                         </div>
                     </div>
@@ -127,15 +176,5 @@
             </div>
         </div>
     </div>
-</div>
+</main>
 @endsection
-
-@push('scripts')
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        if (typeof AOS !== 'undefined') {
-            AOS.refresh();
-        }
-    });
-</script>
-@endpush

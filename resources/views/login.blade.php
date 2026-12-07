@@ -1,53 +1,83 @@
 @extends('base.app')
 
-@section('title', 'Login')
-@section('class-body', 'bg-light')
+@section('title', 'Masuk Sistem')
+@section('class-body', 'auth-body')
 
 @section('content')
-<div class="login-page">
+<main class="login-page">
     <div class="login-wrapper">
-        <div class="card login-card" data-aos="zoom-in" data-aos-duration="800">
+        <div class="login-card">
             <div class="row no-gutters">
-                <!-- Sisi Kiri: Branding & Welcome -->
-                <div class="col-md-5 d-none d-md-block">
+                {{-- Sisi Kiri: Identitas Instansi & Ringkasan Sistem --}}
+                <div class="col-lg-5 d-none d-lg-block">
                     <div class="login-left">
-                        <div data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000">
-                            <img src="{{ asset('assets/images/logo.png') }}" alt="Logo" class="brand-logo">
-                            <h2>Sistem Pendukung Keputusan Kurasi Produk UMKM</h2>
-                            <p>
-                                Selamat datang kembali di portal manajemen data kurasi UMKM. Akses dashboard untuk mengelola penilaian produk.
+                        <div>
+                            <div class="auth-brand-row">
+                                <span class="auth-brand-badge" aria-hidden="true">
+                                    <img src="{{ asset('assets/images/aruna-mark.svg') }}" alt="">
+                                </span>
+                                <div>
+                                    <div class="auth-brand-org">ARUNA</div>
+                                    <div class="auth-brand-sub">Kurasi Produk UMKM &middot; Kab. Sidoarjo</div>
+                                </div>
+                            </div>
+
+                            <h1 class="login-left-title">Sistem Pendukung Keputusan Kurasi Produk UMKM</h1>
+                            <p class="login-left-desc">
+                                Portal operasional untuk pengelolaan kriteria, pembobotan AHP, penilaian kurator, dan pemeringkatan kelayakan produk pangan menuju pasar retail.
                             </p>
                         </div>
+
+                        <ul class="auth-pillars">
+                            <li>
+                                <span class="auth-pillar-icon" aria-hidden="true"><i data-lucide="scale"></i></span>
+                                <span>Pembobotan AHP teruji konsistensi (CR &le; 0,10)</span>
+                            </li>
+                            <li>
+                                <span class="auth-pillar-icon" aria-hidden="true"><i data-lucide="clipboard-check"></i></span>
+                                <span>Filter legalitas wajib dan Profile Matching</span>
+                            </li>
+                            <li>
+                                <span class="auth-pillar-icon" aria-hidden="true"><i data-lucide="printer"></i></span>
+                                <span>Laporan peringkat dan evaluasi siap cetak</span>
+                            </li>
+                        </ul>
                     </div>
                 </div>
 
-                <!-- Sisi Kanan: Form Login -->
-                <div class="col-md-7">
+                {{-- Sisi Kanan: Formulir Masuk --}}
+                <div class="col-lg-7">
                     <div class="login-right">
-                        <div class="login-form-wrap" data-aos="fade-left" data-aos-delay="400" data-aos-duration="1000">
-                            <h3>Login</h3>
-                            <p class="subtitle">Masuk ke akun Anda untuk melanjutkan</p>
+                        <div class="login-form-wrap">
+                            {{-- Identitas ringkas pada layar tablet & mobile --}}
+                            <div class="auth-mobile-brand d-lg-none">
+                                <span class="auth-brand-badge" aria-hidden="true">
+                                    <img src="{{ asset('assets/images/aruna-mark.svg') }}" alt="">
+                                </span>
+                                <div>
+                                    <div class="auth-brand-org">ARUNA</div>
+                                    <div class="auth-brand-sub">Kurasi Produk UMKM &middot; Kab. Sidoarjo</div>
+                                </div>
+                            </div>
 
-                            <form action="{{ route('login') }}" method="POST">
+                            <h2 class="auth-heading">Masuk ke Sistem</h2>
+                            <p class="auth-subtitle">Gunakan akun Admin Dinas atau Kurator yang terdaftar.</p>
+
+                            @if (session('status'))
+                                <div class="alert-institutional alert-institutional--success mb-4" role="status">
+                                    <i data-lucide="check-circle" aria-hidden="true"></i>
+                                    <span>{{ session('status') }}</span>
+                                </div>
+                            @endif
+
+                            <form action="{{ route('login') }}" method="POST" data-submit-loading>
                                 @csrf
 
-                                @if (session('status'))
-                                    <div class="alert alert-success alert-dismissible fade show mb-4 border-0 shadow-sm" role="alert" style="border-radius: 12px;">
-                                        <div class="d-flex align-items-center">
-                                            <i data-lucide="check-circle" class="mr-2 lucide-sm"></i>
-                                            <span>{{ session('status') }}</span>
-                                        </div>
-                                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                            <span aria-hidden="true">&times;</span>
-                                        </button>
-                                    </div>
-                                @endif
-
                                 <div class="form-group">
-                                    <label for="email">Email</label>
-                                    <div class="input-group">
+                                    <label for="email">Alamat Email</label>
+                                    <div class="input-group auth-input-group @error('email') is-invalid-group @enderror">
                                         <div class="input-group-prepend">
-                                            <span class="input-group-text">
+                                            <span class="input-group-text" aria-hidden="true">
                                                 <i data-lucide="mail"></i>
                                             </span>
                                         </div>
@@ -55,25 +85,28 @@
                                             type="email"
                                             name="email"
                                             id="email"
-                                            class="form-control @error('email') is-invalid @enderror"
+                                            class="form-control"
                                             value="{{ old('email', request()->cookie('remember_email')) }}"
-                                            placeholder="Masukkan email"
+                                            placeholder="nama@instansi.go.id"
+                                            autocomplete="email"
+                                            @error('email') aria-invalid="true" aria-describedby="email-error" @enderror
                                             required
                                             autofocus
                                         >
                                     </div>
                                     @error('email')
-                                        <div class="text-danger small mt-1 pl-1">
-                                            <i data-lucide="alert-circle" class="lucide-xs mr-1"></i> {{ $message }}
+                                        <div id="email-error" class="auth-field-error" role="alert">
+                                            <i data-lucide="alert-circle" class="lucide-sm" aria-hidden="true"></i>
+                                            <span>{{ $message }}</span>
                                         </div>
                                     @enderror
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="password">Password</label>
-                                    <div class="input-group">
+                                    <label for="password">Kata Sandi</label>
+                                    <div class="input-group auth-input-group @error('password') is-invalid-group @enderror">
                                         <div class="input-group-prepend">
-                                            <span class="input-group-text">
+                                            <span class="input-group-text" aria-hidden="true">
                                                 <i data-lucide="lock"></i>
                                             </span>
                                         </div>
@@ -81,24 +114,29 @@
                                             type="password"
                                             name="password"
                                             id="password"
-                                            class="form-control @error('password') is-invalid @enderror"
-                                            placeholder="Masukkan password"
+                                            class="form-control"
+                                            placeholder="Masukkan kata sandi"
+                                            autocomplete="current-password"
+                                            @error('password') aria-invalid="true" aria-describedby="password-error" @enderror
                                             required
                                         >
-                                        <div class="input-group-append">
-                                            <button class="btn btn-outline-light border-left-0 btn-toggle-password" type="button" style="border: 1px solid #ced4da; border-left: none; background: white;">
-                                                <i data-lucide="eye" class="text-muted"></i>
-                                            </button>
-                                        </div>
+                                        <button
+                                            class="btn-toggle-password"
+                                            type="button"
+                                            aria-label="Tampilkan kata sandi"
+                                            aria-pressed="false">
+                                            <i data-lucide="eye" aria-hidden="true"></i>
+                                        </button>
                                     </div>
                                     @error('password')
-                                        <div class="text-danger small mt-1 pl-1">
-                                            <i data-lucide="alert-circle" class="lucide-xs mr-1"></i> {{ $message }}
+                                        <div id="password-error" class="auth-field-error" role="alert">
+                                            <i data-lucide="alert-circle" class="lucide-sm" aria-hidden="true"></i>
+                                            <span>{{ $message }}</span>
                                         </div>
                                     @enderror
                                 </div>
 
-                                <div class="form-group d-flex justify-content-between align-items-center mt-4">
+                                <div class="auth-options-row">
                                     <div class="custom-control custom-checkbox">
                                         <input
                                             type="checkbox"
@@ -108,21 +146,21 @@
                                             {{ request()->cookie('remember_email') ? 'checked' : '' }}
                                         >
                                         <label class="custom-control-label" for="remember">
-                                            Ingat Saya
+                                            Ingat saya di perangkat ini
                                         </label>
                                     </div>
 
-                                    <a href="{{ route('password.request') }}" class="forgot-link">Lupa Password?</a>
+                                    <a href="{{ route('password.request') }}" class="forgot-link">Lupa Kata Sandi?</a>
                                 </div>
 
-                                <button type="submit" class="btn btn-dark btn-block btn-login mt-4">
+                                <button type="submit" class="btn-login" data-loading-text="Memeriksa akun...">
                                     <span>Masuk ke Dashboard</span>
-                                    <i data-lucide="log-in" class="ml-2"></i>
+                                    <i data-lucide="log-in" aria-hidden="true"></i>
                                 </button>
                             </form>
 
                             <div class="login-footer-text">
-                                &copy; {{ date('Y') }} SPK Kurasi UMKM. All rights reserved.
+                                &copy; {{ date('Y') }} ARUNA &middot; SPK Kurasi Produk UMKM Kabupaten Sidoarjo
                             </div>
                         </div>
                     </div>
@@ -130,16 +168,5 @@
             </div>
         </div>
     </div>
-</div>
+</main>
 @endsection
-
-@push('scripts')
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        // Trigger AOS again to be sure
-        if (typeof AOS !== 'undefined') {
-            AOS.refresh();
-        }
-    });
-</script>
-@endpush
