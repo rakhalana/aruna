@@ -176,14 +176,29 @@ class PenilaianKuratorController extends Controller
         ]);
 
         $userId = Auth::id();
-        
+        $periode = PeriodeKurasi::findOrFail($id_periode);
+
+        if ($periode->id_kurator !== null && (int) $periode->id_kurator !== (int) $userId) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Anda tidak memiliki akses ke periode kurasi ini.',
+            ], 403);
+        }
+
+        if ($periode->status_kurasi === 'selesai') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Periode kurasi sudah selesai sehingga nilai tidak dapat diubah.',
+            ], 403);
+        }
+
         $periodeAlternatif = PeriodeAlternatif::where('id_periode_kurasi', $id_periode)
             ->where('id_alternatif', $id_alternatif)
+            ->where('status_lolos_legalitas', true)
             ->firstOrFail();
 
         // Menugaskan kurator ke periode kurasi secara otomatis jika sebelumnya belum di-assign
-        $periode = PeriodeKurasi::find($id_periode);
-        if ($periode && $periode->id_kurator == null) {
+        if ($periode->id_kurator === null) {
             $periode->update(['id_kurator' => $userId]);
         }
 
@@ -201,7 +216,7 @@ class PenilaianKuratorController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Nilai berhasil disimpan',
-            'data' => $penilaian
+            'data' => $penilaian,
         ]);
     }
 
@@ -214,12 +229,29 @@ class PenilaianKuratorController extends Controller
             'catatan_kurator' => 'nullable|string',
         ]);
 
+        $userId = Auth::id();
+        $periode = PeriodeKurasi::findOrFail($id_periode);
+
+        if ($periode->id_kurator !== null && (int) $periode->id_kurator !== (int) $userId) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Anda tidak memiliki akses ke periode kurasi ini.',
+            ], 403);
+        }
+
+        if ($periode->status_kurasi === 'selesai') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Periode kurasi sudah selesai sehingga catatan tidak dapat diubah.',
+            ], 403);
+        }
+
         $periodeAlternatif = PeriodeAlternatif::where('id_periode_kurasi', $id_periode)
             ->where('id_alternatif', $id_alternatif)
             ->firstOrFail();
 
         $periodeAlternatif->update([
-            'catatan_kurator' => $request->catatan_kurator
+            'catatan_kurator' => $request->catatan_kurator,
         ]);
 
         return response()->json([
