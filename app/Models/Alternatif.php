@@ -46,7 +46,13 @@ class Alternatif extends Model
             return $this->foto_produk;
         }
 
-        return Storage::disk(self::mediaDisk())->url($this->foto_produk);
+        $storage = Storage::disk(self::mediaDisk());
+
+        if ($storage->providesTemporaryUrls()) {
+            return $storage->temporaryUrl($this->foto_produk, now()->addHours(2));
+        }
+
+        return $storage->url($this->foto_produk);
     }
 
     // Relasi satu-ke-satu ke dokumen data legalitas produk
