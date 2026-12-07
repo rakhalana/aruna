@@ -2,7 +2,7 @@
 
 ## 1. Product overview
 
-**ARUNA** (*Asesmen, Ranking UMKM, & Nilai Akurat*) adalah aplikasi web Sistem Pendukung Keputusan (DSS) untuk Dinas terkait di Kabupaten Sidoarjo dalam menyaring dan memeringkat kelayakan produk pangan UMKM menuju pasar retail modern.
+**ARUNA** adalah aplikasi web Sistem Pendukung Keputusan (DSS) untuk Dinas terkait di Kabupaten Sidoarjo dalam menyaring dan memeringkat kelayakan produk pangan UMKM menuju pasar retail modern.
 
 Sistem menggabungkan dua metode komputasi secara berurutan:
 
