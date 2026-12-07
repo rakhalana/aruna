@@ -15,7 +15,7 @@
                         <div>
                             <h1 class="page-title">Tentang ARUNA</h1>
                             <p class="page-subtitle">
-                                Pengenalan sistem pendukung keputusan kurasi produk UMKM dan panduan cara kerjanya untuk Admin dan Kurator.
+                                Pengenalan sistem pendukung keputusan evaluasi UMKM Pangan dan panduan cara kerjanya untuk Admin dan Kurator.
                             </p>
                         </div>
                         <div class="page-actions">
@@ -39,10 +39,10 @@
                             <div>
                                 <h2 class="tentang-hero-title">Apa itu ARUNA?</h2>
                                 <p class="tentang-hero-copy">
-                                    <strong>ARUNA</strong> adalah aplikasi Sistem Pendukung Keputusan (SPK) yang membantu Dinas di Kabupaten Sidoarjo menyaring dan memeringkat kelayakan produk pangan UMKM sebelum masuk ke pasar ritel modern.
+                                    <strong>ARUNA</strong> adalah aplikasi Sistem Pendukung Keputusan (SPK) yang membantu Dinas di Kabupaten Sidoarjo mengevaluasi, menyaring, dan memeringkat kelayakan produk makanan UMKM Pangan sebelum masuk ke pasar ritel modern.
                                 </p>
                                 <p class="tentang-hero-copy">
-                                    Penilaian di ARUNA memadukan pemeriksaan dokumen izin usaha dengan perhitungan skor terstandar. Hasil akhirnya transparan karena setiap skor, peringkat, dan kekurangan produk dapat dilihat langsung oleh Admin maupun Kurator.
+                                    Evaluasi UMKM Pangan di ARUNA memadukan pemeriksaan dokumen izin usaha dan pangan dengan perhitungan skor terstandar. Hasil akhirnya transparan karena setiap skor, peringkat, dan kekurangan produk makanan dapat dilihat langsung oleh Admin maupun Kurator.
                                 </p>
                             </div>
 
@@ -78,7 +78,7 @@
                                             </span>
                                         </div>
                                         <p class="tentang-role-desc">
-                                            Mengelola data produk UMKM beserta kelengkapan legalitasnya, menyusun kriteria dan bobot prioritas antar kriteria, membuat jadwal periode kurasi, serta menugaskan kurator.
+                                            Mengelola data produk UMKM Pangan beserta kelengkapan legalitasnya, menyusun kriteria dan bobot prioritas antar kriteria, membuat jadwal periode kurasi, serta menugaskan kurator.
                                         </p>
                                     </div>
 
@@ -89,7 +89,7 @@
                                             </span>
                                         </div>
                                         <p class="tentang-role-desc">
-                                            Menilai produk yang telah lolos syarat legalitas sesuai kondisi nyata di lapangan, menuliskan catatan perbaikan untuk pelaku UMKM, dan memvalidasi produk berstatus bersyarat.
+                                            Mengevaluasi produk makanan UMKM Pangan yang telah lolos syarat legalitas sesuai kondisi nyata di lapangan, menuliskan catatan perbaikan untuk pelaku usaha, dan memvalidasi produk berstatus bersyarat.
                                         </p>
                                     </div>
                                 </div>
@@ -185,7 +185,7 @@
                                     </div>
                                     <h3 class="tentang-step-title">Pendataan Produk dan Penyaringan Legalitas</h3>
                                     <p class="tentang-step-desc">
-                                        Admin menginput data produk UMKM (satuan atau impor Excel) beserta dokumen wajib: <strong>NIB</strong>, <strong>Sertifikat Halal</strong>, dan minimal satu izin edar (<strong>BPOM</strong> atau <strong>SP-PIRT</strong>). Produk yang izinnya belum lengkap otomatis tertahan di penyaringan awal.
+                                        Admin menginput data produk UMKM Pangan (satuan atau impor Excel) beserta dokumen wajib: <strong>NIB</strong>, <strong>Sertifikat Halal</strong>, dan minimal satu izin edar (<strong>BPOM</strong> atau <strong>SP-PIRT</strong>). Produk makanan yang izinnya belum lengkap otomatis tertahan di penyaringan awal.
                                     </p>
                                 </li>
 
@@ -207,7 +207,7 @@
                                     </div>
                                     <h3 class="tentang-step-title">Pembuatan Periode dan Peserta Kurasi</h3>
                                     <p class="tentang-step-desc">
-                                        Admin membuat jadwal pada menu <strong>Periode Kurasi</strong>, memilih produk UMKM peserta, dan menugaskan Kurator. Saat Kurator mulai menilai, daftar peserta periode otomatis terkunci agar penilaian tetap adil.
+                                        Admin membuat jadwal pada menu <strong>Periode Kurasi</strong>, memilih produk UMKM Pangan peserta, dan menugaskan Kurator. Saat Kurator mulai menilai, daftar peserta periode otomatis terkunci agar proses evaluasi tetap adil.
                                     </p>
                                 </li>
 

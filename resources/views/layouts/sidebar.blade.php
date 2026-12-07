@@ -3,7 +3,7 @@
         {{-- Kapsul Utama (Floating Obsidian Dock) --}}
         <div class="sidebar-dock sidebar-dock--main">
             {{-- Identitas Brand ARUNA --}}
-            <a href="{{ url('/dashboard') }}" class="sidebar-brand" title="ARUNA - Kurasi UMKM Pangan Sidoarjo">
+            <a href="{{ url('/dashboard') }}" class="sidebar-brand" title="ARUNA - Evaluasi UMKM Pangan Sidoarjo">
                 @if(file_exists(public_path('assets/images/aruna-lockup-inverse.svg')) && file_exists(public_path('assets/images/aruna-mark-inverse.svg')))
                     <img src="{{ asset('assets/images/aruna-lockup-inverse.svg') }}" alt="ARUNA" class="sidebar-brand-lockup">
                     <img src="{{ asset('assets/images/aruna-mark-inverse.svg') }}" alt="ARUNA" class="sidebar-brand-mark-mini">
@@ -15,7 +15,7 @@
                         <span class="sidebar-brand-title">ARUNA</span>
                     </span>
                 @endif
-                <span class="sidebar-brand-caption">Kurasi UMKM Pangan Sidoarjo</span>
+                <span class="sidebar-brand-caption">Evaluasi UMKM Pangan Sidoarjo</span>
             </a>
 
             {{-- Daftar Menu Navigasi (Full Label + White Active Pill ala Fenco) --}}

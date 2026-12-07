@@ -18,13 +18,13 @@
                                 </span>
                                 <div>
                                     <div class="auth-brand-org">ARUNA</div>
-                                    <div class="auth-brand-sub">Kurasi Produk UMKM - Kab. Sidoarjo</div>
+                                    <div class="auth-brand-sub">Evaluasi UMKM Pangan - Kab. Sidoarjo</div>
                                 </div>
                             </div>
 
                             <h1 class="login-left-title">Atur Ulang Kata Sandi</h1>
                             <p class="login-left-desc">
-                                Buat kata sandi baru untuk memulihkan akses akun Anda ke ARUNA, layanan kurasi produk UMKM Kabupaten Sidoarjo.
+                                Buat kata sandi baru untuk memulihkan akses akun Anda ke ARUNA, layanan evaluasi UMKM Pangan Kabupaten Sidoarjo.
                             </p>
                         </div>
 
@@ -51,7 +51,7 @@
                                 </span>
                                 <div>
                                     <div class="auth-brand-org">ARUNA</div>
-                                    <div class="auth-brand-sub">Kurasi Produk UMKM - Kab. Sidoarjo</div>
+                                    <div class="auth-brand-sub">Evaluasi UMKM Pangan - Kab. Sidoarjo</div>
                                 </div>
                             </div>
 
@@ -160,7 +160,7 @@
                             </form>
 
                             <div class="login-footer-text">
-                                &copy; {{ date('Y') }} ARUNA - Kurasi Produk UMKM Kabupaten Sidoarjo
+                                &copy; {{ date('Y') }} ARUNA - Evaluasi UMKM Pangan Kabupaten Sidoarjo
                             </div>
                         </div>
                     </div>
