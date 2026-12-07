@@ -1,8 +1,8 @@
-# Design System & UX Specification: SPK Kurasi Produk UMKM
+# Design System & UX Specification: ARUNA (SPK Kurasi Produk UMKM)
 
 ## 1. Design concept
 
-Konsep desain SPK Kurasi Produk UMKM adalah **Calm Institutional Bento** dengan mode permukaan **Operate** (fokus penyelesaian tugas operasional secara cepat, akurat, dan bebas ambiguitas).
+Konsep desain **ARUNA** (SPK Kurasi Produk UMKM) adalah **Calm Institutional Bento** dengan mode permukaan **Operate** (fokus penyelesaian tugas operasional secara cepat, akurat, dan bebas ambiguitas).
 
 Konsep ini mengadaptasi dua referensi visual (tata letak bento hangat ala Fenco dan nuansa terang biru layanan publik ala Nadia), lalu mengkalibrasi ulang seluruh elemen untuk **persona PNS usia 30-50 tahun** di lingkungan Pemda Kabupaten Sidoarjo:
 
@@ -19,7 +19,7 @@ Konsep ini mengadaptasi dua referensi visual (tata letak bento hangat ala Fenco 
 | **Gaya Layout** | Bento grid terstruktur di halaman dashboard, workspace dua panel untuk penilaian, dan tabel lega untuk data master. | Mengelompokkan informasi secara logis sehingga pimpinan dan kurator dapat memindai KPI serta antrean dalam sekali lihat. |
 | **Navigasi Shell** | Sidebar vertikal permanen gelap charcoal (`#1E242B`) lebar `256px` berlabel teks penuh + topbar breadcrumb dan info peran pengguna. | Memberi pemisahan visual yang tegas antara menu navigasi dan area kerja data, tanpa bingung mencari posisi halaman aktif. |
 | **Hirarki Visual** | Satu elemen fokus per layar (misalnya kartu tugas aktif charcoal di Dashboard Kurator, atau tombol simpan utama sticky di halaman AHP). | Mengurangi beban kognitif dan mencegah keraguan saat mengambil aksi final. |
-| **Identitas Aset** | Memakai logo resmi instansi pada login dan header sidebar. Catatan: berkas `public/assets/images/logo.png` saat ini belum tersedia di repository dan perlu disiapkan sebelum rilis. | Menjaga kepercayaan dan keaslian aplikasi resmi dinas. |
+| **Identitas Aset** | Memakai logo resmi **ARUNA** (*Aruna Spire*: lengkung Kota Delta Sidoarjo + arus Sungai Brantas + fajar emas) yang dikalibrasi ke palet institutional blue (`#174DB0` / `#1D5FD6`) dan aksen fajar (`#F59E0B`). Aset SVG tersedia di `public/assets/images/aruna-*.svg` (`aruna-mark.svg`, `aruna-mark-dark.svg`, `aruna-mark-inverse.svg`, `aruna-lockup*.svg`, `aruna-mono.svg`) serta `public/favicon.svg`. | Menjaga kepercayaan, identitas lokal Sidoarjo, dan keterbacaan di sidebar gelap, halaman autentikasi, tab browser, serta kop laporan cetak hitam-putih. |
 
 > **Varian Sidebar Alternatif:** Jika instansi menginginkan tampilan serba terang, seluruh token `--sidebar-*` pada [resources/scss/base/_tokens.scss](../resources/scss/base/_tokens.scss) dapat dialihkan ke latar `#FFFFFF` dengan border kanan `#DDE2E5` dan item aktif `#EBF2FE` / `#1D5FD6` tanpa mengubah struktur komponen.
 

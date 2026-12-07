@@ -1,8 +1,8 @@
-# Product Requirements Document (PRD): SPK Kurasi Produk UMKM
+# Product Requirements Document (PRD): ARUNA (SPK Kurasi Produk UMKM)
 
 ## 1. Product overview
 
-SPK Kurasi Produk UMKM adalah aplikasi web Sistem Pendukung Keputusan (DSS) untuk Dinas terkait di Kabupaten Sidoarjo dalam menyaring dan memeringkat kelayakan produk pangan UMKM menuju pasar retail modern.
+**ARUNA** (*Asesmen, Ranking UMKM, & Nilai Akurat*) adalah aplikasi web Sistem Pendukung Keputusan (DSS) untuk Dinas terkait di Kabupaten Sidoarjo dalam menyaring dan memeringkat kelayakan produk pangan UMKM menuju pasar retail modern.
 
 Sistem menggabungkan dua metode komputasi secara berurutan:
 

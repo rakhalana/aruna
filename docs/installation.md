@@ -1,6 +1,6 @@
-# Panduan Instalasi & Setup Proyek (SPK Kurasi UMKM)
+# Panduan Instalasi & Setup Proyek (ARUNA - SPK Kurasi UMKM)
 
-Dokumen ini menjelaskan langkah setup lokal SPK Kurasi Produk UMKM untuk stack **Laravel 12 + SCSS + Neon PostgreSQL + Neon Object Storage**.
+Dokumen ini menjelaskan langkah setup lokal **ARUNA** (SPK Kurasi Produk UMKM) untuk stack **Laravel 12 + SCSS + Neon PostgreSQL + Neon Object Storage**.
 
 ## 1. Prasyarat Sistem
 

@@ -1,6 +1,6 @@
-# SPK Kurasi Produk UMKM Kabupaten Sidoarjo
+# ARUNA - SPK Kurasi Produk UMKM Kabupaten Sidoarjo
 
-Sistem Pendukung Keputusan (DSS) berbasis web untuk digitalisasi, pembobotan kriteria, penilaian kurasi, dan pemeringkatan kelayakan produk pangan UMKM Kabupaten Sidoarjo menggunakan metode hybrid **Analytical Hierarchy Process (AHP)** dan **Profile Matching**.
+**ARUNA** (*Asesmen, Ranking UMKM, & Nilai Akurat*) adalah Sistem Pendukung Keputusan (DSS) berbasis web untuk digitalisasi, pembobotan kriteria, penilaian kurasi, dan pemeringkatan kelayakan produk pangan UMKM Kabupaten Sidoarjo menggunakan metode hybrid **Analytical Hierarchy Process (AHP)** dan **Profile Matching**.
 
 ## Ringkasan Fitur Utama
 

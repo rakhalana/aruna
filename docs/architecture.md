@@ -1,6 +1,6 @@
-# System Architecture: SPK Kurasi Produk UMKM
+# System Architecture: ARUNA (SPK Kurasi Produk UMKM)
 
-Dokumen ini mendeskripsikan arsitektur teknis SPK Kurasi Produk UMKM Kabupaten Sidoarjo dengan membedakan secara jelas antara **baseline codebase saat ini** pada branch `revamp/v2` dan **target akhir v2** (Neon PostgreSQL + Neon Object Storage + hardening keamanan).
+Dokumen ini mendeskripsikan arsitektur teknis **ARUNA** (SPK Kurasi Produk UMKM Kabupaten Sidoarjo) dengan membedakan secara jelas antara **baseline codebase saat ini** pada branch `revamp/v2` dan **target akhir v2** (Neon PostgreSQL + Neon Object Storage + hardening keamanan).
 
 ---
 
@@ -197,7 +197,8 @@ Deployment berjalan otomatis melalui integrasi Git repository `origin` (`dss-kur
 
 1. **Routing Statis vs Dinamis:**
    - `/build/(.*)` -> dilayani langsung dari `/public/build/$1` melalui `@vercel/static`.
-   - `/(css|js|images)/(.*)` -> dilayani langsung dari `/public/$1/$2`.
+   - `/(assets|css|js|images)/(.*)` -> dilayani langsung dari `/public/$1/$2` (termasuk logo SVG ARUNA di `public/assets/images/`).
+   - `/(favicon.svg|favicon.ico|robots.txt)` -> dilayani langsung dari `/public/$1`.
    - `/(.*)` -> diteruskan ke serverless function [api/index.php](../api/index.php) (`vercel-php@0.7.4`).
 2. **Alur Branching & Rilis:**
    - Pengembangan dilakukan di branch `revamp/v2` dan diverifikasi pada **Vercel Preview Deployment** yang tersambung ke branch **Neon Preview DB**.
