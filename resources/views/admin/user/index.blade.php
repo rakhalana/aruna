@@ -91,14 +91,14 @@
                                                     </span>
                                                 </td>
                                                 <td>
-                                                    @if($user->last_activity)
+                                                    @if($user->last_login_at)
                                                         <span class="text-dark small">
                                                             <i data-lucide="clock" class="text-muted mr-1"
                                                                 style="width: 14px; height: 14px;"></i>
-                                                            {{ \Carbon\Carbon::createFromTimestamp($user->last_activity)->diffForHumans() }}
+                                                            {{ $user->last_login_at->diffForHumans() }}
                                                         </span>
                                                     @else
-                                                        <span class="text-muted small italic">Tidak ada aktivitas</span>
+                                                        <span class="text-muted small italic">Belum pernah login</span>
                                                     @endif
                                                 </td>
                                                 <td class="pr-4 text-right">

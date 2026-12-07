@@ -84,8 +84,12 @@ class HasilKurasiController extends Controller
     {
         $user = Auth::user();
         
-        $periode = PeriodeKurasi::with(['kurator', 'ahpSesi.bobot.kriteria', 'periodeAlternatif.alternatif.legalitas'])
-            ->findOrFail($id);
+        $periode = PeriodeKurasi::with([
+            'kurator',
+            'ahpSesi.bobot.kriteria',
+            'periodeAlternatif.alternatif.legalitas',
+            'periodeAlternatif.penilaian',
+        ])->findOrFail($id);
 
         // Validasi keamanan: Pastikan kurator hanya mengakses periode miliknya sendiri
         if ($user->role === 'kurator' && $periode->id_kurator !== $user->id) {

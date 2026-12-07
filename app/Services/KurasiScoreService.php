@@ -2,10 +2,9 @@
 
 namespace App\Services;
 
-use App\Models\PeriodeKurasi;
-use App\Models\Kriteria;
 use App\Models\AhpBobot;
-use App\Models\PenilaianKurasi;
+use App\Models\Kriteria;
+use App\Models\PeriodeKurasi;
 
 /**
  * Service untuk menghitung skor kurasi dan menentukan status kelayakan retail produk.
@@ -13,6 +12,8 @@ use App\Models\PenilaianKurasi;
  */
 class KurasiScoreService
 {
+    private $cachedKriterias = null;
+
     // Memetakan nilai selisih/gap menjadi bobot nilai standar Profile Matching
     private function mapGapToWeight($gap)
     {
@@ -33,22 +34,38 @@ class KurasiScoreService
         return $map[(string) $gap] ?? 0;
     }
 
+    private function getKriterias()
+    {
+        if ($this->cachedKriterias === null) {
+            $this->cachedKriterias = Kriteria::with('scales')
+                ->orderBy('urutan_tampil')
+                ->get();
+        }
+
+        return $this->cachedKriterias;
+    }
+
     /**
      * Menghitung skor dan status kelayakan retail untuk semua produk dalam satu periode.
      * Mengembalikan array of objects yang sudah diurutkan berdasarkan skor tertinggi.
      */
     public function calculateResults(PeriodeKurasi $periode): array
     {
-        // memastikan relasi sudah dimuat
-        if (!$periode->relationLoaded('periodeAlternatif')) {
-            $periode->load(['periodeAlternatif.alternatif.legalitas', 'ahpSesi.bobot.kriteria']);
+        // Memastikan seluruh relasi (termasuk penilaian) dimuat sekali untuk menghindari N+1 query
+        $periode->loadMissing([
+            'periodeAlternatif.alternatif.legalitas',
+            'periodeAlternatif.penilaian',
+            'ahpSesi.bobot',
+        ]);
+
+        if ($periode->ahpSesi && $periode->ahpSesi->relationLoaded('bobot')) {
+            $bobots = $periode->ahpSesi->bobot->pluck('bobot_prioritas', 'id_kriteria');
+        } else {
+            $bobots = AhpBobot::where('id_ahp_sesi', $periode->id_ahp_sesi)
+                ->pluck('bobot_prioritas', 'id_kriteria');
         }
 
-        $bobots = AhpBobot::where('id_ahp_sesi', $periode->id_ahp_sesi)
-            ->pluck('bobot_prioritas', 'id_kriteria');
-
-        $kriterias = Kriteria::with('scales')->orderBy('urutan_tampil')->get();
-
+        $kriterias = $this->getKriterias();
         $results = [];
 
         foreach ($periode->periodeAlternatif as $pa) {
@@ -58,10 +75,10 @@ class KurasiScoreService
             $evaluations = [];
             $breakdown = [];
 
+            $penilaianByKriteria = $pa->penilaian->keyBy('id_kriteria');
+
             foreach ($kriterias as $k) {
-                $penilaian = PenilaianKurasi::where('id_periode_alternatif', $pa->id_periode_alternatif)
-                    ->where('id_kriteria', $k->id_kriteria)
-                    ->first();
+                $penilaian = $penilaianByKriteria->get($k->id_kriteria);
 
                 $nilaiAktual = $penilaian ? $penilaian->nilai_input : 0;
                 $nilaiTarget = $k->target_nilai;
@@ -77,7 +94,7 @@ class KurasiScoreService
                     }
 
                     // Mengambil deskripsi skala target nilai yang belum tercapai
-                    $targetScale = $k->scales->where('nilai_skala', $nilaiTarget)->first();
+                    $targetScale = $k->scales->firstWhere('nilai_skala', $nilaiTarget);
                     $targetDesc = $targetScale ? $targetScale->deskripsi_skala : 'Standar target belum tercapai';
 
                     $evaluations[] = [
@@ -85,7 +102,7 @@ class KurasiScoreService
                         'aktual' => $nilaiAktual,
                         'target' => $nilaiTarget,
                         'target_desc' => $targetDesc,
-                        'gap' => $gap
+                        'gap' => $gap,
                     ];
                 }
 
@@ -103,23 +120,25 @@ class KurasiScoreService
                     'gap' => $gap,
                     'bobot_gap' => $bobotGap,
                     'ahp_weight' => $ahpWeight,
-                    'skor' => $skorKriteria
+                    'skor' => $skorKriteria,
                 ];
             }
 
             $legalitas = $pa->alternatif->legalitas;
             $missingDocs = [];
-            $isLolosLegalitas = $legalitas ? $legalitas->lolos_filter : true;
+            $isLolosLegalitas = $legalitas ? (bool) $legalitas->lolos_filter : true;
 
             // Jika legalitas tidak lolos, kumpulkan berkas yang kurang dan set skor 0 (gugur)
             if ($legalitas && !$legalitas->lolos_filter) {
-                if (!$legalitas->is_nib)
+                if (!$legalitas->is_nib) {
                     $missingDocs[] = 'NIB';
+                }
                 if (!$legalitas->is_bpom && !$legalitas->is_sp_pirt) {
                     $missingDocs[] = 'BPOM / SP-PIRT';
                 }
-                if (!$legalitas->is_sertifikat_halal)
+                if (!$legalitas->is_sertifikat_halal) {
                     $missingDocs[] = 'Sertifikat Halal';
+                }
 
                 $totalScore = 0;
             }
@@ -159,14 +178,16 @@ class KurasiScoreService
                 'evaluations' => $evaluations,
                 'missing_docs' => $missingDocs,
                 'is_lolos_legalitas' => $isLolosLegalitas,
-                'breakdown' => $breakdown
+                'breakdown' => $breakdown,
             ];
         }
 
         // Mengurutkan produk berdasarkan skor akhir tertinggi (pemeringkatan)
         usort($results, function ($a, $b) {
-            if ($a->total_score == $b->total_score)
+            if ($a->total_score == $b->total_score) {
                 return 0;
+            }
+
             return ($a->total_score > $b->total_score) ? -1 : 1;
         });
 
@@ -180,6 +201,7 @@ class KurasiScoreService
     public function countLayakRetail(PeriodeKurasi $periode): int
     {
         $results = $this->calculateResults($periode);
+
         return collect($results)->whereIn('status_layak', ['layak_retail', 'layak_retail_bersyarat'])->count();
     }
 
@@ -188,7 +210,11 @@ class KurasiScoreService
      */
     public function countTotalLayakRetailAllPeriode(): int
     {
-        $periodes = PeriodeKurasi::with(['periodeAlternatif.alternatif.legalitas', 'ahpSesi.bobot.kriteria'])
+        $periodes = PeriodeKurasi::with([
+            'periodeAlternatif.alternatif.legalitas',
+            'periodeAlternatif.penilaian',
+            'ahpSesi.bobot',
+        ])
             ->where('status_kurasi', 'selesai')
             ->get();
 
@@ -196,7 +222,7 @@ class KurasiScoreService
         foreach ($periodes as $periode) {
             $results = $this->calculateResults($periode);
             foreach ($results as $res) {
-                if (in_array($res->status_layak, ['layak_retail', 'layak_retail_bersyarat'])) {
+                if (in_array($res->status_layak, ['layak_retail', 'layak_retail_bersyarat'], true)) {
                     $layakIds[$res->alternatif->id_alternatif] = true;
                 }
             }
@@ -211,6 +237,7 @@ class KurasiScoreService
     public function getTopProducts(PeriodeKurasi $periode, int $limit = 5): array
     {
         $results = $this->calculateResults($periode);
+
         return array_slice($results, 0, $limit);
     }
 
@@ -220,7 +247,11 @@ class KurasiScoreService
      */
     public function getTrendData(int $limit = 5)
     {
-        $periodes = PeriodeKurasi::with(['periodeAlternatif.alternatif.legalitas', 'ahpSesi.bobot.kriteria'])
+        $periodes = PeriodeKurasi::with([
+            'periodeAlternatif.alternatif.legalitas',
+            'periodeAlternatif.penilaian',
+            'ahpSesi.bobot',
+        ])
             ->where('status_kurasi', 'selesai')
             ->orderBy('tanggal_kurasi', 'desc')
             ->limit($limit)

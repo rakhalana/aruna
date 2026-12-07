@@ -28,6 +28,12 @@ class AuthController extends Controller
             // Regenerasi sesi untuk mencegah session fixation
             $request->session()->regenerate();
 
+            // Catat waktu login terakhir agar tetap akurat saat SESSION_DRIVER=cookie di Vercel
+            $authenticatedUser = Auth::user();
+            if ($authenticatedUser) {
+                $authenticatedUser->forceFill(['last_login_at' => now()])->save();
+            }
+
             // Simpan email di cookie selama 30 hari jika opsi "Ingat Saya" aktif
             if ($remember) {
                 \Illuminate\Support\Facades\Cookie::queue('remember_email', $request->email, 43200); // 30 hari
@@ -93,7 +99,7 @@ class AuthController extends Controller
 
             $top5Produk = [];
             if ($latestPeriode) {
-                $latestPeriode->load(['periodeAlternatif.alternatif.legalitas', 'ahpSesi.bobot.kriteria']);
+                $latestPeriode->load(['periodeAlternatif.alternatif.legalitas', 'periodeAlternatif.penilaian', 'ahpSesi.bobot']);
                 $top5Produk = $scoreService->getTopProducts($latestPeriode, 5);
             }
 
@@ -139,15 +145,13 @@ class AuthController extends Controller
                         ->where('status_lolos_legalitas', true)
                         ->pluck('id_periode_alternatif');
 
-                    foreach ($paIds as $paId) {
-                        // Periksa apakah kriteria yang dinilai oleh kurator untuk produk ini sudah lengkap
-                        $count = \App\Models\PenilaianKurasi::where('id_periode_alternatif', $paId)
-                            ->where('dinilai_oleh', $userId)
-                            ->count();
-                        if ($count >= $totalKriteria) {
-                            $produkDinilai++;
-                        }
-                    }
+                    $produkDinilai = \App\Models\PenilaianKurasi::whereIn('id_periode_alternatif', $paIds)
+                        ->where('dinilai_oleh', $userId)
+                        ->selectRaw('id_periode_alternatif, COUNT(*) as dinilai_count')
+                        ->groupBy('id_periode_alternatif')
+                        ->get()
+                        ->filter(fn ($row) => (int) $row->dinilai_count >= $totalKriteria)
+                        ->count();
                 }
 
                 $progress = [
