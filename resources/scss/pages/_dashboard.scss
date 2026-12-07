@@ -1,78 +1,413 @@
+// ============================================
+// Dashboard Page Styles (Admin & Kurator)
+// Calm Institutional Bento for PNS 30-50
+// ============================================
 .dashboard-main {
     background-color: var(--color-canvas);
 }
 
 .dashboard-content {
-    h1 {
+    padding: var(--space-6) var(--space-8) var(--space-10);
+    max-width: 1440px;
+
+    @media (max-width: ($tablet-bkp - 0.02px)) {
+        padding: var(--space-5) var(--space-4) var(--space-8);
+    }
+
+    // Page Greeting Header
+    .dashboard-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: var(--space-4);
+        margin-bottom: var(--space-6);
+    }
+
+    .dashboard-title {
+        font-size: var(--font-size-2xl);
         font-weight: 700;
-        color: black;
-        font-size: 1.75rem;
-        margin-bottom: 0;
+        color: var(--color-ink-primary);
+        line-height: var(--line-height-tight);
+        margin: 0 0 var(--space-1);
+
+        @media (max-width: ($mobile-bkp - 0.02px)) {
+            font-size: 1.5rem;
+        }
     }
 
-    .border-bottom {
-        border-bottom: 2px solid #e9ecef !important;
-        margin-bottom: 1.5rem !important;
-        padding-bottom: 1rem !important;
+    .dashboard-subtitle {
+        font-size: var(--font-size-md);
+        color: var(--color-ink-secondary);
+        margin: 0;
+        max-width: 68ch;
     }
 
-    .summary-grid {
+    .dashboard-header-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3);
+    }
+
+    // KPI Grids
+    .kpi-grid-4 {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 24px;
-        height: 100%;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--space-5);
+        margin-bottom: var(--space-6);
 
-        @media (max-width: ($tablet-bkp)) {
+        @media (max-width: 1199.98px) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        @media (max-width: ($mobile-bkp - 0.02px)) {
             grid-template-columns: 1fr;
         }
     }
 
-    .col-custom-5-8 {
-        @media (min-width: $tablet-bkp) {
-            flex: 0 0 62.5%;
-            max-width: 62.5%;
+    .kpi-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-5);
+        margin-bottom: var(--space-6);
+
+        @media (max-width: ($big-tablet-bkp - 0.02px)) {
+            grid-template-columns: 1fr;
         }
     }
 
-    .col-custom-3-8 {
-        @media (min-width: $tablet-bkp) {
-            flex: 0 0 37.5%;
-            max-width: 37.5%;
+    // Main Bento Analytics Grid (Admin Row 2)
+    .bento-analytics-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        gap: var(--space-6);
+        margin-bottom: var(--space-6);
+
+        @media (max-width: 1199.98px) {
+            grid-template-columns: 1fr;
         }
     }
 
-    // Top 5 Leaderboard Styles
-    .rank-badge {
-        display: inline-flex;
+    // Period Filter Select inside Card Header
+    .periode-select {
+        min-height: 40px;
+        min-width: 190px;
+        padding: 0 var(--space-3);
+        border-radius: var(--radius-sm);
+        border: 1.5px solid var(--color-border-strong);
+        background-color: var(--color-surface);
+        color: var(--color-ink-primary);
+        font-size: var(--font-size-sm);
+        font-weight: 500;
+        cursor: pointer;
+
+        &:focus {
+            border-color: var(--color-primary);
+            box-shadow: var(--focus-ring);
+            outline: none;
+        }
+    }
+
+    // Top 5 Product List (Spacious Fenco-inspired list rows)
+    .top5-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .top5-item {
+        display: grid;
+        grid-template-columns: 36px 46px minmax(0, 1fr) auto;
         align-items: center;
-        justify-content: center;
+        gap: var(--space-3);
+        padding: var(--space-4) var(--space-6);
+        border-bottom: 1px solid var(--color-border);
+        transition: background-color var(--duration-fast) var(--ease-standard);
+
+        &:last-child {
+            border-bottom: none;
+        }
+
+        &:hover {
+            background-color: var(--color-surface-subtle);
+        }
+
+        @media (max-width: ($mobile-bkp - 0.02px)) {
+            grid-template-columns: 32px 42px minmax(0, 1fr);
+            padding: var(--space-4);
+        }
+    }
+
+    .top5-rank {
         width: 32px;
         height: 32px;
         border-radius: 50%;
-        font-weight: bold;
-        font-size: 14px;
-        color: white;
+        font-size: var(--font-size-sm);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--color-surface-subtle);
+        color: var(--color-ink-secondary);
+        border: 1px solid var(--color-border);
 
-        &.gold {
-            background: linear-gradient(135deg, #ffd700, #ffb300);
-            box-shadow: 0 2px 4px rgba(255, 215, 0, 0.4);
-            svg {
-                width: 16px;
-                height: 16px;
-                color: white;
-            }
+        &--1 {
+            background-color: #fef3c7;
+            border-color: #f5d99b;
+            color: #925400;
         }
-        &.silver {
-            background: linear-gradient(135deg, #e0e0e0, #9e9e9e);
-            box-shadow: 0 2px 4px rgba(158, 158, 158, 0.4);
+
+        &--2 {
+            background-color: #eef2f6;
+            border-color: #cbd5e1;
+            color: #334155;
         }
-        &.bronze {
-            background: linear-gradient(135deg, #ffbca8, #c66245);
-            box-shadow: 0 2px 4px rgba(198, 98, 69, 0.4);
+
+        &--3 {
+            background-color: #f8ebe4;
+            border-color: #e4c1ae;
+            color: #8a3f1f;
         }
     }
 
-    .bg-rank-1 { background-color: rgba(255, 215, 0, 0.05); }
-    .bg-rank-2 { background-color: rgba(158, 158, 158, 0.05); }
-    .bg-rank-3 { background-color: rgba(198, 98, 69, 0.05); }
+    .top5-thumb {
+        width: 44px;
+        height: 44px;
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        background-color: var(--color-surface-subtle);
+        border: 1px solid var(--color-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-ink-muted);
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    .top5-info {
+        min-width: 0;
+    }
+
+    .top5-name {
+        font-size: var(--font-size-md);
+        font-weight: 600;
+        color: var(--color-ink-primary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        line-height: 1.3;
+    }
+
+    .top5-brand {
+        font-size: var(--font-size-xs);
+        color: var(--color-ink-secondary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin-top: 2px;
+    }
+
+    .top5-score-col {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        flex-shrink: 0;
+
+        @media (max-width: ($mobile-bkp - 0.02px)) {
+            grid-column: 2 / -1;
+            justify-content: space-between;
+            margin-top: var(--space-1);
+        }
+    }
+
+    .top5-score {
+        font-size: var(--font-size-md);
+        font-weight: 700;
+        color: var(--color-ink-primary);
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+        min-width: 56px;
+    }
+
+    // Horizontal AHP Weight Bars (Replaces 10-color Rainbow Doughnut)
+    .ahp-bar-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+    }
+
+    .ahp-bar-item {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .ahp-bar-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: var(--space-3);
+    }
+
+    .ahp-bar-name {
+        font-size: var(--font-size-sm);
+        font-weight: 500;
+        color: var(--color-ink-primary);
+        min-width: 0;
+        overflow-wrap: break-word;
+    }
+
+    .ahp-bar-pct {
+        font-size: var(--font-size-sm);
+        font-weight: 700;
+        color: var(--color-ink-primary);
+        font-variant-numeric: tabular-nums;
+        flex-shrink: 0;
+    }
+
+    .ahp-bar-track {
+        width: 100%;
+        height: 10px;
+        border-radius: var(--radius-pill);
+        background-color: var(--color-canvas);
+        overflow: hidden;
+    }
+
+    .ahp-bar-fill {
+        height: 100%;
+        border-radius: var(--radius-pill);
+        background-color: var(--color-accent-slate);
+
+        &--top {
+            background-color: var(--color-primary);
+        }
+    }
+
+    // Trend Chart Container
+    .trend-chart-wrap {
+        position: relative;
+        height: 290px;
+        width: 100%;
+    }
+
+    .bento-footer-link {
+        font-size: var(--font-size-sm);
+        font-weight: 600;
+        color: var(--color-primary);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        text-decoration: none;
+
+        &:hover {
+            color: var(--color-primary-hover);
+            text-decoration: underline;
+        }
+    }
+
+    // ============================================
+    // Kurator Hero Focus Card (Deep Charcoal Emphasis)
+    // ============================================
+    .kurator-focus-card {
+        background-color: var(--color-surface-emphasis);
+        color: var(--color-ink-inverse);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+        padding: var(--space-8);
+        margin-bottom: var(--space-6);
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(220px, 0.7fr);
+        align-items: center;
+        gap: var(--space-8);
+
+        @media (max-width: ($big-tablet-bkp - 0.02px)) {
+            grid-template-columns: 1fr;
+            padding: var(--space-6);
+            gap: var(--space-5);
+        }
+    }
+
+    .kurator-focus-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--color-ink-inverse);
+        line-height: var(--line-height-tight);
+        margin: var(--space-3) 0 var(--space-2);
+    }
+
+    .kurator-focus-desc {
+        font-size: var(--font-size-md);
+        color: var(--color-ink-inverse-muted);
+        line-height: var(--line-height-base);
+        margin: 0 0 var(--space-5);
+    }
+
+    .kurator-progress-wrap {
+        margin-bottom: var(--space-6);
+    }
+
+    .kurator-progress-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-size: var(--font-size-sm);
+        color: var(--color-ink-inverse-muted);
+        margin-bottom: var(--space-2);
+
+        strong {
+            color: var(--color-ink-inverse);
+            font-weight: 600;
+        }
+    }
+
+    .kurator-progress-track {
+        width: 100%;
+        height: 10px;
+        border-radius: var(--radius-pill);
+        background-color: rgba(255, 255, 255, 0.14);
+        overflow: hidden;
+    }
+
+    .kurator-progress-fill {
+        height: 100%;
+        border-radius: var(--radius-pill);
+        background-color: #60a5fa;
+    }
+
+    .kurator-focus-stat {
+        background-color: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: var(--radius-md);
+        padding: var(--space-5);
+        text-align: center;
+    }
+
+    .kurator-focus-pct {
+        font-size: 2.5rem;
+        font-weight: 700;
+        line-height: 1.1;
+        color: var(--color-ink-inverse);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .kurator-focus-stat-label {
+        font-size: var(--font-size-sm);
+        color: var(--color-ink-inverse-muted);
+        margin-top: var(--space-2);
+    }
+
+    .kurator-focus-card--done {
+        grid-template-columns: 1fr;
+        text-align: left;
+    }
 }
