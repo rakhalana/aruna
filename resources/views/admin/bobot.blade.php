@@ -49,7 +49,7 @@
                         <li class="nav-item">
                             <a class="nav-link" id="hasil-tab" data-toggle="tab" href="#hasil-ahp"
                                 role="tab" aria-controls="hasil-ahp" aria-selected="false">
-                                <i data-lucide="bar-chart-2" class="mr-2" style="width: 16px;" aria-hidden="true"></i>Matriks Perbandingan
+                                <i data-lucide="bar-chart-3" class="mr-2" style="width: 16px;" aria-hidden="true"></i>Matriks Perbandingan
                             </a>
                         </li>
                     </ul>
@@ -227,7 +227,7 @@
                                                         <i data-lucide="activity" class="text-primary" style="width: 18px;" aria-hidden="true"></i>
                                                         <span>Live Bobot AHP</span>
                                                     </h2>
-                                                    <span id="live-status-badge" class="badge badge-success">Konsisten</span>
+                                                    <span id="live-status-badge" class="status-badge status-badge--success">Konsisten</span>
                                                 </div>
                                                 <div class="ahp-live-card__body">
                                                     <div class="ahp-cr-summary">
@@ -444,7 +444,7 @@
                                                 </div>
                                                 <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
                                                     <div class="text-muted d-flex align-items-center">
-                                                        <i data-lucide="bar-chart" class="mr-2" style="width: 16px;" aria-hidden="true"></i> Consistency Index (CI)
+                                                        <i data-lucide="bar-chart-3" class="mr-2" style="width: 16px;" aria-hidden="true"></i> Consistency Index (CI)
                                                     </div>
                                                     <div class="font-weight-bold text-dark h5 mb-0" style="font-variant-numeric: tabular-nums;">
                                                         {{ number_format($hasilAhp['sesi']->ci, 4) }}
@@ -612,7 +612,7 @@
 
                     if (cr <= 0.1 && cr >= 0) {
                         $('#live-cr').removeClass('text-danger').addClass('text-success');
-                        $('#live-status-badge').removeClass('badge-danger').addClass('badge-success').text('Konsisten');
+                        $('#live-status-badge').removeClass('status-badge--danger').addClass('status-badge--success').text('Konsisten');
                         $('#live-cr-msg').removeClass('text-danger').addClass('text-success').text('CR ≤ 0,10 (Konsisten)');
                         $('#btn-simpan-ahp')
                             .prop('disabled', false)
@@ -621,7 +621,7 @@
                         $('#btn-content-simpan').html('<i data-lucide="save" aria-hidden="true"></i><span>Simpan Bobot AHP</span>');
                     } else {
                         $('#live-cr').removeClass('text-success').addClass('text-danger');
-                        $('#live-status-badge').removeClass('badge-success').addClass('badge-danger').text('Tidak Konsisten');
+                        $('#live-status-badge').removeClass('status-badge--success').addClass('status-badge--danger').text('Tidak Konsisten');
                         $('#live-cr-msg').removeClass('text-success').addClass('text-danger').text('CR > 0,10 (Tidak Konsisten)');
                         $('#btn-simpan-ahp')
                             .prop('disabled', true)

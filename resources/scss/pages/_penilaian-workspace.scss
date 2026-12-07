@@ -244,16 +244,16 @@ body.workspace-page {
         background-color: var(--color-surface);
         overflow: hidden;
     }
+}
 
-    .selesai-icon-wrapper {
-        width: 76px;
-        height: 76px;
-        border-radius: 50%;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background-color: var(--color-success-bg);
-        border: 2px solid var(--color-success-border);
-        color: var(--color-success);
-    }
+.selesai-icon-wrapper {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-success-bg);
+    border: 2px solid var(--color-success-border);
+    color: var(--color-success);
 }

@@ -46,14 +46,15 @@ $laptop-bkp: 1500px;
     --color-primary-hover: #234ca0;
     --color-primary-soft: #edf2fc;
     --color-primary-border: #c5d6f6;
-    --color-focal-start: #5881cf;
-    --color-focal-end: #3d64b5;
+    --color-focal-start: #4168ba;
+    --color-focal-end: #2b4fa3;
     --color-accent-slate: #6e8ec9;
     --color-accent-sand: #e2be68;
     --color-accent-coral: #d97c78;
 
     // Semantic Status (High-Contrast WCAG AA)
     --color-success: #166534;
+    --color-success-hover: #115229;
     --color-success-bg: #eaf7ee;
     --color-success-border: #bde5c8;
 
@@ -62,12 +63,26 @@ $laptop-bkp: 1500px;
     --color-warning-border: #f2d498;
 
     --color-danger: #b42318;
+    --color-danger-hover: #911c13;
     --color-danger-bg: #fdecec;
     --color-danger-border: #f6c1be;
 
     --color-info: #1e4b9e;
     --color-info-bg: #edf3fd;
     --color-info-border: #c5d8fa;
+
+    // Leaderboard Rank Medals (WCAG AA)
+    --color-rank-gold-bg: #fef3c7;
+    --color-rank-gold-border: #f5d99b;
+    --color-rank-gold-ink: #8a4b08;
+
+    --color-rank-silver-bg: #eef2f6;
+    --color-rank-silver-border: #cbd5e1;
+    --color-rank-silver-ink: #334155;
+
+    --color-rank-bronze-bg: #f8ebe4;
+    --color-rank-bronze-border: #e4c1ae;
+    --color-rank-bronze-ink: #843d1d;
 
     // Floating Dual-Capsule Sidebar Dock (Fenco Obsidian + White Active Pill)
     --sidebar-width: 248px;
@@ -79,6 +94,7 @@ $laptop-bkp: 1500px;
     --sidebar-hover-bg: rgba(255, 255, 255, 0.08);
     --sidebar-active-bg: #ffffff;
     --sidebar-active-text: #1b1e23;
+    --sidebar-danger: #fca5a5;
 
     // Spacing (4px base grid)
     --space-1: 4px;

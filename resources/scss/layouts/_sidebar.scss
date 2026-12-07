@@ -37,7 +37,7 @@
             flex-shrink: 0;
             padding: 8px;
             gap: 4px;
-            border-radius: 22px;
+            border-radius: var(--radius-lg);
         }
     }
 
@@ -73,7 +73,7 @@
     .sidebar-brand-fallback-mark {
         width: 36px;
         height: 36px;
-        border-radius: 12px;
+        border-radius: var(--radius-sm);
         background-color: var(--color-primary);
         color: #ffffff;
         display: inline-flex;
@@ -226,10 +226,10 @@
 
         &--logout:hover {
             background-color: rgba(217, 124, 120, 0.16);
-            color: #fca5a5;
+            color: var(--sidebar-danger);
 
             .nav-icon {
-                color: #fca5a5;
+                color: var(--sidebar-danger);
             }
         }
     }

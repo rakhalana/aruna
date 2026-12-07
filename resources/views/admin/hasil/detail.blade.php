@@ -190,7 +190,7 @@
                                                                             <h5 class="font-weight-bold text-dark mb-2">Gagal Verifikasi Legalitas</h5>
                                                                             <p class="text-muted mb-4">Produk ini tidak dapat diproses lebih lanjut dalam penilaian kriteria karena dokumen legalitas belum lengkap.</p>
                                                                             
-                                                                            <div class="d-inline-block text-left bg-white p-4 rounded shadow-sm border-top border-danger" style="max-width: 500px; width: 100%;">
+                                                                            <div class="d-inline-block text-left bg-white p-4 rounded shadow-sm border border-danger" style="max-width: 500px; width: 100%;">
                                                                                 <h6 class="small font-weight-bold text-danger mb-3"><i data-lucide="file-warning" class="mr-1" style="width: 14px;"></i> Dokumen yang wajib dilengkapi:</h6>
                                                                                 <div class="d-flex flex-wrap mb-3">
                                                                                     @foreach($res->missing_docs as $doc)
@@ -207,7 +207,7 @@
                                                                     <div class="col-md-5 mb-3 mb-md-0">
                                                                         <div class="evaluation-report p-3 rounded-lg border {{ count($res->evaluations) > 0 ? 'border-warning bg-warning-light' : 'border-success bg-success-light' }}">
                                                                             <h6 class="font-weight-bold text-dark mb-3 d-flex align-items-center">
-                                                                                <i data-lucide="{{ count($res->evaluations) > 0 ? 'clipboard-warning' : 'check-circle' }}" class="mr-2 {{ count($res->evaluations) > 0 ? 'text-warning' : 'text-success' }}"></i> 
+                                                                                <i data-lucide="{{ count($res->evaluations) > 0 ? 'alert-triangle' : 'check-circle' }}" class="mr-2 {{ count($res->evaluations) > 0 ? 'text-warning' : 'text-success' }}" aria-hidden="true"></i> 
                                                                                 Evaluasi & Saran Perbaikan
                                                                             </h6>
                                                                             
@@ -216,8 +216,8 @@
                                                                                     <p class="small text-muted mb-2">Aspek penilaian yang perlu ditingkatkan:</p>
                                                                                     <div class="eval-list">
                                                                                         @foreach($res->evaluations as $eval)
-                                                                                            <div class="d-flex align-items-start mb-2 bg-white p-2 rounded border-left border-danger shadow-sm">
-                                                                                                <i data-lucide="alert-circle" class="text-danger mr-2 mt-0.5" style="width: 14px; height: 14px;"></i>
+                                                                                            <div class="d-flex align-items-start mb-2 bg-white p-3 rounded border border-danger">
+                                                                                                <i data-lucide="alert-circle" class="text-danger lucide-xs mr-2 mt-1" aria-hidden="true"></i>
                                                                                                 <div class="small text-muted">
                                                                                                     Lakukan perbaikan pada kriteria <strong class="text-dark">{{ $eval['kriteria'] }}</strong> dengan memastikan {{ lcfirst($eval['target_desc']) }}
                                                                                                 </div>
@@ -227,8 +227,8 @@
                                                                                 </div>
                                                                                 
                                                                                 @if(!empty($res->pa->catatan_kurator))
-                                                                                     <div class="mb-3 p-2 bg-white rounded border border-info shadow-sm">
-                                                                                         <div class="small font-weight-bold text-info mb-1"><i data-lucide="message-square" class="mr-1" style="width: 12px;"></i> Catatan Kurator:</div>
+                                                                                     <div class="mb-3 p-3 bg-white rounded border border-info">
+                                                                                         <div class="small font-weight-bold text-info mb-1"><i data-lucide="message-square" class="lucide-xs mr-1" aria-hidden="true"></i> Catatan Kurator:</div>
                                                                                          <p class="small text-muted mb-0 font-italic">{{ $res->pa->catatan_kurator }}</p>
                                                                                      </div>
                                                                                  @endif
@@ -249,12 +249,12 @@
 
                                                                                 @if($res->status_layak === 'layak_retail_bersyarat')
                                                                                     <div class="saran-box p-2 bg-white rounded border border-warning">
-                                                                                        <div class="small font-weight-bold text-warning mb-1"><i data-lucide="lightbulb" class="mr-1" style="width: 12px;"></i> Rekomendasi:</div>
+                                                                                        <div class="small font-weight-bold text-warning mb-1"><i data-lucide="lightbulb" class="lucide-xs mr-1" aria-hidden="true"></i> Rekomendasi:</div>
                                                                                         <p class="small text-muted mb-0 font-italic">Produk ini memiliki potensi besar dan layak dipasarkan secara retail dengan beberapa penyesuaian. Kami menyarankan untuk melakukan peningkatan kualitas/perbaikan pada kriteria di atas agar memenuhi standar retail sepenuhnya.</p>
                                                                                     </div>
                                                                                 @else
                                                                                     <div class="saran-box p-2 bg-white rounded border border-danger">
-                                                                                        <div class="small font-weight-bold text-danger mb-1"><i data-lucide="alert-circle" class="mr-1" style="width: 12px;"></i> Rekomendasi:</div>
+                                                                                        <div class="small font-weight-bold text-danger mb-1"><i data-lucide="alert-circle" class="lucide-xs mr-1" aria-hidden="true"></i> Rekomendasi:</div>
                                                                                         <p class="small text-muted mb-0 font-italic">Produk belum memenuhi kriteria kelayakan retail. Kami menyarankan untuk melakukan perbaikan menyeluruh pada kriteria yang belum mencapai target nilai agar siap untuk mengikuti kurasi periode berikutnya.</p>
                                                                                     </div>
                                                                                 @endif
@@ -266,8 +266,8 @@
                                                                                 </div>
                                                                                 
                                                                                 @if(!empty($res->pa->catatan_kurator))
-                                                                                    <div class="mt-3 p-2 bg-white rounded border border-info shadow-sm text-left">
-                                                                                        <div class="small font-weight-bold text-info mb-1"><i data-lucide="message-square" class="mr-1" style="width: 12px;"></i> Catatan Kurator:</div>
+                                                                                    <div class="mt-3 p-3 bg-white rounded border border-info text-left">
+                                                                                        <div class="small font-weight-bold text-info mb-1"><i data-lucide="message-square" class="lucide-xs mr-1" aria-hidden="true"></i> Catatan Kurator:</div>
                                                                                         <p class="small text-muted mb-0 font-italic">{{ $res->pa->catatan_kurator }}</p>
                                                                                     </div>
                                                                                 @endif
@@ -351,7 +351,7 @@
                             <div class="card-body pt-0">
                                 <div class="d-flex justify-content-between mb-2" style="gap: 8px;">
                                     <span class="text-muted small">Kurator:</span>
-                                    <span class="font-weight-bold small text-dark text-right">{{ $periode->kurator->name }}</span>
+                                    <span class="font-weight-bold small text-dark text-right">{{ $periode->kurator->name ?? 'Belum ditentukan' }}</span>
                                 </div>
                                 <div class="d-flex justify-content-between mb-2" style="gap: 8px;">
                                     <span class="text-muted small">Waktu Pelaksanaan:</span>

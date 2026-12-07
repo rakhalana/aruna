@@ -32,9 +32,9 @@
                             <div class="text-center" style="max-width: 440px; width: 100%;">
                                 {{-- Icon --}}
                                 <div class="mb-3">
-                                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 72px; height: 72px; background: linear-gradient(135deg, #28a745, #20c997);">
-                                        <i data-lucide="check" class="text-white" style="width: 36px; height: 36px;"></i>
-                                    </div>
+                                    <span class="selesai-icon-wrapper" aria-hidden="true">
+                                        <i data-lucide="check" style="width: 36px; height: 36px;"></i>
+                                    </span>
                                 </div>
 
                                 {{-- Heading --}}
@@ -45,12 +45,14 @@
                                 </p>
 
                                 {{-- Buttons --}}
-                                <div class="mx-auto-260">
-                                    <a href="{{ route('kurator.penilaian.detail', $periode->id_periode_kurasi) }}" class="btn btn-primary btn-block btn-rounded font-weight-bold py-2 mb-2">
-                                        <i data-lucide="clipboard-check" class="mr-2" style="width: 16px; height: 16px;"></i> Lihat Ringkasan Kurasi
+                                <div class="mx-auto-260 d-flex flex-column" style="gap: 10px;">
+                                    <a href="{{ route('kurator.penilaian.detail', $periode->id_periode_kurasi) }}" class="btn-institutional btn-institutional--primary w-100">
+                                        <i data-lucide="clipboard-check" aria-hidden="true"></i>
+                                        <span>Lihat Ringkasan Kurasi</span>
                                     </a>
-                                    <a href="{{ route('kurator.penilaian.index') }}" class="btn btn-outline-secondary btn-block btn-rounded font-weight-bold py-2">
-                                        <i data-lucide="arrow-left" class="mr-2" style="width: 16px; height: 16px;"></i> Kembali ke Daftar
+                                    <a href="{{ route('kurator.penilaian.index') }}" class="btn-institutional btn-institutional--secondary w-100">
+                                        <i data-lucide="arrow-left" aria-hidden="true"></i>
+                                        <span>Kembali ke Daftar</span>
                                     </a>
                                 </div>
                             </div>
@@ -92,7 +94,7 @@
                                         $existingValue = isset($penilaianExisting[$kriteria->id_kriteria]) ? $penilaianExisting[$kriteria->id_kriteria]->nilai_input : null;
                                     @endphp
                                     <div class="kriteria-card {{ $index == 0 ? 'active' : '' }}" data-step="{{ $index + 1 }}" data-kriteria-id="{{ $kriteria->id_kriteria }}">
-                                        <div class="card border-0 shadow-sm mb-4" style="border-radius: 12px;">
+                                        <div class="card mb-4">
                                             <div class="card-header bg-white border-bottom-0 pt-4 pb-0">
                                                 <h4 class="font-weight-bold mb-2">{{ $kriteria->nama_kriteria }}</h4>
                                                 <p class="text-muted">{{ $kriteria->deskripsi ?? 'Pilih salah satu skala penilaian yang paling sesuai dengan kondisi aktual produk.' }}</p>
@@ -124,7 +126,7 @@
                                 @endforeach
                                 <!-- Step Catatan -->
                                 <div class="kriteria-card" data-step="{{ count($kriteriaList) + 1 }}" data-kriteria-id="komentar">
-                                    <div class="card border-0 shadow-sm mb-4" style="border-radius: 12px;">
+                                    <div class="card mb-4">
                                         <div class="card-header bg-white border-bottom-0 pt-4 pb-0">
                                             <h4 class="font-weight-bold mb-2">Catatan / Komentar Kurator</h4>
                                             <p class="text-muted">Berikan catatan atau komentar keseluruhan terhadap produk ini (Opsional).</p>
@@ -149,7 +151,7 @@
                                 <span>Selanjutnya</span>
                                 <i data-lucide="chevron-right" aria-hidden="true"></i>
                             </button>
-                            <button type="button" class="btn-institutional btn-institutional--primary ml-auto" id="btnSimpan" style="display: none; background-color: var(--color-success); border-color: var(--color-success);" disabled>
+                            <button type="button" class="btn-institutional btn-institutional--success ml-auto" id="btnSimpan" style="display: none;" disabled>
                                 <i data-lucide="save" aria-hidden="true"></i>
                                 <span>Simpan & Lanjut</span>
                             </button>

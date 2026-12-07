@@ -204,7 +204,7 @@
     align-items: center;
     gap: var(--space-4);
 
-    @media (max-width: 1199.98px) {
+    @media (max-width: 1399.98px) {
         grid-template-columns: 1fr;
         justify-items: center;
         gap: var(--space-3);
@@ -237,7 +237,7 @@
         gap: var(--space-3);
     }
 
-    @media (max-width: 1199.98px) {
+    @media (max-width: 1399.98px) {
         > .ahp-pair-card__side {
             display: none;
         }
