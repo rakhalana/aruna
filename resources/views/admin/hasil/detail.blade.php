@@ -17,7 +17,7 @@
         <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-0 dashboard-main">
             @include('layouts.navbar')
 
-            <div class="px-4 py-3 dashboard-content" data-aos="fade-up">
+            <div class="dashboard-content">
                 @php
                     $pendingValidationCount = collect($results)
                         ->where('status_rekomendasi', 'layak_retail_bersyarat')
@@ -50,19 +50,21 @@
                 @endif
 
                 {{-- Header Section --}}
-                <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="page-header-bar">
                     <div>
-                        <h4 class="font-weight-bold text-primary mb-1">Hasil Penilaian: {{ $periode->nama_periode }}</h4>
-                        <p class="text-muted small mb-0">Hasil akhir perhitungan Profile Matching dan integrasi Bobot AHP.</p>
+                        <h1 class="page-title">Hasil Penilaian: {{ $periode->nama_periode }}</h1>
+                        <p class="page-subtitle">Hasil akhir perhitungan Profile Matching, integrasi Bobot AHP, dan validasi rekomendasi kelayakan.</p>
                     </div>
-                    <div class="d-flex">
+                    <div class="page-actions">
                         @if($pendingValidationCount > 0)
-                            <button class="btn btn-outline-primary btn-rounded mr-2 px-3" disabled title="Laporan tidak dapat dicetak karena masih ada produk yang membutuhkan keputusan validasi" style="cursor: not-allowed; opacity: 0.65;">
-                                <i data-lucide="printer" class="mr-1" style="width: 16px;"></i> Cetak Laporan Penilaian
+                            <button type="button" class="btn-institutional btn-institutional--secondary" disabled title="Laporan tidak dapat dicetak sebelum semua produk Layak Retail Bersyarat divalidasi">
+                                <i data-lucide="printer" aria-hidden="true"></i>
+                                <span>Cetak Laporan Penilaian</span>
                             </button>
                         @else
-                            <a href="{{ route('hasil.cetak', $periode->id_periode_kurasi) }}" target="_blank" class="btn btn-outline-primary btn-rounded mr-2 px-3">
-                                <i data-lucide="printer" class="mr-1" style="width: 16px;"></i> Cetak Laporan Penilaian
+                            <a href="{{ route('hasil.cetak', $periode->id_periode_kurasi) }}" target="_blank" class="btn-institutional btn-institutional--primary">
+                                <i data-lucide="printer" aria-hidden="true"></i>
+                                <span>Cetak Laporan Penilaian</span>
                             </a>
                         @endif
                     </div>
@@ -115,7 +117,7 @@
                                                             </div>
                                                             <div>
                                                                 <div class="font-weight-bold text-dark">{{ $res->alternatif->nama_produk }}</div>
-                                                                <div class="small text-muted">{{ $res->alternatif->brand }}</div>
+                                                                <div class="small" style="color: var(--color-ink-secondary);">{{ $res->alternatif->nama_brand_umkm }}</div>
                                                             </div>
                                                         </div>
                                                     </td>
@@ -417,8 +419,6 @@
 @push('scripts')
 <script>
     $(document).ready(function() {
-        AOS.init({ duration: 800, once: true });
-        
         // Sync collapse row display with inner collapse div
         $('.collapse').on('show.bs.collapse', function () {
             $(this).closest('tr.detail-row').show();

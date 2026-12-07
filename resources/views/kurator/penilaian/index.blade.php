@@ -10,11 +10,11 @@
             <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-0 dashboard-main">
                 @include('layouts.navbar')
 
-                <div class="px-4 py-3 dashboard-content" data-aos="fade-up">
-                    <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="dashboard-content">
+                    <div class="page-header-bar">
                         <div>
-                            <h4 class="font-weight-bold text-primary mb-1">Tugas Kurasi</h4>
-                            <p class="text-muted small mb-0">Daftar periode kurasi yang tersedia.</p>
+                            <h1 class="page-title">Tugas Kurasi</h1>
+                            <p class="page-subtitle">Daftar periode kurasi yang ditugaskan kepada Anda beserta progres penilaiannya.</p>
                         </div>
                     </div>
 
@@ -23,13 +23,26 @@
                             <div class="col-md-6 col-lg-4 mb-4">
                                 <div class="card shadow-sm h-100 border-0 rounded-lg overflow-hidden">
                                     <div class="card-body p-4">
-                                        <div class="d-flex justify-content-between align-items-start mb-3">
-                                            <h5 class="card-title font-weight-bold text-dark mb-0">
+                                        <div class="d-flex justify-content-between align-items-start mb-3" style="gap: 12px;">
+                                            <h5 class="card-title font-weight-bold text-dark mb-0" style="font-size: var(--font-size-lg);">
                                                 {{ $periode->nama_periode }}
                                             </h5>
-                                            <span class="badge badge-pill {{ $periode->status_kurasi == 'berlangsung' ? 'badge-warning text-white' : ($periode->status_kurasi == 'selesai' ? 'badge-success' : 'badge-secondary') }} px-3 py-2">
-                                                {{ ucfirst($periode->status_kurasi) }}
-                                            </span>
+                                            @if($periode->status_kurasi == 'berlangsung')
+                                                <span class="status-badge status-badge--warning">
+                                                    <i data-lucide="activity" aria-hidden="true"></i>
+                                                    <span>Berlangsung</span>
+                                                </span>
+                                            @elseif($periode->status_kurasi == 'selesai')
+                                                <span class="status-badge status-badge--success">
+                                                    <i data-lucide="check-circle" aria-hidden="true"></i>
+                                                    <span>Selesai</span>
+                                                </span>
+                                            @else
+                                                <span class="status-badge status-badge--info">
+                                                    <i data-lucide="clock" aria-hidden="true"></i>
+                                                    <span>Belum Mulai</span>
+                                                </span>
+                                            @endif
                                         </div>
                                         
                                         <div class="mb-3 text-muted small">
@@ -57,9 +70,9 @@
                                         </div>
                                     </div>
                                     <div class="card-footer bg-white border-top-0 p-4 pt-0">
-                                        <a href="{{ route('kurator.penilaian.detail', $periode->id_periode_kurasi) }}" class="btn btn-primary btn-block btn-rounded d-flex align-items-center justify-content-center font-weight-bold">
+                                        <a href="{{ route('kurator.penilaian.detail', $periode->id_periode_kurasi) }}" class="btn-institutional btn-institutional--primary w-100">
                                             <span>Lihat Daftar Produk</span>
-                                            <i data-lucide="arrow-right" class="ml-2" style="width: 16px; height: 16px;"></i>
+                                            <i data-lucide="arrow-right" aria-hidden="true"></i>
                                         </a>
                                     </div>
                                 </div>
@@ -83,11 +96,3 @@
         </div>
     </div>
 @endsection
-
-@push('scripts')
-<script>
-    $(document).ready(function() {
-        AOS.init({ duration: 800, once: true });
-    });
-</script>
-@endpush

@@ -10,69 +10,71 @@
             <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-0 dashboard-main">
                 @include('layouts.navbar')
 
-                <div class="px-4 py-3 dashboard-content" data-aos="fade-up">
-                    <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="dashboard-content">
+                    <div class="page-header-bar">
                         <div>
-                            <h4 class="font-weight-bold text-primary mb-1">Hasil Kurasi</h4>
-                            <p class="text-muted small mb-0">Daftar periode kurasi yang telah selesai.</p>
+                            <h1 class="page-title">Hasil Kurasi</h1>
+                            <p class="page-subtitle">Daftar periode kurasi yang telah selesai dinilai beserta laporan pemeringkatan kelayakan retail.</p>
                         </div>
                     </div>
 
                     @if(session('error'))
-                        <div class="alert alert-danger border-0 shadow-sm mb-4" role="alert">
-                            <i data-lucide="alert-circle" class="mr-2"></i> {{ session('error') }}
+                        <div class="alert-institutional alert-institutional--danger mb-4" role="alert">
+                            <i data-lucide="alert-circle" aria-hidden="true"></i>
+                            <span>{{ session('error') }}</span>
                         </div>
                     @endif
 
                     <div class="row">
                         @forelse($periodes as $periode)
                             <div class="col-md-6 col-lg-4 mb-4">
-                                <div class="card shadow-sm h-100 border-0 rounded-lg overflow-hidden card-hover-up">
-                                    <div class="card-body p-4">
-                                        <div class="d-flex justify-content-between align-items-start mb-3">
-                                            <h5 class="card-title font-weight-bold text-dark mb-0">
-                                                {{ $periode->nama_periode }}
-                                            </h5>
-                                            <span class="badge badge-pill badge-success px-3 py-2">
-                                                Selesai
-                                            </span>
+                                <div class="card h-100 card-hover-up mb-0">
+                                    <div class="card-body d-flex flex-column justify-content-between">
+                                        <div>
+                                            <div class="d-flex justify-content-between align-items-start mb-3" style="gap: 12px;">
+                                                <h2 class="font-weight-bold mb-0" style="font-size: var(--font-size-lg); color: var(--color-ink-primary);">
+                                                    {{ $periode->nama_periode }}
+                                                </h2>
+                                                <span class="status-badge status-badge--success">
+                                                    <i data-lucide="check-circle" aria-hidden="true"></i>
+                                                    <span>Selesai</span>
+                                                </span>
+                                            </div>
+
+                                            <div class="mb-4 d-flex flex-column" style="gap: 8px; font-size: var(--font-size-sm); color: var(--color-ink-secondary);">
+                                                <div class="d-flex align-items-center">
+                                                    <i data-lucide="calendar" class="lucide-sm mr-2" aria-hidden="true"></i>
+                                                    <span>{{ \Carbon\Carbon::parse($periode->tanggal_kurasi)->translatedFormat('d F Y') }}</span>
+                                                </div>
+                                                <div class="d-flex align-items-center">
+                                                    <i data-lucide="user" class="lucide-sm mr-2" aria-hidden="true"></i>
+                                                    <span>Kurator: {{ $periode->kurator->name ?? 'Belum ditentukan' }}</span>
+                                                </div>
+                                                <div class="d-flex align-items-center">
+                                                    <i data-lucide="package" class="lucide-sm mr-2" aria-hidden="true"></i>
+                                                    <span class="tabular-nums">{{ $periode->periode_alternatif_count }} Produk Dikurasi</span>
+                                                </div>
+                                            </div>
                                         </div>
 
-                                        <div class="mb-3 text-muted small">
-                                            <div class="d-flex align-items-center mb-1">
-                                                <i data-lucide="calendar" class="mr-2" style="width: 14px; height: 14px;"></i>
-                                                {{ \Carbon\Carbon::parse($periode->tanggal_kurasi)->translatedFormat('d F Y') }}
-                                            </div>
-                                            <div class="d-flex align-items-center mb-1">
-                                                <i data-lucide="user" class="mr-2" style="width: 14px; height: 14px;"></i>
-                                                Kurator: {{ $periode->kurator->name }}
-                                            </div>
-                                            <div class="d-flex align-items-center">
-                                                <i data-lucide="package" class="mr-2" style="width: 14px; height: 14px;"></i>
-                                                {{ $periode->periode_alternatif_count }} Produk Dikurasi
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="card-footer bg-white border-top-0 p-4 pt-0">
-                                        <a href="{{ route('hasil.detail', $periode->id_periode_kurasi) }}"
-                                            class="btn btn-primary btn-block btn-rounded d-flex align-items-center justify-content-center font-weight-bold">
+                                        <a href="{{ route('hasil.detail', $periode->id_periode_kurasi) }}" class="btn-institutional btn-institutional--primary w-100">
                                             <span>Lihat Hasil & Peringkat</span>
-                                            <i data-lucide="bar-chart-3" class="ml-2" style="width: 16px; height: 16px;"></i>
+                                            <i data-lucide="bar-chart-3" aria-hidden="true"></i>
                                         </a>
                                     </div>
                                 </div>
                             </div>
                         @empty
                             <div class="col-12">
-                                <div class="card border-0 shadow-sm rounded-lg overflow-hidden">
-                                    <div class="card-body text-center py-5 text-muted">
-                                        <div class="d-flex flex-column align-items-center">
-                                            <i data-lucide="bar-chart-3" class="mb-2"
-                                                style="width: 32px; height: 32px; opacity: 0.3;"></i>
-                                            <p class="mb-0">Belum Ada Hasil Kurasi. Daftar ini akan terisi setelah periode
-                                                kurasi diselesaikan oleh
-                                                kurator.</p>
-                                        </div>
+                                <div class="bento-card">
+                                    <div class="empty-state-box">
+                                        <span class="empty-state-icon" aria-hidden="true">
+                                            <i data-lucide="bar-chart-3"></i>
+                                        </span>
+                                        <h2 class="empty-state-title">Belum Ada Hasil Kurasi</h2>
+                                        <p class="empty-state-desc">
+                                            Daftar ini akan terisi otomatis setelah periode kurasi diselesaikan oleh kurator.
+                                        </p>
                                     </div>
                                 </div>
                             </div>
@@ -83,11 +85,3 @@
         </div>
     </div>
 @endsection
-
-@push('scripts')
-    <script>
-        $(document).ready(function () {
-            AOS.init({ duration: 800, once: true });
-        });
-    </script>
-@endpush
