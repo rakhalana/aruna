@@ -4,14 +4,37 @@
 html,
 body {
     overflow-x: clip;
+    background-color: var(--color-canvas);
 }
 
 body {
     font-family: var(--font-sans);
+    font-size: var(--font-size-md);
     font-weight: 400;
     color: var(--color-ink-primary);
     line-height: var(--line-height-base);
     -webkit-font-smoothing: antialiased;
+    caret-color: var(--color-primary);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--color-ink-primary);
+    overflow-wrap: break-word;
+    min-width: 0;
+}
+
+a {
+    color: var(--color-primary);
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--color-primary-hover);
 }
 
 ::selection {
@@ -42,10 +65,67 @@ textarea:focus-visible,
     height: 18px;
     stroke-width: 2;
     vertical-align: middle;
+    flex-shrink: 0;
 }
 
-.sidebar .lucide {
-    margin-right: 10px;
+.lucide-sm {
+    width: 16px;
+    height: 16px;
+}
+
+.lucide-xs {
+    width: 14px;
+    height: 14px;
+}
+
+// ============================================
+// Global App Shell Surface Defaults
+// ============================================
+.dashboard-main,
+.workspace-main {
+    background-color: var(--color-canvas);
+    min-height: 100vh;
+    min-width: 0;
+}
+
+.dashboard-content {
+    max-width: 1440px;
+}
+
+// Semantic Alert Banners (Calm Institutional)
+.alert-institutional {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+    border: 1px solid transparent;
+
+    &--success {
+        background-color: var(--color-success-bg);
+        border-color: var(--color-success-border);
+        color: var(--color-success);
+    }
+
+    &--danger {
+        background-color: var(--color-danger-bg);
+        border-color: var(--color-danger-border);
+        color: var(--color-danger);
+    }
+
+    &--warning {
+        background-color: var(--color-warning-bg);
+        border-color: var(--color-warning-border);
+        color: var(--color-warning);
+    }
+
+    &--info {
+        background-color: var(--color-info-bg);
+        border-color: var(--color-info-border);
+        color: var(--color-info);
+    }
 }
 
 // ============================================
@@ -57,6 +137,7 @@ textarea:focus-visible,
     border-radius: 10px;
     overflow: hidden;
     background-color: var(--color-surface-subtle);
+    border: 1px solid var(--color-border);
     flex-shrink: 0;
 
     img {
